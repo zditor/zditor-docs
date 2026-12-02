@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validatePlan, resolveDependencyPins, assertDraft, rewriteUpdater, assertNoDowngrade, releaseNotes, mergeUpdaters, findRelease, githubCommand } from './release-core.mjs';
+import { validatePlan, resolveDependencyPins, assertDraft, rewriteUpdater, assertNoDowngrade, releaseNotes, mergeUpdaters, cefUpdaterPlatforms, findRelease, githubCommand } from './release-core.mjs';
 const scripts = path.dirname(fileURLToPath(import.meta.url));
 const plan = { sourceVersion: '2.0.5', configVersion: '2.0.5', desktop: true, ios: true, android: true, publish: true, cloudflare: true };
 test('one source version and valid platform/delivery selection are required', () => {
@@ -225,13 +225,39 @@ test('Android verification failure blocks upload and removes the decoded key', t
 test('desktop updater merge requires every platform, matching versions and consistent signatures', () => {
   const keys = ['darwin-aarch64', 'darwin-x86_64', 'linux-x86_64', 'windows-x86_64'];
   const fragments = keys.map(key => ({ version: '2.0.5', notes: '', platforms: { [key]: updater.platforms['darwin-aarch64'] } }));
-  const merged = mergeUpdaters(fragments, { ...options, releaseBody });
+  const cefPlatforms = Object.fromEntries(keys.map(key => [`${key}-cef`, updater.platforms['darwin-aarch64']]));
+  const merged = mergeUpdaters(fragments, { ...options, releaseBody, cefPlatforms });
   assert.equal(merged.notes, notes);
-  assert.equal(Object.keys(merged.platforms).length, 4);
-  assert.throws(() => mergeUpdaters(fragments, { ...options, releaseBody: releaseMarker }), /Missing desktop release notes/);
-  assert.throws(() => mergeUpdaters(fragments.slice(0, 3), options), /Missing desktop/);
-  assert.throws(() => mergeUpdaters([...fragments, { ...fragments[0], version: '2.0.4' }], options), /version mismatch/);
-  assert.throws(() => mergeUpdaters([...fragments, { version: '2.0.5', platforms: { 'darwin-aarch64': { signature: 'other' } } }], options), /Conflicting/);
+  assert.equal(Object.keys(merged.platforms).length, 8);
+  assert.throws(() => mergeUpdaters(fragments, { ...options, releaseBody: releaseMarker, cefPlatforms }), /Missing desktop release notes/);
+  assert.throws(() => mergeUpdaters(fragments.slice(0, 3), { ...options, cefPlatforms }), /Missing desktop/);
+  assert.throws(() => mergeUpdaters(fragments, { ...options, releaseBody }), /Missing desktop updater platform: darwin-aarch64-cef/);
+  assert.throws(() => mergeUpdaters([...fragments, { ...fragments[0], version: '2.0.4' }], { ...options, cefPlatforms }), /version mismatch/);
+  assert.throws(() => mergeUpdaters([...fragments, { version: '2.0.5', platforms: { 'darwin-aarch64': { signature: 'other' } } }], { ...options, cefPlatforms }), /Conflicting/);
+});
+
+test('CEF builds get their own updater entries from the signed CEF assets', () => {
+  // The asset names of the 2.0.13 release.
+  const names = [
+    'zditor_cef_2.0.5_darwin_aarch64_app.app.tar.gz', 'zditor_cef_2.0.5_darwin_aarch64_dmg.dmg',
+    'zditor_cef_2.0.5_darwin_x64_app.app.tar.gz', 'zditor_cef_2.0.5_linux_amd64_appimage.AppImage',
+    'zditor_cef_2.0.5_linux_amd64_deb.deb', 'zditor_cef_2.0.5_linux_x86_64_rpm.rpm',
+    'zditor_cef_2.0.5_windows_x64_msi.msi', 'zditor_cef_2.0.5_windows_x64_nsis.exe',
+  ];
+  const filenames = [...names, ...names.filter(name => !name.endsWith('.dmg')).map(name => `${name}.sig`), 'zditor_cef_2.0.4_linux_amd64_deb.deb', 'zditor_aarch64.app.tar.gz'];
+  const platforms = cefUpdaterPlatforms(filenames, { version: '2.0.5', repository: 'zditor/zditor-docs', signature: name => `sig:${name}` });
+  const url = name => `https://github.com/zditor/zditor-docs/releases/download/zditor-v2.0.5/${name}`;
+  assert.deepEqual(Object.fromEntries(Object.entries(platforms).map(([key, value]) => [key, value.url])), {
+    'darwin-aarch64-cef-app': url(names[0]), 'darwin-aarch64-cef': url(names[0]),
+    'darwin-x86_64-cef-app': url(names[2]), 'darwin-x86_64-cef': url(names[2]),
+    'linux-x86_64-cef-appimage': url(names[3]), 'linux-x86_64-cef': url(names[3]),
+    'linux-x86_64-cef-deb': url(names[4]), 'linux-x86_64-cef-rpm': url(names[5]),
+    'windows-x86_64-cef-msi': url(names[6]), 'windows-x86_64-cef': url(names[6]),
+    'windows-x86_64-cef-nsis': url(names[7]),
+  });
+  assert.equal(platforms['windows-x86_64-cef-nsis'].signature, `sig:${names[7]}.sig`);
+  // An installer without its signature cannot be offered as an update.
+  assert.equal(cefUpdaterPlatforms(names, { version: '2.0.5', repository: 'zditor/zditor-docs', signature: () => 'x' })['darwin-aarch64-cef'], undefined);
 });
 
 test('Android only requires keystore and password when alias/key password use defaults', t => {

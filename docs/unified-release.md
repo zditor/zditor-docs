@@ -37,6 +37,8 @@ Android 保存未签名的 Actions artifacts，iOS 完成签名归档与 IPA 内
    选择 iOS 时还会核对这些外部依赖的 TestFlight 清单。Release 说明取自应用 changelog，并记录来源及平台选择。
 2. **平台任务**：并行运行 8 项桌面构建、iOS 构建/上传、Android 构建/签名。桌面与已签名 Android 文件先上传草稿。
 3. **公开 Release**：所有所选任务成功后，汇总各桌面目标独立保存的 updater 元数据，检查 4 个目标的签名和安装包及 Android 签名产物齐全，再将草稿转为正式 Release。Android 单独发布不会改变 GitHub 的桌面 latest 标记。
+   CEF 版写入同一个 `latest.json`，但使用独立的 `<os>-<arch>-cef[-<安装包类型>]` 条目（如 `darwin-aarch64-cef-app`、`windows-x86_64-cef-nsis`），由带签名的 `zditor_cef_*` 文件生成；
+   应用的 CEF 构建只查这些条目，因此更新后仍是 CEF 版。4 个目标的 CEF 条目缺一不可。
 4. **R2**：认证下载并核对所有 Release 文件，安装包全部上传成功后才写版本目录及根目录 `latest.json`。
    更新器 URL 必须指向当前 Release 中实际存在、带签名的文件；拒绝将 R2 更新器降级。
    Android 单独发布只上传版本目录，不修改桌面更新器。

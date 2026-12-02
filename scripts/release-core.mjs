@@ -94,10 +94,31 @@ export function rewriteUpdater(updater, { version, repository, filenames, baseUr
   }
   return result;
 }
-export function mergeUpdaters(fragments, options) {
-  const required = ['darwin-aarch64', 'darwin-x86_64', 'linux-x86_64', 'windows-x86_64'];
+// CEF installers are uploaded as zditor_cef_<version>_<os>_<arch>_<bundle><ext> (assetNamePattern in release.yml).
+const CEF_ASSET = /^zditor_cef_(\d+\.\d+\.\d+)_(darwin|linux|windows)_(aarch64|x64|amd64|x86_64)_(app|appimage|deb|rpm|msi|nsis)\.(?:app\.tar\.gz|AppImage|deb|rpm|msi|exe)$/;
+const CEF_ARCH = { aarch64: 'aarch64', x64: 'x86_64', amd64: 'x86_64', x86_64: 'x86_64' };
+// The plain <os>-<arch>-cef entry mirrors Tauri's default <os>-<arch> entry for the Wry build.
+const CEF_DEFAULT_BUNDLE = { darwin: 'app', linux: 'appimage', windows: 'msi' };
+// CEF builds update from <os>-<arch>-cef-<bundle> (see src-tauri/src/updater_target.rs in the app),
+// so they never receive the Wry build that the default <os>-<arch> keys point to.
+export function cefUpdaterPlatforms(filenames, { version, repository, signature }) {
   const platforms = {};
-  for (const fragment of fragments) {
+  for (const filename of filenames) {
+    const match = filename.match(CEF_ASSET);
+    if (!match || match[1] !== version || !filenames.includes(`${filename}.sig`)) continue;
+    const [, , system, arch, bundle] = match;
+    const key = `${system}-${CEF_ARCH[arch]}-cef`;
+    const entry = { signature: signature(`${filename}.sig`), url: `https://github.com/${repository}/releases/download/zditor-v${version}/${encodeURIComponent(filename)}` };
+    platforms[`${key}-${bundle}`] = entry;
+    if (bundle === CEF_DEFAULT_BUNDLE[system]) platforms[key] = entry;
+  }
+  return platforms;
+}
+export function mergeUpdaters(fragments, options) {
+  const systems = ['darwin-aarch64', 'darwin-x86_64', 'linux-x86_64', 'windows-x86_64'];
+  const required = [...systems, ...systems.map(system => `${system}-cef`)];
+  const platforms = {};
+  for (const fragment of [...fragments, { version: options.version, platforms: options.cefPlatforms }]) {
     if (fragment.version?.replace(/^v/, '') !== options.version) throw new Error('Updater fragment version mismatch');
     for (const [key, value] of Object.entries(fragment.platforms || {})) {
       if (platforms[key] && JSON.stringify(platforms[key]) !== JSON.stringify(value)) throw new Error(`Conflicting updater entry: ${key}`);
@@ -194,9 +215,14 @@ function main() {
     }
     if (process.env.DESKTOP === 'true') {
       const fragments = fs.readdirSync('desktop-updaters').map(directory => JSON.parse(fs.readFileSync(path.join('desktop-updaters', directory, 'platform-updater.json'), 'utf8')));
-      const updater = mergeUpdaters(fragments, { version, repository, filenames, releaseBody: release.body });
       const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'zditor-updater-'));
       try {
+        // CEF jobs do not write updater JSON; their entries come from the signed CEF assets.
+        gh(['release', 'download', tag, '--repo', repository, '--dir', temporary, '--pattern', 'zditor_cef_*.sig']);
+        const cefPlatforms = cefUpdaterPlatforms(filenames, {
+          version, repository, signature: name => fs.readFileSync(path.join(temporary, name), 'utf8'),
+        });
+        const updater = mergeUpdaters(fragments, { version, repository, filenames, releaseBody: release.body, cefPlatforms });
         const file = path.join(temporary, 'latest.json');
         fs.writeFileSync(file, `${JSON.stringify(updater, null, 2)}\n`);
         gh(['release', 'upload', tag, '--repo', repository, '--clobber', file]);

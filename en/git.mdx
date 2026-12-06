@@ -1,0 +1,334 @@
+---
+title: "Git Guide"
+description: "Clone repositories, review and commit changes, and sync with remotes using Zditor's built-in Git."
+icon: "code-branch"
+---
+
+Zditor has Git built in, so Git doesn't need to be installed. The **Git** panel shows what has changed in your workspace and lets you stage, commit, pull and push, switch branches and browse the commit history. You can clone repositories from a Git connection or from your GitHub account, and the agent works with the same built-in Git.
+
+## Overview
+
+<CardGroup cols={2}>
+  <Card title="Clone and open" icon="download">
+    Clone an HTTPS repository, or one from your GitHub account. Each clone opens as a local workspace.
+  </Card>
+
+  <Card title="Review changes" icon="code-compare">
+    See staged and unstaged files with their status, and open each change as a unified or split diff.
+  </Card>
+
+  <Card title="Commit and sync" icon="arrows-rotate">
+    Commit with Cmd+Enter or Ctrl+Enter, then fetch, pull and push. The panel shows whether your branch is ahead of or behind the remote.
+  </Card>
+
+  <Card title="Branches and history" icon="code-branch">
+    Switch or create branches, browse the commit graph, and check out any commit.
+  </Card>
+
+  <Card title="Your work stays safe" icon="shield-halved">
+    A pull that would overwrite your local changes stops before it changes anything.
+  </Card>
+
+  <Card title="Agent support" icon="robot">
+    The agent can run Git commands and clone repositories from your connected GitHub accounts.
+  </Card>
+</CardGroup>
+
+## Where Git works
+
+Git works in local workspaces: folders on your device, including the clones that Git and GitHub connections create. Remote addresses follow these rules:
+
+- **HTTPS** remotes work everywhere. **SSH** remotes work on the desktop only.
+- `http://` and `git://` remotes are refused.
+- Don't put a user name or password in an HTTPS address. Enter credentials separately, as described in [HTTPS credentials](#https-credentials).
+
+## Get a repository into Zditor
+
+### Open an existing repository
+
+If a folder is already a Git repository, open it as your workspace and click **Git** to see its state.
+
+### Start a new repository
+
+In a workspace that isn't a repository, the Git panel shows **Not a Git repository**. Click **Initialize Repository** to create one in the workspace folder. Your files stay as they are and appear as new, untracked files until you commit them.
+
+### Clone with a Git repository connection
+
+<Steps>
+  <Step title="Add the repository">
+    Open **Settings → Integrations → Connections** and, under **Git repositories**, click **Add Git repository**.
+  </Step>
+
+  <Step title="Fill in the details">
+    Enter a **Display name** and the **Local path** for the repository; **Choose** opens a folder picker. To clone, enter the HTTPS address under **Remote repository (optional)**. You can also set an **Initial branch (optional)**, used only for the first clone, a **Remote username (optional)**, and an **Access key (read/write)** created at your Git provider.
+  </Step>
+
+  <Step title="Test the connection">
+    Click **Test connection**. Zditor checks that it can read the remote (**Read access verified**) and runs a push preflight (**Push preflight passed**). The test doesn't change anything on the remote, and branch protection or other repository rules can still reject a real push.
+  </Step>
+
+  <Step title="Save and open">
+    Click **Save and open**. If the local path already holds a repository, Zditor opens it. Otherwise it clones the remote into that path, or creates a new repository when you left the remote empty, and opens the folder as your workspace.
+  </Step>
+</Steps>
+
+Saved repositories are listed under **Git repositories** with the **Embedded Git** badge, and **Key stored** when an access key is saved. **Open** opens the repository as your workspace and **Edit** changes the connection. **Clone**, or **Initialize** for a connection without a remote, prepares the folder again, for example after it was deleted. If that folder already holds other files, Zditor shows **Directory is not empty** and offers to edit the connection.
+
+**Delete connection**, in the connection's editor, removes the connection and its saved key. The repository's files stay on your device.
+
+### Clone from your GitHub account
+
+The GitHub connection is separate from your Zditor account.
+
+<Steps>
+  <Step title="Connect GitHub">
+    In **Settings → Integrations → Connections**, under **GitHub account**, click **Connect GitHub account**. Zditor shows a code. Click **Copy code** and **Open GitHub authorization**, then enter the code on GitHub and authorize this device. If the code expires first, cancel and connect again.
+  </Step>
+
+  <Step title="Choose an account">
+    Click **Browse repositories**. Under **Repository access**, choose the personal or organization account where the GitHub App is installed. If no account is listed, install the App on your account and choose which repositories it can access: **Open GitHub**, under **Manage repository access**, takes you there.
+  </Step>
+
+  <Step title="Clone a repository">
+    Find the repository and click **Clone and open**. **Search loaded repositories** covers the repositories loaded so far; **Load more** loads the next ones. On the desktop, choose a folder: Zditor clones the repository into a new folder inside it, named after the repository. On iPhone, iPad and Android, enter a **Workspace directory** name instead.
+  </Step>
+</Steps>
+
+Zditor saves the clone under **Git repositories** and opens it as your workspace. Pulls and pushes in that repository use your GitHub authorization, so no token is needed. If the authorization expires or is revoked, click **Reconnect**. A repository marked **Read only** can be cloned, but not pushed to with this connection.
+
+<Note>
+  If **GitHub account** shows **Configure a GitHub App**, click **Configure**, enter the App's **Client ID** and **App slug** (the name at the end of `github.com/apps/your-app`), and click **Save App configuration**. These identifiers are public; no client secret or private key is needed.
+</Note>
+
+### SSH remotes on the desktop
+
+On the desktop, the built-in Git can fetch, pull and push over SSH, with remotes such as `git@github.com:owner/repo.git` or `ssh://user@host/path`. A **Git repositories** connection accepts only HTTPS addresses, `file://` addresses and local paths, so SSH applies to repositories you open as folders, and to clones made by the agent.
+
+Zditor first tries the keys loaded in your SSH agent, then `~/.ssh/id_ed25519`, `~/.ssh/id_ecdsa` and `~/.ssh/id_rsa`. A key protected by a passphrase works only through the SSH agent. If the address has no user name, Zditor uses your user name on the computer.
+
+### HTTPS credentials
+
+For HTTPS, Zditor uses only the credentials you give it in Zditor:
+
+- The access key saved with the **Git repositories** connection for this folder. It is kept in secure system storage and never written to Zditor's configuration.
+- For a repository cloned from your GitHub account, your GitHub authorization.
+- A **Remote username (optional)** and **Access token (optional)** entered in the Git panel's **Repository settings**. The token is kept in memory only, until you close the Git panel, and overrides the saved key in the meantime.
+
+If no user name is given, Zditor sends the token with the user name `x-access-token`.
+
+## The Git panel
+
+Click **Git** in the navigation rail on the left. The panel loads the repository the first time you open it and keeps showing that state until you refresh it or run a Git action. To reload it, open **More Git actions** and choose **Refresh**.
+
+At the top of the panel:
+
+- **The branch name.** Click it to switch branches.
+- **Changes** and **Commit history** switch between the list of changes and the commit graph.
+- **More Git actions** holds **Fetch remote updates**, **Pull**, **Push**, **Switch branch**, **Repository settings** and **Refresh**. It also shows how your branch compares with the remote.
+
+While a Git action runs, a progress bar appears at the top of the panel, and errors are shown there too.
+
+## Review changes
+
+The **Changes** view lists your changed files in two groups:
+
+- **Staged Changes**: the changes that go into the next commit
+- **Changes**: changes that aren't staged yet
+
+Each file shows a status letter. Point at the letter to see what it means:
+
+| Letter | Meaning |
+| --- | --- |
+| `M` | Modified |
+| `A` | Added |
+| `D` | Deleted |
+| `R` | Renamed |
+| `C` | Copied |
+| `T` | Type changed |
+| `U` | Untracked: a new file Git doesn't track yet |
+
+Files with merge conflicts are labeled **Conflict**.
+
+What you can do with a file:
+
+- **Click it** to open its diff in a tab.
+- **Stage** (**+**) or **Unstage** (**−**) it. The group headers have **Stage all changes** and **Unstage all changes**.
+- Open **More file actions** for **Open file**, and, for an unstaged file, **Discard change**. Discarding throws away the file's unstaged changes, and deletes the file if it is untracked.
+
+**Restore all changes**, in the **Changes** header, discards everything in that group: tracked files go back to their staged state and untracked new files are deleted. Staged changes are kept. Resolve any conflicts first.
+
+<Warning>
+  **Discard change** and **Restore all changes** ask you to confirm. They can't be undone.
+</Warning>
+
+### Diffs
+
+A diff tab shows the file's path, the number of hunks, and the lines added and removed. Use **Unified View** or **Split View** to change the layout, and **Refresh** to load the diff again.
+
+- A new, untracked file shows all its lines as added.
+- A binary file shows **Binary file changed**.
+- Lines longer than 4 KB are shortened to their first 512 bytes, followed by `…`.
+- If the file has no uncommitted changes left when the diff loads, for example after you commit it and click **Refresh**, the tab shows **This file no longer has uncommitted changes.**
+- When you switch to another tab and back, the diff keeps its scroll position and selected text.
+
+## Commit
+
+1. Stage the changes you want to commit.
+2. Type a message in **Commit message...**.
+3. Click **Commit**, or press Cmd+Enter (Ctrl+Enter on Windows and Linux).
+
+If nothing is staged, the button becomes **Stage all and commit**: it stages every change and commits it. Point at the button to see the branch the commit goes to, such as **Commit to main**. You can't commit while a file has a conflict.
+
+Commits need an author name and email. If Git has none for the repository, the commit fails with `Git author is not configured`. Open **More Git actions → Repository settings**, fill in **Author name** and **Author email**, and save. Zditor stores them in the repository's Git configuration.
+
+## Sync with the remote
+
+**More Git actions** shows how your branch compares with its tracking branch:
+
+| Status | Meaning |
+| --- | --- |
+| **Same commit** | Your branch and the remote branch are at the same commit. |
+| **Local is 2 commits ahead** | You have commits to push. |
+| **Local is 3 commits behind** | The remote has commits to pull. |
+| **Diverged: 1 ahead, 2 behind** | Both sides have new commits. See [When both sides have new commits](#when-both-sides-have-new-commits). |
+| **No tracking branch** | The branch has no tracking branch on the remote yet. **Push** sets one up. |
+| **No default remote configured** | The repository has no remote. |
+| **Detached HEAD** | You checked out a commit, not a branch. |
+| **No commits** | The repository has no commits yet. |
+
+The comparison uses the remote branch as of your last fetch, not the live remote.
+
+- **Fetch remote updates** downloads new commits from the remote without changing your files.
+- **Pull** brings the remote's new commits into your branch.
+- **Push** uploads your commits. If the branch has no tracking branch yet, Zditor pushes it to the remote and sets up tracking.
+
+If the remote has commits your branch doesn't, the push is rejected. Pull first, then push again.
+
+Before a pull, every open document in the repository must be saved. Otherwise Zditor stops with `Save or resolve open document changes before pull`. After the pull, open documents reload from disk. Switching branches and checking out commits work the same way.
+
+## When incoming changes would overwrite local files
+
+Zditor's Git checks before it writes anything. If the commits you are pulling would change a file you have modified, or replace an untracked file, the pull stops with a message such as `pull would overwrite local changes at notes/plan.md`. Nothing in your files or history changes. Local changes to files that the pull doesn't touch are kept.
+
+To continue, commit or discard your changes to the files listed, then pull again.
+
+### When both sides have new commits
+
+If your branch and the remote have both moved on, a pull has to merge or rebase. Zditor follows the repository's Git settings, such as `pull.rebase` and `pull.ff`:
+
+- **No setting:** the pull stops with `Need to specify how to reconcile divergent branches.` Zditor can't change these settings. Set one with another Git client, for example `git config pull.rebase false` to merge or `git config pull.rebase true` to rebase.
+- **Merge:** Zditor creates a merge commit titled as Git would, such as `Merge branch 'main' of https://github.com/owner/repo`. It refuses while you have staged changes.
+- **Rebase:** Zditor replays your local commits on top of the remote's. Commit or discard staged changes and changes to tracked files first.
+- **Fast-forward only** (`pull.ff=only`): the pull stops, because the branches can't be fast-forwarded.
+
+If merging or rebasing would cause a conflict, the pull stops and lists the conflicting files, and your commits and files are not changed. Resolve the merge with another Git client, then pull again. Zditor also refuses to merge branches that share no history.
+
+## Branches and history
+
+### Switch and create branches
+
+Click the branch name at the top of the panel to see **Local branches** and **Remote branches**, and choose one. Choosing a remote branch creates a local branch that tracks it.
+
+**More Git actions → Switch branch** opens a panel where you can **Search branches**, or type a **New branch name** and click **Create and switch branch** to start a branch at the current commit. Press Esc or click **Close panel** to close it.
+
+Switching needs a clean working tree. With uncommitted changes, Zditor shows **Resolve uncommitted changes before switching revisions.** Commit or discard them first.
+
+### Commit history
+
+**Commit history** shows the commit graph, 50 commits at a time; **Load more** shows more. Each row shows the commit's summary, author, date, and any branches or tags that point to it. The toolbar at the bottom has:
+
+- **History scope**: **All branches** or **Current branch**
+- **Reveal current commit**, which scrolls to the commit you have checked out
+
+Click a commit to see its details: **Copy commit ID**, **Checkout**, and the changed files with the lines added and removed, or **Binary**. Click a file to open that commit's diff for it. A merge commit is compared with its first parent.
+
+**Checkout** asks you to confirm, then puts you on that commit in detached HEAD without moving any branch. The branch name shows the commit's ID with **Detached HEAD**. To keep working, switch back to a branch or create a new one.
+
+## Hooks and signed commits
+
+Zditor's Git doesn't run Git hooks and can't sign commits. Instead of skipping them, it refuses:
+
+- **Commit** stops when the repository has an executable `pre-commit`, `prepare-commit-msg`, `commit-msg` or `post-commit` hook.
+- **Merge commits**, including those a pull creates, stop for `pre-merge-commit`, `prepare-commit-msg`, `commit-msg` or `post-merge`.
+- **Push** stops for `pre-push`.
+- **Commit** stops when the repository requires signed commits (`commit.gpgSign`).
+
+Hooks are looked up in `core.hooksPath` or `.git/hooks`. For these repositories, use a Git client that runs hooks or signs commits.
+
+## Git LFS
+
+In repositories that use Git LFS (files marked `filter=lfs` in `.gitattributes`), Zditor works with the repository's local LFS store:
+
+- Staging an LFS file stores its content in the local store and stages a pointer to it, as Git LFS does.
+- Checking out or restoring a file writes it from the local store. If the content isn't there, the operation stops with `LFS object … is unavailable locally; fetch it with Git LFS`.
+- Zditor doesn't download or upload LFS content. Fetch and push LFS objects with a Git client that has Git LFS installed.
+
+Files that need another Git filter, one with a configured clean or smudge command, are refused with a message that the filter needs a Git client that runs it.
+
+## Working with the agent
+
+The agent uses the same built-in Git, through a `git` tool. You can ask it to:
+
+- Check the status, and read diffs, logs, blame, and files at any revision
+- Stage and commit, amend the last commit, and create, switch, rename or delete branches
+- Merge, rebase, cherry-pick or revert commits
+- Stash changes, create tags, manage remotes, and fetch, pull, push or clone
+- List the repositories your connected GitHub accounts can access, and clone one into a new folder of the current workspace
+
+What to expect:
+
+- In **Always ask**, every Git or GitHub action needs your approval.
+- Merge, rebase, cherry-pick and revert stop without changing anything when a conflict would occur. Rebase is never interactive.
+- The agent can read Git settings, but can change only `user.name` and `user.email`.
+- Adding worktrees and updating submodules need a Git client.
+- Cloning from GitHub doesn't switch workspaces or save a Git connection.
+- The agent can use Git in local workspaces, including repositories opened from a Git or GitHub connection, on the desktop and on iPhone, iPad and Android, where only HTTPS remotes work. It can't use Git in S3, WebDAV or SSH workspaces.
+
+See the [Agent Guide](/en/agent-guide) for permission modes and approvals.
+
+## On iPhone, iPad, and Android
+
+To open source control, tap **Switch view** in the workspace and choose **Source control** under **View**. On iPad, **Source control** is also in the sidebar. It works as on the desktop, with these differences:
+
+- In a workspace without a repository, **Set up source control** offers **Create Git repository**.
+- Changes are grouped as **Staged** and **Unstaged**, and **Filter by name or path** narrows the list. Tap a file to see its diff, or open its actions: **View changes**, **Open file**, **Stage** or **Unstage**, and **Discard changes**.
+- The diff can be shown unified or split. It has **Wrap lines**, **Previous change** and **Next change**, and a way to copy the diff. **Stage file** or **Unstage** stages or unstages the file from there.
+- **Repository actions** holds **Commit history**, **Switch branch**, **Fetch remote updates**, **Pull**, **Push**, **Stage all and commit**, **Commit and push**, **Refresh** and **Repository settings**.
+- If nothing is staged when you commit, all changes are staged first. **Commit and push** pushes right after the commit.
+- In **Repository settings**, an access token you type is kept in memory only and cleared when you leave the view. Otherwise the key saved with the Git connection is used.
+- Only HTTPS remotes work. SSH remotes are refused.
+- If a pull has conflicts, resolve the merge with a desktop Git client, then retry.
+
+Connections work a little differently too. Each repository from **Git repositories** is kept as its own workspace folder in the app: enter a **Workspace directory** name instead of a local path (leave it blank to use the repository name), save, then tap **Clone** or **Initialize** in the list.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do I need to install Git?" icon="question">
+    No. Zditor has Git built in. The Git panel and the agent both use it, on the desktop and on iPhone, iPad and Android.
+  </Accordion>
+
+  <Accordion title="Why does the Git panel say No local workspace?" icon="question">
+    Git works only in local workspaces. Open a folder on your device, or clone the repository with **Git repositories** or **GitHub account** in **Settings → Integrations → Connections**.
+  </Accordion>
+
+  <Accordion title="Why does a pull stop when both sides have new commits?" icon="question">
+    Zditor merges or rebases according to the repository's `pull.rebase` or `pull.ff` setting. Without one, the pull stops and nothing changes. Set it with another Git client, then pull again. See [When both sides have new commits](#when-both-sides-have-new-commits).
+  </Accordion>
+
+  <Accordion title="Why was my push rejected?" icon="question">
+    Usually the remote has commits that your branch doesn't. Pull first, then push again. Branch protection and other rules on the remote can also reject a push.
+  </Accordion>
+
+  <Accordion title="Why does committing fail with a message about a hook?" icon="question">
+    The repository has an executable Git hook, which Zditor's Git can't run. Rather than skip it, Zditor refuses to commit. Commit in a Git client that runs hooks. See [Hooks and signed commits](#hooks-and-signed-commits).
+  </Accordion>
+
+  <Accordion title="Can I use SSH remotes?" icon="question">
+    On the desktop, yes. Zditor uses the keys in your SSH agent, then `id_ed25519`, `id_ecdsa` or `id_rsa` in `~/.ssh`. On iPhone, iPad and Android, use an HTTPS remote.
+  </Accordion>
+
+  <Accordion title="Where is my access key stored?" icon="question">
+    An access key saved with a Git connection is kept in secure system storage and never written to Zditor's configuration. A token typed into **Repository settings** is kept in memory only.
+  </Accordion>
+</AccordionGroup>

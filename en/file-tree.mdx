@@ -56,6 +56,10 @@ The bar at the bottom of the panel has three parts:
 
 Click a file or folder to select it. The selected item is highlighted.
 
+### Files that cannot be previewed
+
+When you open a file that Zditor cannot preview, its tab shows the file name, its path, and **Preview unavailable**. In a local workspace on macOS, Windows, or Linux, the tab also has an **Open with Default App** button and a **Show in folder** button. On macOS, an application (`.app`) gets an **Open application** button instead, which launches it.
+
 ### Rename
 
 <AccordionGroup>
@@ -115,7 +119,7 @@ If the file, or anything inside the folder, is open in a tab, Zditor first asks 
 <AccordionGroup>
   <Accordion icon="copy" title="Copy">
     1. Right-click a file or folder and choose **Copy**
-    2. The item gets a yellow outline and a **Copy** label
+    2. The item gets a gold outline and a **Copy** label
   </Accordion>
 
   <Accordion icon="scissors" title="Cut">
@@ -240,7 +244,7 @@ Right-click the empty area of the file tree to open the menu for the workspace r
 
 ## Workspace management
 
-A workspace is the folder whose files the tree shows. On an empty tab you can also choose **Open Workspace** to open an existing folder, or **New Workspace** to create an empty folder and open it.
+A workspace is the folder whose files the tree shows. In an Agent tab on desktop, the **Create New** menu (the **+** button at the top of the tab) also has **Open Workspace**, to open an existing folder, and **New Workspace**, to create an empty folder and open it.
 
 ### Switch workspaces
 
@@ -248,10 +252,10 @@ A workspace is the folder whose files the tree shows. On an empty tab you can al
 2. Choose a workspace from the menu, or choose **Open Directory** to pick a folder in the system folder picker
 3. Zditor loads the new workspace
 
-If Agent tabs are open, Zditor asks you to confirm the switch, because their connections to the current workspace close. Your tabs and session history are kept and reconnect when you return to that workspace.
+If Agent tabs are open, Zditor asks you to confirm the switch, because their connections to the current workspace close and any running Agent tasks are interrupted. Your tabs and session history are kept and reconnect when you return to that workspace.
 
 <Tip>
-  Each workspace can have a window of its own. Choose **Open Folder in New Window…**, or `Cmd`-click a workspace in the menu (`Ctrl`-click on Windows and Linux), to open it in a new window. If a workspace is already open in another window, choosing it brings that window to the front.
+  On desktop, each workspace can have a window of its own. While a workspace is open, the workspace menu also has **Open Folder in New Window…**, which opens the folder you pick in a new window. If you choose a workspace that is already open in another window, Zditor tells you so and offers **Go to Window**.
 </Tip>
 
 ### Remote workspaces
@@ -259,7 +263,7 @@ If Agent tabs are open, Zditor asks you to confirm the switch, because their con
 Workspaces do not have to be on this computer. Add a connection in **Settings → Integrations → Connections**:
 
 - **S3** storage, **WebDAV** servers, and folders on **SSH** hosts appear as their own groups in the workspace menu and in the **⋮** panel.
-- A **Git** connection keeps a local clone of the repository and opens it like any other folder.
+- A **Git** connection keeps a local clone of the repository and opens it like any other folder. So does a repository you clone from a **GitHub** account with **Clone and open**.
 
 In S3, WebDAV, and SSH workspaces, **Open in Folder** is not available, and the tree does not refresh by itself when files change on the server. Use **Refresh** to see the latest files.
 
@@ -318,7 +322,7 @@ In a local workspace, the file tree watches the workspace root and every expande
   </Accordion>
 
   <Accordion title="Can I open multiple files at once?" icon="question">
-    Yes. Each file opens in its own tab when you click it. Use **Open in Right Split** to see two files side by side.
+    Yes. Each file opens in its own tab when you click it. Use **Open in Right Split** to see two files side by side. When you come back to a Markdown or code tab, its scroll position, selection, undo history, and unsaved edits are as you left them.
   </Accordion>
 
   <Accordion title="Why is Open in Folder unavailable?" icon="question">

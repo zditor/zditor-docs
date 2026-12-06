@@ -1,0 +1,108 @@
+---
+title: "Viste dati"
+description: "Sfoglia e modifica i record di una classe SuperTag come tabella, galleria o diagramma di Gantt."
+icon: "table-cells"
+---
+
+Una vista dati mostra in una scheda tutti i record di una classe [SuperTag](/it/supertag). I record sono i file Markdown la cui proprietà `class` ha il nome della classe, e le colonne sono i campi elencati nel file di schema della classe. Ciò che modifichi in una vista dati viene scritto nel [frontmatter](/it/frontmatter) dei record.
+
+## Aprire una vista dati
+
+- Nella barra laterale **Calendario**, apri la scheda **Oggetti** e fai clic su una classe.
+- In un documento, fai clic su un riferimento SuperTag, poi sul nome della classe nella barra degli strumenti che compare.
+
+La scheda prende il nome della classe e si apre nella vista **Tabella**.
+
+## Viste
+
+Passa da una vista all’altra con i pulsanti in cima alla scheda:
+
+| Vista | Mostra |
+| --- | --- |
+| **Tabella** | Una riga per record e una colonna per campo |
+| **Galleria** | Una card per record, con l’immagine di copertina e i campi dell’intestazione; se raggruppata, una bacheca con una colonna per gruppo |
+| **Gantt** | Ogni record su una sequenza temporale, dalla data di inizio alla data di fine |
+
+Non esiste una vista Kanban separata: raggruppa la **Galleria** per ottenere una [bacheca](#bacheca).
+
+## Cercare, ordinare, filtrare e raggruppare
+
+La barra degli strumenti offre questi strumenti, che valgono per tutte le viste:
+
+- **Cerca**: fai clic sulla lente d’ingrandimento oppure premi `Cmd + F` (`Ctrl + F` su Windows e Linux). Un record corrisponde quando uno qualsiasi dei valori delle sue proprietà contiene il testo, senza distinguere tra maiuscole e minuscole. `Escape` chiude la ricerca e la cancella.
+- **Ordina**: scegli un campo in **Ordina per**, poi **Crescente** o **Decrescente**. Aggiungi altre regole per ordinare in base a più campi in successione.
+- **Filtra**: scegli un campo, un operatore (**contiene**, **è uguale a**, **inizia con**, **è vuoto**, **non è vuoto**, `>` o `<`) e un valore. Un record deve soddisfare tutti i filtri.
+- **Raggruppa**: scegli un campo in **Raggruppa per** per raggruppare i record in base al suo valore. I campi immagine non si possono usare. **Cancella selezione** rimuove il raggruppamento.
+- Il pulsante di aggiornamento aggiorna l’indice delle tue note in Zditor, così compaiono i record nuovi e rinominati.
+- **Altre azioni** (⋯): mostra o nascondi le colonne in **Visibilità colonne**, oppure tutte insieme con **Mostra tutte** e **Nascondi tutte**, e fai clic su **Esporta CSV** per salvare i record in un file CSV.
+
+Zditor ricorda le regole di ordinamento, i filtri, il raggruppamento, la visibilità e l’ordine delle colonne di ogni classe.
+
+## Tabella
+
+Ogni riga è un record. La colonna **Percorso del file** mostra il file del record; fai clic su di esso per aprirlo. Le altre colonne sono i campi della classe.
+
+- **Modificare un valore**: fai clic su una cella. Le celle di testo e numeriche si modificano direttamente: premi `Enter` o fai clic altrove per salvare, oppure premi `Escape` per annullare. Gli altri tipi di campo aprono un controllo adatto, come un elenco di opzioni, un selettore di date, un cursore di avanzamento o il selettore di immagini.
+- **Disporre le colonne**: trascina il bordo dell’intestazione di una colonna per ridimensionarla, oppure trascina la sua maniglia per spostarla.
+- **Selezionare righe**: passa il puntatore sul numero di una riga per trasformarlo in una casella di controllo, oppure usa la casella nella riga di intestazione per selezionare tutte le righe. La barra sotto la tabella mostra allora il numero di righe selezionate, con **Esporta** per salvarle in CSV ed **Elimina** per eliminarle. Senza selezione, mostra il numero di record.
+- **Azioni della riga**: il pulsante ⋯ alla fine di una riga (**Altre azioni**) contiene **Apri file** ed **Elimina riga**.
+
+Quando i record sono raggruppati, ogni gruppo ha un’intestazione con il suo numero di record. Fai clic sull’intestazione per comprimere o espandere il gruppo.
+
+### Modificare un campo
+
+Fai clic sull’intestazione di una colonna per aprire **Modifica campo**, che cambia il modo in cui il campo è definito nel file di schema della classe:
+
+- **Nome visualizzato** (obbligatorio)
+- **Tipo**, con un’icona per ogni tipo di campo
+- **Descrizione del campo**
+- **Opzioni**, separate da virgole, obbligatorie per i campi a selezione singola e a selezione multipla
+
+La chiave del campo è mostrata in alto e qui non si può cambiare, e i valori salvati nei record restano invariati. Fai clic su **Conferma** per salvare. Se il salvataggio non riesce, la finestra conserva ciò che hai inserito, così puoi riprovare.
+
+## Galleria
+
+Ogni card mostra l’immagine di copertina del record, se ne ha una, con l’area del titolo e la riga di informazioni disposte come nell’intestazione del documento (consulta [Frontmatter](/it/frontmatter#intestazione-del-documento)). La proprietà `warm` del record imposta il tono della card.
+
+- L’ultima card, **Nuovo record**, aggiunge un record.
+- Passa il puntatore su una card per mostrarne la barra degli strumenti: **Cambia copertina**, **Cambia tono**, **Apri** ed **Elimina file**.
+
+### Bacheca
+
+Quando i record sono raggruppati, la galleria diventa una bacheca con una colonna per gruppo, che mostra il nome del gruppo e il numero di card. Per i campi a selezione singola e a selezione multipla, le colonne seguono l’ordine delle opzioni del campo e includono le opzioni che nessun record usa ancora. Fai clic su **+** in cima a una colonna, o su **Nuovo** in fondo, per aggiungere un record che ha già il valore di quella colonna.
+
+## Gantt
+
+Il diagramma di Gantt colloca ogni record su una sequenza temporale. Scegli nella sua barra degli strumenti i campi da usare:
+
+- **Inizio**: il campo data in cui inizia una barra. Se la classe ha un solo campo data, si chiama **Sequenza temporale**.
+- **Fine**: il campo data in cui termina una barra, proposto quando la classe ha due o più campi data.
+- **Avanzamento**: un campo di avanzamento che riempie ogni barra, oppure **Nessuno**.
+
+Si possono usare i campi data e data e ora. All’inizio, Zditor usa il primo e il secondo campo data e il primo campo di avanzamento. Un record che inizia e finisce lo stesso giorno, o che non ha una data di fine, viene mostrato come milestone. Un record senza data di inizio mostra solo il suo nome.
+
+Usa **Riduci** e **Ingrandisci**, oppure tieni premuto `Ctrl` e scorri, per cambiare la scala; con lo zoom ridotto, la sequenza temporale è suddivisa in settimane invece che in giorni. **Oggi** scorre fino alla data corrente. Il giorno corrente è segnato sulla sequenza temporale, e così i fine settimana quando sono mostrati i giorni. Fai clic su un nome nella colonna **Nome dell’attività** per aprire il record.
+
+## Aggiungere ed eliminare record
+
+<Note>
+  **Nuovo record** e **Nuovo** creano un file chiamato `untitled_<timestamp>.md` nella cartella radice dello spazio di lavoro, con la classe e i campi del file di schema. Rinominalo o spostalo come qualsiasi altro file. Per creare un record con un nome nella cartella del documento corrente, usa **Crea riga** nel menu `#`; consulta [SuperTag](/it/supertag).
+</Note>
+
+<Warning>
+  Eliminare un record con **Elimina**, **Elimina riga** o **Elimina file** elimina il suo file Markdown dallo spazio di lavoro. Zditor non chiede conferma.
+</Warning>
+
+## iPhone e iPad
+
+Su iPhone e iPad, le viste dati usano controlli nativi. Il selettore della vista, **Cerca** e **Altro** condividono un’unica barra degli strumenti, in cui la vista selezionata è mostrata nel colore del tema. Su iPhone la barra fluttua in fondo allo schermo e i record scorrono sotto di essa; su iPad si trova nella riga superiore, con le azioni della pagina. **Altro** contiene **Ordina**, **Filtra**, **Raggruppa**, **Colonne** (con **Mostra tutte** e **Nascondi tutte**), **Ordine delle colonne**, **Aggiorna** ed **Esporta CSV**.
+
+Il pulsante in cima alla pagina dipende dalla vista:
+
+- **Tabella**: tocca **Modifica** per selezionare le righe. A sinistra compare una colonna di selezione, e la barra in basso contiene **Seleziona tutto** (tienilo premuto per **Esporta**) ed **Elimina**. Tocca **Fine** quando hai finito. Fuori dalla selezione, tocca una cella per modificarne il valore, l’intestazione di una colonna per modificare il campo, oppure il pulsante ⋯ di una riga per **Apri file** ed **Elimina riga**.
+- **Galleria**: tocca **Nuovo record** (+) per aggiungere un record; se la galleria è raggruppata, scegli prima il gruppo. Le copertine salvate nello spazio di lavoro si caricano in background. Tocca il pulsante ⋯ di una card per **Apri file**, **Cambia copertina** e le altre immagini del record, **Cambia tono** ed **Elimina riga**.
+- **Gantt**: tocca **Altro** per scegliere i campi **Inizio**, **Fine** e **Avanzamento**, andare a **Oggi**, oppure per **Riduci** e **Ingrandisci**.
+
+## Android
+
+Su Android, una barra in fondo alla vista dati contiene il campo di ricerca e i pulsanti per la vista, **Ordina**, **Filtra**, **Raggruppa** e **Altre azioni**, che aprono menu nativi. **Altre azioni** contiene **Colonne**, **Ordine delle colonne**, **Aggiorna** ed **Esporta CSV**. Ogni card della galleria e ogni riga della tabella hanno un pulsante ⋯: le righe offrono **Apri file** ed **Elimina riga**, e le card offrono anche **Cambia copertina** e **Cambia tono**.

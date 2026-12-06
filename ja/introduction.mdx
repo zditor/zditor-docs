@@ -4,7 +4,7 @@ description: "Zditor の概要と、このドキュメントの読み始め方�
 icon: "compass"
 ---
 
-Zditor は、選んだフォルダー内のファイルを直接扱う Markdown エディターです。数式や脚注、構造化されたメタデータを含むノートを書いたり、PDF を変更せずに注釈を付けたり、キャンバスに描いたり、組み込みのエージェントにファイルを使った作業を任せたりできます。
+Zditor は、選んだフォルダー内のファイルを直接扱う Markdown エディターです。macOS、Windows、Linux と、iPhone、iPad、Android で動作します。数式や脚注、構造化されたメタデータを含むノートを書いたり、ノートのまとまりを表、ギャラリー、ガントチャートとして閲覧したり、PDF を変更せずに注釈を付けたり、キャンバスに描いたり、組み込みのエージェントにファイルを使った作業を任せたりできます。
 
 <Frame>
   <img src="/images/workspace.webp" alt="Zditor で開いたノート。Markdown のソースと書式が適用されたテキストが並んでいる" style={{ borderRadius: '0.5rem' }} />
@@ -48,6 +48,10 @@ Zditor は、選んだフォルダー内のファイルを直接扱う Markdown 
   <Card title="SuperTag" icon="hashtag" href="/ja/supertag">
     Markdown ファイルをレコードとして扱い、ほかのノートの中から参照します。
   </Card>
+
+  <Card title="キャンバス" icon="shapes" href="/ja/canvas">
+    Excalidraw のキャンバスに図やスケッチを描きます。
+  </Card>
 </CardGroup>
 
 ## 整理と閲覧
@@ -57,8 +61,16 @@ Zditor は、選んだフォルダー内のファイルを直接扱う Markdown 
     ワークスペース内のファイルを作成、移動、整理します。
   </Card>
 
+  <Card title="データビュー" icon="table-cells" href="/ja/data-views">
+    SuperTag のクラスのレコードを、表、ギャラリー、ガントチャートとして閲覧・編集します。
+  </Card>
+
   <Card title="ナレッジグラフ" icon="diagram-project" href="/ja/knowledge-graph">
     ファイル同士のリンクのつながりを確認します。
+  </Card>
+
+  <Card title="Git" icon="code-branch" href="/ja/git">
+    ワークスペースが Git リポジトリのとき、変更を確認し、ステージしてコミットします。
   </Card>
 
   <Card title="PDF の注釈" icon="file-text" href="/ja/pdf-annotations">
@@ -71,6 +83,10 @@ Zditor は、選んだフォルダー内のファイルを直接扱う Markdown 
 <CardGroup cols={3}>
   <Card title="エージェント" icon="robot" href="/ja/agent-guide">
     モデルを接続し、組み込みのエージェントにファイルを使った作業を任せます。
+  </Card>
+
+  <Card title="Computer Use" icon="computer-mouse" href="/ja/computer-use">
+    エージェントに macOS と Windows のアプリを操作させたり、共有したブラウザーのタブを読み取らせたりします。
   </Card>
 
   <Card title="MCP" icon="server" href="/ja/mcp-guide">

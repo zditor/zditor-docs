@@ -31,7 +31,9 @@ Zditor ofrece atajos de teclado para editar, dar formato, cambiar la estructura 
 | --- | --- |
 | `Mod-K` | Abrir la búsqueda |
 | `Mod-S` | Guardar el documento actual |
-| `Mod-F` | Buscar en el documento actual |
+| `Mod-F` | Buscar en el documento actual. En una pestaña de PDF, lienzo, vista de datos o grafo, abrir su búsqueda |
+
+En la barra de búsqueda de un documento Markdown, `Enter` va a la coincidencia siguiente, `Shift-Enter` va a la anterior y `Escape` cierra la barra.
 
 ### Modos de vista
 
@@ -94,7 +96,7 @@ Funcionan en el documento Markdown activo. Pulsa de nuevo el mismo atajo para vo
 | `Mod-T` | Insertar una tabla de 3 × 3 |
 
 <Note>
-  Los atajos de marcas de revisión y de fórmulas necesitan los complementos **Track changes** y **Math formulas**, que están activados de forma predeterminada en **Settings → Integrations → Plugins**.
+  Los atajos de marcas de revisión y de fórmulas necesitan los complementos **Control de cambios** y **Fórmulas matemáticas**, que están activados de forma predeterminada en **Ajustes → Integraciones → Complementos**.
 </Note>
 
 ## Niveles de título
@@ -223,6 +225,8 @@ Con una fórmula en bloque seleccionada, pulsa `Enter` para editarla. Consulta [
 | --- | --- |
 | `Mod-Shift-M` | Añadir un bloque de frontmatter, a partir del primer párrafo de un documento que no lo tenga (consulta [Frontmatter](/es/frontmatter)) |
 | `Mod-Shift-V` | Activar o desactivar un bloque HTML |
+| `Enter` | Con un bloque de código seleccionado, editar su código fuente |
+| `Space` | Con una imagen seleccionada, abrir la vista previa de la imagen |
 
 ### Menú de sugerencias
 
@@ -233,6 +237,7 @@ Estas teclas funcionan en los menús `/`, `@` y `#`.
 | `ArrowUp` | Subir en la lista |
 | `ArrowDown` | Bajar en la lista |
 | `Tab` / `Shift-Tab` | Ir al elemento siguiente o al anterior |
+| `Ctrl-N` / `Ctrl-P` | Ir al elemento siguiente o al anterior (la tecla `Control`, también en macOS) |
 | `ArrowRight` | Abrir el grupo resaltado |
 | `ArrowLeft` | Salir de un grupo |
 | `Enter` | Elegir el elemento resaltado o abrir el grupo resaltado |
@@ -243,31 +248,31 @@ En el selector de emojis que abre `:`, las flechas recorren la cuadrícula, `Ent
 
 ## Personalizar atajos
 
-En la versión de escritorio, abre **Settings → Personal → Keyboard shortcuts**.
+En la versión de escritorio, abre **Ajustes → Personal → Atajos de teclado**.
 
 <Steps>
   <Step title="Busca la asignación">
-    Busca por nombre, elige una categoría o cambia entre **All Bindings**, **Commands** y **Semantic Intents**.
+    Busca por nombre, elige una categoría o cambia entre **Todas las asignaciones**, **Comandos** y **Teclas semánticas**.
   </Step>
   <Step title="Graba las teclas nuevas">
     Haz clic en el campo de teclas de la asignación y pulsa la nueva combinación. Pulsa `Escape` para cancelar.
   </Step>
   <Step title="Revisa los conflictos">
-    Una asignación que choca con otra de la misma categoría muestra la etiqueta **Conflict**. **Conflicts only** muestra solo esas asignaciones.
+    Una asignación que choca con otra de la misma categoría muestra la etiqueta **Conflicto**. **Solo conflictos** muestra solo esas asignaciones.
   </Step>
 </Steps>
 
-Las asignaciones modificadas muestran la etiqueta **Customized** y un botón **Reset to default**. **Reset All** restablece todos los valores predeterminados.
+Las asignaciones modificadas muestran la etiqueta **Personalizado** y un botón **Restablecer valor predeterminado**. **Restablecer todo** te pide que confirmes con **Restablecer** y después restablece todos los valores predeterminados.
 
 <Tip>
-  Las asignaciones marcadas como **Readonly** no se pueden cambiar. Entre ellas están la búsqueda, el guardado y el zoom, las teclas dentro de los bloques de código y las fórmulas, y las teclas semánticas como `Enter`, `Tab` y `Backspace`. Los cambios se aplican al instante.
+  Las asignaciones marcadas como **Solo lectura** no se pueden cambiar. Entre ellas están la búsqueda, el guardado y el zoom, las teclas dentro de los bloques de código y las fórmulas, y las teclas semánticas como `Enter`, `Tab` y `Backspace`. Los cambios se aplican al instante.
 </Tip>
 
 ## Preguntas frecuentes
 
 <AccordionGroup>
   <Accordion title="¿Por qué no funciona un atajo?" icon="question">
-    Comprueba si el editor tiene el foco, si el tipo de nodo actual admite esa acción, si cambiaste la asignación en **Settings → Personal → Keyboard shortcuts** y si el sistema operativo capturó el atajo antes.
+    Comprueba si el editor tiene el foco, si el tipo de nodo actual admite esa acción, si cambiaste la asignación en **Ajustes → Personal → Atajos de teclado** y si el sistema operativo capturó el atajo antes.
   </Accordion>
 
   <Accordion title="¿Los atajos son distintos en macOS?" icon="question">
@@ -275,6 +280,6 @@ Las asignaciones modificadas muestran la etiqueta **Customized** y un botón **R
   </Accordion>
 
   <Accordion title="¿Puedo personalizarlo todo?" icon="question">
-    No. Las asignaciones marcadas como **Readonly** en los ajustes conservan sus valores predeterminados, y el sistema operativo reserva algunos atajos.
+    No. Las asignaciones marcadas como **Solo lectura** en los ajustes conservan sus valores predeterminados, y el sistema operativo reserva algunos atajos.
   </Accordion>
 </AccordionGroup>

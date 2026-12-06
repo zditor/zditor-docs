@@ -1,0 +1,108 @@
+---
+title: "Vistas de datos"
+description: "Consulta y edita los registros de una clase de SuperTag como tabla, galería o diagrama de Gantt."
+icon: "table-cells"
+---
+
+Una vista de datos muestra todos los registros de una clase de [SuperTag](/es/supertag) en una pestaña. Los registros son los archivos Markdown cuya propiedad `class` tiene el nombre de la clase, y las columnas son los campos que indica el archivo de estructura de la clase. Lo que cambias en una vista de datos se escribe en el [frontmatter](/es/frontmatter) de los registros.
+
+## Abrir una vista de datos
+
+- En la barra lateral **Calendario**, abre la pestaña **Objetos** y haz clic en una clase.
+- En un documento, haz clic en una referencia de SuperTag y después en el nombre de la clase, en la barra de herramientas que aparece.
+
+La pestaña lleva el nombre de la clase y se abre en la vista **Tabla**.
+
+## Vistas
+
+Cambia de vista con los botones de la parte superior de la pestaña:
+
+| Vista | Muestra |
+| --- | --- |
+| **Tabla** | Una fila por registro y una columna por campo |
+| **Galería** | Una tarjeta por registro, con su imagen de portada y los campos del encabezado; si está agrupada, un tablero con una columna por grupo |
+| **Gantt** | Cada registro en una línea de tiempo, desde su fecha de inicio hasta su fecha de fin |
+
+No hay una vista Kanban aparte: agrupa la **Galería** para obtener un [tablero](#tablero).
+
+## Buscar, ordenar, filtrar y agrupar
+
+La barra de herramientas ofrece estas opciones, que se aplican a todas las vistas:
+
+- **Buscar**: haz clic en la lupa o pulsa `Cmd + F` (`Ctrl + F` en Windows y Linux). Un registro coincide cuando alguno de los valores de sus propiedades contiene el texto, sin distinguir mayúsculas de minúsculas. `Escape` cierra la búsqueda y la borra.
+- **Ordenar**: elige un campo en **Ordenar por** y después **Asc.** o **Desc.**; añade más reglas para ordenar por varios campos sucesivamente.
+- **Filtrar**: elige un campo, un operador (**contiene**, **es**, **empieza por**, **está vacío**, **no está vacío**, `>` o `<`) y un valor. Un registro tiene que cumplir todos los filtros.
+- **Agrupar**: elige un campo en **Agrupar por** para agrupar los registros según su valor. No se pueden usar los campos de imagen. **Anular selección** quita la agrupación.
+- El botón de actualizar actualiza el índice de tus notas en Zditor, para que aparezcan los registros nuevos y los renombrados.
+- **Más acciones** (⋯): muestra u oculta columnas en **Visibilidad de columnas**, o todas a la vez con **Mostrar todas** y **Ocultar todas**, y haz clic en **Exportar CSV** para guardar los registros como un archivo CSV.
+
+Zditor recuerda las reglas de orden, los filtros, la agrupación, la visibilidad de las columnas y el orden de las columnas de cada clase.
+
+## Tabla
+
+Cada fila es un registro. La columna **Ruta del archivo** muestra el archivo del registro; haz clic en la ruta para abrir el archivo. Las demás columnas son los campos de la clase.
+
+- **Editar un valor**: haz clic en una celda. Las celdas de texto y de número se editan directamente en la celda: pulsa `Enter` o haz clic fuera para guardar, o pulsa `Escape` para cancelar. Los demás tipos de campo abren un control adecuado, como una lista de opciones, un selector de fecha, un control deslizante de progreso o el selector de imágenes.
+- **Organizar las columnas**: arrastra el borde del encabezado de una columna para cambiar su ancho, o arrastra su asa para moverla.
+- **Seleccionar filas**: pasa el puntero sobre un número de fila para convertirlo en una casilla, o usa la casilla de la fila de encabezado para seleccionar todas las filas. La barra que hay debajo de la tabla muestra entonces el número de filas seleccionadas, con **Exportar** para guardarlas como CSV y **Eliminar** para eliminarlas. Si no hay nada seleccionado, muestra el número de registros.
+- **Acciones de fila**: el botón ⋯ del final de una fila (**Más acciones**) tiene **Abrir archivo** y **Eliminar fila**.
+
+Cuando los registros están agrupados, cada grupo tiene un encabezado con su número de registros. Haz clic en el encabezado para contraer o expandir el grupo.
+
+### Editar un campo
+
+Haz clic en el encabezado de una columna para abrir **Editar campo**. Ahí cambias cómo se define el campo en el archivo de estructura de la clase:
+
+- **Nombre visible** (obligatorio)
+- **Tipo**, con un icono para cada tipo de campo
+- **Descripción del campo**
+- **Opciones**, separadas por comas, obligatorias en los campos de selección y de selección múltiple
+
+La clave del campo se muestra arriba y no se puede cambiar aquí, y los valores guardados en los registros se quedan como están. Haz clic en **Confirmar** para guardar. Si no se puede guardar, el cuadro de diálogo conserva lo que escribiste para que puedas volver a intentarlo.
+
+## Galería
+
+Cada tarjeta muestra la imagen de portada del registro, si la tiene, con su área del título y su fila de información dispuestas como en el encabezado del documento (consulta [Frontmatter](/es/frontmatter#encabezado-del-documento)). La propiedad `warm` del registro determina el tono de la tarjeta.
+
+- La última tarjeta, **Nuevo registro**, añade un registro.
+- Pasa el puntero sobre una tarjeta para mostrar su barra de herramientas: **Cambiar portada**, **Cambiar tono**, **Abrir** y **Eliminar archivo**.
+
+### Tablero
+
+Cuando los registros están agrupados, la galería se convierte en un tablero con una columna por grupo, que muestra el nombre del grupo y su número de tarjetas. En los campos de selección y de selección múltiple, las columnas siguen el orden de las opciones del campo e incluyen las opciones que todavía no usa ningún registro. Haz clic en **+**, en la parte superior de una columna, o en **Nuevo**, en su parte inferior, para añadir un registro que ya tenga el valor de esa columna.
+
+## Gantt
+
+El diagrama de Gantt sitúa cada registro en una línea de tiempo. Elige en su barra de herramientas los campos que usa:
+
+- **Inicio**: el campo de fecha donde empieza una barra. Si la clase solo tiene un campo de fecha, se llama **Cronología**.
+- **Fin**: el campo de fecha donde termina una barra; aparece cuando la clase tiene dos o más campos de fecha.
+- **Progreso**: un campo de progreso que rellena cada barra, o **Ninguno**.
+
+Se pueden usar los campos de fecha y los de fecha y hora. Al principio, Zditor usa el primer y el segundo campo de fecha y el primer campo de progreso. Un registro que empieza y termina el mismo día, o que no tiene fecha de fin, se muestra como un hito. Un registro sin fecha de inicio solo muestra su nombre.
+
+Usa **Reducir** y **Ampliar**, o mantén pulsada la tecla `Ctrl` y desplázate, para cambiar la escala; con la vista reducida, la línea de tiempo se marca por semanas en lugar de por días. **Hoy** desplaza la vista hasta la fecha actual. El día de hoy está marcado en la línea de tiempo, y también los fines de semana mientras se muestran días. Haz clic en un nombre de la columna **Nombre de la tarea** para abrir el registro.
+
+## Añadir y eliminar registros
+
+<Note>
+  **Nuevo registro** y **Nuevo** crean un archivo llamado `untitled_<timestamp>.md` en la carpeta raíz del espacio de trabajo, con la clase y los campos del archivo de estructura. Cámbiale el nombre o muévelo como cualquier otro archivo. Para crear un registro con nombre en la carpeta del documento actual, usa **Crear fila** en el menú `#`; consulta [SuperTag](/es/supertag).
+</Note>
+
+<Warning>
+  Al eliminar un registro con **Eliminar**, **Eliminar fila** o **Eliminar archivo**, se elimina su archivo Markdown del espacio de trabajo. Zditor no pide confirmación.
+</Warning>
+
+## iPhone y iPad
+
+En iPhone y iPad, las vistas de datos usan controles nativos. El selector de vista, **Buscar** y **Más** comparten una barra de herramientas, donde la vista seleccionada se muestra en tu color de acentuación. En iPhone, la barra flota en la parte inferior de la pantalla y los registros se desplazan por debajo; en iPad, se sitúa en la fila superior, junto a las acciones de la página. **Más** contiene **Ordenar**, **Filtrar**, **Agrupar**, **Columnas** (con **Mostrar todas** y **Ocultar todas**), **Orden de las columnas**, **Actualizar** y **Exportar CSV**.
+
+El botón de la parte superior de la página depende de la vista:
+
+- **Tabla**: toca **Editar** para seleccionar filas. Aparece una columna de selección a la izquierda, y la barra inferior tiene **Seleccionar todo** (mantenlo pulsado para ver **Exportar**) y **Eliminar**. Toca **OK** cuando termines. Fuera del modo de selección, toca una celda para editar su valor, el encabezado de una columna para editar el campo o el botón ⋯ de una fila para ver **Abrir archivo** y **Eliminar fila**.
+- **Galería**: toca **Nuevo registro** (+) para añadir un registro; si la galería está agrupada, elige primero el grupo. Las portadas guardadas en tu espacio de trabajo se cargan en segundo plano. Toca el botón ⋯ de una tarjeta para ver **Abrir archivo**, **Cambiar portada** y las demás imágenes del registro, **Cambiar tono** y **Eliminar fila**.
+- **Gantt**: toca **Más** para elegir los campos **Inicio**, **Fin** y **Progreso**, ir a **Hoy** o usar **Reducir** y **Ampliar**.
+
+## Android
+
+En Android, una barra en la parte inferior de la vista de datos contiene el campo de búsqueda y botones para la vista, **Ordenar**, **Filtrar**, **Agrupar** y **Más acciones**, que abren menús nativos. **Más acciones** tiene **Columnas**, **Orden de las columnas**, **Actualizar** y **Exportar CSV**. Cada tarjeta de la galería y cada fila de la tabla tiene un botón ⋯: las filas ofrecen **Abrir archivo** y **Eliminar fila**, y las tarjetas ofrecen además **Cambiar portada** y **Cambiar tono**.

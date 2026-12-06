@@ -138,6 +138,10 @@ You can start a drag from two places:
   The core value of drag and drop is structural editing. It is much faster than cut and paste when you are reorganizing long notes, drafts, or outlines.
 </Tip>
 
+### Move a tab to the other pane
+
+On desktop, the title bar of each editor pane has a **Drag tab** button next to **Close tab**. Drag it onto the left or right half of the editor area to move the pane's current tab to that side.
+
 ### Related note
 
 If you want more detail about file-level drag operations in the sidebar, continue with the [File Tree Guide](/en/file-tree).
@@ -221,9 +225,11 @@ In the agent's message box, `/` lists conversation commands instead: `/share`, `
 
 Besides `/`, the editor also exposes several common trigger menus:
 
-- `@`: link to a Markdown or PDF file in the workspace. For a PDF with highlights, you can also choose a highlight to insert it as a PDF card.
-- `#`: insert or create SuperTag items
+- `@`: link to a Markdown or PDF file in the workspace. Files in subfolders show their folder. For a PDF with highlights, you can also choose a highlight to insert it as a PDF card.
+- `#`: insert or create SuperTag items. After a space, `#` opens the menu right away. At the start of a line, the menu opens once you type a tag name after the `#`, so `##` or `###` followed by a space still makes a heading. Choosing **Create Table** or **Create Row**, with `Enter` or a click, opens a field for the new name.
 - `:`: open the emoji picker; keep typing to filter emoji by name
+
+Each time the `/`, `@`, or `#` menu opens, Zditor checks the workspace for new and renamed files, so files you have just added appear in the menu.
 
 Each menu can be turned off in **Settings → Editor → Markdown Editor**, under **Command menu (/)**, **Link menu (@)**, **Object menu (#)**, and **Emoji menu (:)**.
 

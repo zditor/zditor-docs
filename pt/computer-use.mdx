@@ -1,0 +1,148 @@
+---
+title: "Computer Use"
+description: "Deixe o agente do Zditor operar outros apps no macOS e no Windows e ler as abas do navegador que você compartilhar com ele."
+icon: "computer-mouse"
+---
+
+Com o Computer Use, o agente do Zditor pode trabalhar em outros apps do seu computador: ele olha as janelas desses apps e clica, digita e rola nelas. Ele também pode ler uma aba do navegador que você escolher compartilhar. O Computer Use funciona no app para desktop do Zditor, no macOS e no Windows, em um espaço de trabalho local.
+
+<Warning>
+  Em outros apps, o agente age com as suas contas e os seus dados. Leia cada pedido de aprovação antes de permiti-lo e mantenha o modo de permissões **Sempre perguntar**, a menos que você confie na tarefa.
+</Warning>
+
+## Ativar ou desativar
+
+O Computer Use é um plugin e vem ativado por padrão. Para desativá-lo, abra **Ajustes → Integrações → Plugins** e, em **Plugins do agente**, desative **Computer Use**.
+
+Desativá-lo remove as ferramentas de computador do agente de todas as conversas, encerra uma etapa de computador em andamento e encerra todo compartilhamento de abas. Depois de ativá-lo de novo, compartilhe suas abas outra vez.
+
+## Antes de começar
+
+<Tabs>
+<Tab title="macOS">
+  O Zditor precisa de duas permissões do macOS. O macOS as pede na primeira vez que o agente precisa delas:
+
+  - **Acessibilidade**, para ler as janelas de outros apps e operá-los.
+  - **Gravação de Tela**, para fazer capturas de tela.
+
+  Você pode conceder ou remover essas permissões a qualquer momento em **Ajustes do Sistema → Privacidade e Segurança**. Se faltar uma delas, a etapa na conversa mostra **O macOS está bloqueando o uso do computador:** com um botão, como **Abrir Acessibilidade**, que abre a página correspondente dos Ajustes do Sistema. Depois de alterar a Gravação de Tela, reinicie o Zditor se o macOS pedir.
+</Tab>
+
+<Tab title="Windows">
+  O Windows não precisa de permissões extras. Para navegar na web, o agente usa o Microsoft Edge, ou o Google Chrome se o Edge não estiver instalado.
+</Tab>
+</Tabs>
+
+## O que o agente pode fazer
+
+Descreva a tarefa na sua solicitação e cite o app, se isso importar. O agente decide quando uma tarefa precisa de outro app.
+
+- **Olhar**: listar os apps e as janelas abertos, ler a interface de um app e fazer capturas de tela.
+- **Agir**: abrir um app ou trazê-lo para a frente, clicar, arrastar, digitar texto, pressionar teclas e atalhos e rolar.
+- **Ler abas compartilhadas**: ler o texto de uma aba do navegador que você compartilhar e capturar o que ela mostra. Veja [Compartilhar uma aba do navegador](#compartilhar-uma-aba-do-navegador).
+
+Um cursor e um destaque mostram onde o agente está trabalhando.
+
+<Tabs>
+<Tab title="macOS">
+  O agente trabalha em segundo plano: cliques, teclas e rolagens vão direto para o app, sem trazê-lo para a frente nem mover o seu ponteiro, então você pode continuar usando o Mac. O agente só age sobre controles de janelas que acabou de olhar e olha de novo quando algo mudou. Ele consegue preencher diretamente os campos de texto compatíveis.
+</Tab>
+
+<Tab title="Windows">
+  O agente lê os apps e opera os controles deles em segundo plano. Algumas entradas só vão para a janela que está na frente, então, para elas, o app precisa estar na frente: atalhos de teclado, digitação quando nenhum campo é o alvo, rolar ou clicar em um ponto da tela, arrastar e cliques com o botão direito, com o botão do meio ou duplos.
+
+  O agente não lê campos de senha nem digita neles; digite as senhas você mesmo. Na web, ele trabalha na própria janela do Edge ou do Chrome, com um perfil separado e logins próprios, e não mexe nas suas janelas do navegador.
+</Tab>
+</Tabs>
+
+## Acompanhar na conversa
+
+Cada etapa que o agente executa em outro app aparece na conversa como um cartão próprio. O cartão diz o que o agente está fazendo, como **Ler interface**, **Clicar na interface** ou **Digitar texto**, e em qual app ele está trabalhando. Expanda um cartão para ver os detalhes. A captura de tela mais recente aparece como miniatura.
+
+## Aprovações
+
+No modo de permissões **Sempre perguntar**, o agente pergunta antes de abrir um app ou trazê-lo para a frente, clicar, arrastar, digitar, pressionar teclas, rolar ou carregar ou executar algo em uma página web. Olhar não exige aprovação: listar apps e janelas, ler a interface de um app, fazer capturas de tela e ler uma aba compartilhada.
+
+A solicitação descreve a ação, como o controle em que o agente quer clicar, e oferece três opções:
+
+- **Permitir uma vez** executa esta etapa.
+- **Acesso total nesta conversa** executa a etapa e muda a conversa para **Acesso total**, então mais nenhuma etapa nela pede aprovação, nem em outros apps nem em qualquer outro lugar.
+- **Rejeitar** não a executa, e o agente é informado de que você recusou.
+
+As solicitações de subagentes oferecem **Sempre permitir** em vez disso, o que permite o mesmo tipo de etapa pelo resto da conversa. Com **Revisão pela IA**, uma solicitação separada ao seu modelo verifica cada etapa; com **Acesso total**, as etapas são executadas sem perguntar. Veja [Permissões e aprovações](/pt/agent-guide#permissões-e-aprovações).
+
+## Compartilhar uma aba do navegador
+
+Você pode deixar o agente ler uma página que está aberta no seu navegador. O compartilhamento abrange uma aba. Por meio dela, o agente pode ler o título, o endereço e o texto visível da página e capturar o que ela mostra, mas não pode navegar nem executar scripts na aba. O texto deixa de fora campos de formulário, áreas editáveis, conteúdo oculto e frames. O compartilhamento exige que o Computer Use esteja ativado.
+
+| Navegador | Sistema | O que você precisa |
+| :--- | :--- | :--- |
+| Chrome | macOS, Windows | A extensão **Zditor Shared Tab**, da [página de download](https://zditor.com/download#chrome-extension) |
+| Edge | Windows | A mesma extensão |
+| Safari | macOS | A extensão **Zditor Shared Tab** para Safari, que vem com o Zditor |
+
+<Tabs>
+<Tab title="Chrome e Edge">
+  <Steps>
+    <Step title="Instale a extensão">
+      Na [página de download](https://zditor.com/download#chrome-extension), em **Zditor Shared Tab**, clique em **Baixar ZIP**. Descompacte o arquivo e guarde a pasta em um lugar permanente. Abra `chrome://extensions` ou `edge://extensions`, ative o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta que contém o `manifest.json`.
+    </Step>
+
+    <Step title="Compartilhe uma aba">
+      Abra a página e clique no botão **Zditor Shared Tab** na barra de ferramentas do navegador. O botão mostra **ON** enquanto a aba está compartilhada.
+    </Step>
+
+    <Step title="Pergunte ao agente">
+      No Zditor, pergunte ao agente sobre a página.
+    </Step>
+  </Steps>
+
+  Para capturar uma aba compartilhada, o agente precisa que ela seja a aba selecionada na janela dela; o navegador em si pode ficar em segundo plano.
+</Tab>
+
+<Tab title="Safari">
+  <Steps>
+    <Step title="Ative a extensão">
+      No Safari, abra **Ajustes → Extensões** e ative **Zditor Shared Tab**. Se o Safari pedir, permita que ela acesse o site.
+    </Step>
+
+    <Step title="Compartilhe uma aba">
+      Abra a página e clique no botão **Zditor Shared Tab** na barra de ferramentas. O botão mostra **ON** enquanto a aba está compartilhada.
+    </Step>
+
+    <Step title="Pergunte ao agente">
+      No Zditor, pergunte ao agente sobre a página.
+    </Step>
+  </Steps>
+</Tab>
+</Tabs>
+
+Se você pedir ao agente que compartilhe uma aba específica, ele mesmo pode clicar no botão da extensão; esse clique precisa da sua aprovação no modo **Sempre perguntar**.
+
+O compartilhamento termina quando você clica no botão de novo, fecha a aba ou desativa o Computer Use. No Chrome e no Edge, ele também termina quando a aba vai para outro site ou passa para outra janela; no Safari, quando a página navega. Janelas anônimas, a Navegação Privada e páginas que não são sites não podem ser compartilhadas.
+
+## Parar o agente
+
+- Clique em **Parar o turno atual**, abaixo da caixa de mensagem, ou pressione Esc com o Zditor na frente. Isso também cancela uma etapa que está aguardando aprovação ou em andamento.
+- Escolha **Rejeitar** em um pedido de aprovação.
+- Desative o **Computer Use** em **Ajustes → Integrações → Plugins**. Isso encerra uma etapa em andamento e todo compartilhamento de abas.
+
+## Onde não está disponível
+
+O Computer Use não está disponível no Linux, no iPhone, no iPad nem no Android, nem em espaços de trabalho remotos (SSH, S3 ou WebDAV). Nesses casos, o agente trabalha nos arquivos por meio do Zditor. Veja o [guia do agente](/pt/agent-guide).
+
+## Solução de problemas
+
+<AccordionGroup>
+  <Accordion title="O agente diz que não pode usar outros apps" icon="plug">
+    Verifique se o **Computer Use** está ativado em **Ajustes → Integrações → Plugins** e se o espaço de trabalho é uma pasta local. No Mac, verifique se o Zditor tem as permissões **Acessibilidade** e **Gravação de Tela** em **Ajustes do Sistema → Privacidade e Segurança**.
+  </Accordion>
+
+  <Accordion title="“O macOS está bloqueando o uso do computador:”" icon="lock">
+    Falta uma permissão do macOS. Clique no botão da etapa para abrir a página correspondente dos Ajustes do Sistema, permita o Zditor ali e peça ao agente que tente de novo. Depois de alterar a Gravação de Tela, reinicie o Zditor se o macOS pedir.
+  </Accordion>
+
+  <Accordion title="O agente não consegue ler uma aba que compartilhei" icon="globe">
+    Verifique se o botão na barra de ferramentas do navegador mostra **ON**. O compartilhamento termina quando a aba vai para outro site (no Safari, quando a página navega), passa para outra janela ou é fechada, e quando o Computer Use é desativado. Clique no botão de novo para compartilhar a aba outra vez.
+  </Accordion>
+</AccordionGroup>

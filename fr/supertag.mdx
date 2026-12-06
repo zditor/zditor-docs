@@ -64,7 +64,7 @@ SuperTag permet à Zditor de traiter des fichiers Markdown comme des enregistrem
       value: "ClassicMovieEnglish"
     ```
 
-    C’est ce qui permet à Zditor de rassembler de nombreux fichiers Markdown en une seule collection structurée. La barre latérale **Calendar** liste vos classes dans son onglet **Objects**.
+    C’est ce qui permet à Zditor de rassembler de nombreux fichiers Markdown en une seule collection structurée. La barre latérale **Calendrier** liste vos classes dans son onglet **Objets** ; cliquez sur l’une d’elles pour ouvrir ses [vues de données](/fr/data-views).
   </Accordion>
 
   <Accordion title="Un fichier de schéma définit les champs" icon="list-check">
@@ -95,11 +95,11 @@ SuperTag permet à Zditor de traiter des fichiers Markdown comme des enregistrem
     ---
     ```
 
-    Les enregistrements que vous créez depuis le menu `#` démarrent avec ces champs, copiés depuis le fichier de schéma. Le fichier de schéma définit aussi les colonnes de la table de la classe, et dans le graphe de connaissances, chaque enregistrement est relié à lui.
+    Les enregistrements que vous créez depuis le menu `#`, ou avec **Nouvel enregistrement** dans une vue de données, démarrent avec ces champs : ils reprennent les types et les libellés du fichier de schéma et sont initialement vides. Le fichier de schéma définit aussi les colonnes de la table de la classe, et dans le graphe de connaissances, chaque enregistrement est relié à lui.
   </Accordion>
 
   <Accordion title="col et row façonnent la mise en page des cartes" icon="table">
-    Les champs de mise en page déterminent quelles métadonnées sont mises en avant dans l’en-tête du document et sur les cartes des enregistrements dans la vue **Gallery** de la classe.
+    Les champs de mise en page déterminent quelles métadonnées sont mises en avant dans l’en-tête du document et sur les cartes des enregistrements dans la [vue **Galerie**](/fr/data-views#galerie) de la classe.
 
     ```yaml
     col:
@@ -131,27 +131,31 @@ Utilisez un lien Markdown ordinaire avec `mode=supertag` :
 Dans l’éditeur, la référence apparaît sous forme de pastille colorée, comme `#ClassicMovieEnglish · The Godfather`. La couleur dépend du nom de la classe.
 
 <Note>
-  Vous aurez rarement besoin de taper cette syntaxe. Tapez `#` dans un document pour ouvrir le menu des objets, qui liste vos classes ; choisissez une classe, puis un enregistrement, pour insérer une référence. **Create Row** crée un nouvel enregistrement de la classe dans le dossier du document actuel, nommé d’après le texte que vous saisissez, et l’insère. **Create Table** commence une nouvelle classe, qui existe dès que vous créez sa première ligne. Si le menu n’apparaît pas, vérifiez que **Object menu (#)** est activé dans **Settings → Editor → Markdown Editor**.
+  Vous aurez rarement besoin de taper cette syntaxe. Tapez `#` dans un document pour ouvrir le menu des objets, qui liste vos classes ; choisissez une classe, puis un enregistrement, pour insérer une référence. En début de ligne, le menu s’ouvre dès que vous tapez une lettre ou un chiffre après le `#`, si bien que `## ` crée toujours un titre. Après un espace ou une `(`, un `#` seul l’ouvre.
+
+  **Créer une ligne** demande un nom, crée un enregistrement de la classe portant ce nom dans le dossier du document actuel, et y insère une référence. **Créer un tableau** demande le nom d’une nouvelle classe, puis celui de sa première ligne ; la classe existe dès que cette ligne est créée. Appuyer sur `Enter` sur **Créer un tableau** ouvre son champ de nom, comme un clic. Le menu recherche les fichiers nouveaux ou renommés à chaque ouverture.
+
+  Si le menu n’apparaît pas, vérifiez que **Menu des objets (#)** est activé dans **Réglages → Éditeur → Éditeur Markdown**.
 </Note>
 
 Cliquez sur une référence pour la sélectionner. La barre d’outils qui apparaît affiche :
 
-- Le nom de la classe, qui ouvre tous les enregistrements de la classe dans un onglet, avec les vues **Table**, **Gallery** et **Gantt**
+- Le nom de la classe, qui ouvre tous les enregistrements de la classe dans un onglet, avec les vues **Tableau**, **Galerie** et **Gantt**. Voir [Vues de données](/fr/data-views)
 - Le nom de l’enregistrement, qui ouvre le fichier de l’enregistrement
 - Un bouton d’actualisation, qui met à jour l’index de vos notes dans Zditor
-- **Info**, qui affiche les champs de l’enregistrement
+- **Infos**, qui affiche les champs de l’enregistrement
 
 ## Types de champs courants
 
 | Type | Dans l’éditeur | Usage typique |
 | --- | --- | --- |
-| `text` | Text | titre, auteur, pays, notes |
-| `number` | Number | année, score, classement |
+| `text` | Texte | titre, auteur, pays, notes |
+| `number` | Nombre | année, score, classement |
 | `date` | Date | échéances, dates de visionnage, dates de création |
-| `checkbox` | Toggle | état terminé, thème chaud, mise en avant |
-| `multiselect` | Multi-select | genre, étiquettes, catégories |
-| `array` | List | listes d’acteurs, listes de champs de mise en page |
-| `progress` | Progress | valeurs de 0 à 100, comme des scores ou un taux d’achèvement |
+| `checkbox` | Interrupteur | état terminé, thème chaud, mise en avant |
+| `multiselect` | Choix multiple | genre, étiquettes, catégories |
+| `array` | Liste | listes d’acteurs, listes de champs de mise en page |
+| `progress` | Progression | valeurs de 0 à 100, comme des scores ou un taux d’achèvement |
 | `asset` | Image | couvertures et autres images |
 
 Consultez le [guide du Frontmatter](/fr/frontmatter) pour découvrir tous les types de champs et la façon de modifier les champs.
@@ -160,7 +164,7 @@ Consultez le [guide du Frontmatter](/fr/frontmatter) pour découvrir tous les ty
 
 <Steps>
   <Step title="Copier un enregistrement existant">
-    Partez d’un fichier qui a déjà le schéma voulu, ou créez l’enregistrement depuis le menu `#` avec **Create Row**.
+    Partez d’un fichier qui a déjà le schéma voulu, ou créez l’enregistrement depuis le menu `#` avec **Créer une ligne**.
   </Step>
 
   <Step title="Conserver la structure des champs et la classe">

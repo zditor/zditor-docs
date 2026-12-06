@@ -36,7 +36,7 @@ Zditor admite la sintaxis estándar de notas al pie de Markdown, así que puedes
     This paragraph has a footnote[^1], and it can have another one[^2].
     ```
 
-    Al escribir `[^1]`, Zditor lo convierte en un número de nota al pie en superíndice.
+    Al escribir `[^1]`, Zditor lo convierte en una referencia de nota al pie en superíndice, que se muestra como `[1]`.
   </Accordion>
 
   <Accordion title="Reglas de conversión automática" icon="sparkles">
@@ -57,13 +57,13 @@ Una nota al pie nueva empieza vacía, salvo que su etiqueta ya esté en uso. Pue
 
 <Steps>
   <Step title="Selecciona una referencia">
-    Haz clic en un número de nota al pie del documento.
+    Haz clic en una referencia de nota al pie del documento, como `[1]`.
   </Step>
   <Step title="Abre el editor">
-    La barra de herramientas flotante muestra la etiqueta, como `[^1]`, y el contenido actual, o **No corresponding footnote** si está vacío. Haz clic en **Edit**.
+    La barra de herramientas flotante muestra la etiqueta, como `[^1]`, y el contenido actual, o **No hay ninguna nota al pie correspondiente** si está vacío. Haz clic en **Editar**.
   </Step>
   <Step title="Guarda o cancela">
-    Pulsa `Enter` o haz clic en **Save** para conservar el nuevo contenido, o haz clic en **Cancel**.
+    Pulsa `Enter` o haz clic en **Guardar** para conservar el nuevo contenido, o haz clic en **Cancelar**.
   </Step>
 </Steps>
 
@@ -91,7 +91,7 @@ Al hacer clic en la etiqueta de la barra de herramientas, saltas a la entrada co
 
 ### Referencias en el texto
 
-Las notas al pie aparecen en el texto como referencias en superíndice. Al pasar el puntero sobre una referencia, un cuadro emergente muestra el contenido actual de la nota al pie.
+Las notas al pie aparecen en el texto como referencias en superíndice entre corchetes, como `[1]`, de modo que las referencias contiguas, como `[1][2]`, se distinguen entre sí. Al pasar el puntero sobre una referencia, un cuadro emergente muestra el contenido actual de la nota al pie.
 
 ### Lista final
 

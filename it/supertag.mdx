@@ -64,7 +64,7 @@ SuperTag permette a Zditor di trattare i file Markdown come record strutturati e
       value: "ClassicMovieEnglish"
     ```
 
-    È questo che permette a Zditor di riunire molti file Markdown in un’unica raccolta strutturata. La barra laterale **Calendar** elenca le tue classi nella scheda **Objects**.
+    È questo che permette a Zditor di riunire molti file Markdown in un’unica raccolta strutturata. La barra laterale **Calendario** elenca le tue classi nella scheda **Oggetti**; fai clic su una classe per aprirne le [viste dati](/it/data-views).
   </Accordion>
 
   <Accordion title="Un file di schema definisce i campi" icon="list-check">
@@ -95,11 +95,11 @@ SuperTag permette a Zditor di trattare i file Markdown come record strutturati e
     ---
     ```
 
-    I record che crei dal menu `#` partono con questi campi, copiati dal file di schema. Il file di schema definisce anche le colonne della tabella della classe e, nel grafo della conoscenza, ogni record è collegato a esso.
+    I record che crei dal menu `#`, o con **Nuovo record** in una vista dati, partono con questi campi: ne prendono tipi ed etichette dal file di schema e all’inizio sono vuoti. Il file di schema definisce anche le colonne della tabella della classe e, nel grafo della conoscenza, ogni record è collegato a esso.
   </Accordion>
 
   <Accordion title="col e row definiscono il layout delle card" icon="table">
-    I campi di layout stabiliscono quali metadati vengono messi in evidenza nell’intestazione del documento e nelle card dei record nella vista **Gallery** della classe.
+    I campi di layout stabiliscono quali metadati vengono messi in evidenza nell’intestazione del documento e nelle card dei record nella [vista **Galleria**](/it/data-views#galleria) della classe.
 
     ```yaml
     col:
@@ -131,12 +131,16 @@ Usa un normale link Markdown con `mode=supertag`:
 Nell’editor il riferimento appare come un chip colorato, ad esempio `#ClassicMovieEnglish · The Godfather`. Il colore dipende dal nome della classe.
 
 <Note>
-  Raramente dovrai digitare questa sintassi. Digita `#` in un documento per aprire il menu degli oggetti, che elenca le tue classi; scegli una classe e poi un record per inserire un riferimento. **Create Row** crea un nuovo record della classe nella cartella del documento corrente, con il nome del testo che inserisci, e lo inserisce. **Create Table** avvia una nuova classe, che esiste dal momento in cui ne crei la prima riga. Se il menu non compare, verifica che **Object menu (#)** sia attivo in **Settings → Editor → Markdown Editor**.
+  Raramente dovrai digitare questa sintassi. Digita `#` in un documento per aprire il menu degli oggetti, che elenca le tue classi; scegli una classe e poi un record per inserire un riferimento. All’inizio di una riga, il menu si apre quando digiti una lettera o una cifra dopo `#`, così `## ` crea comunque un titolo. Dopo uno spazio o una `(`, basta `#` da solo per aprirlo.
+
+  **Crea riga** chiede un nome, crea con quel nome un record della classe nella cartella del documento corrente e inserisce un riferimento al record. **Crea tabella** chiede il nome di una nuova classe e poi il nome della sua prima riga; la classe esiste dal momento in cui viene creata quella riga. Premere `Enter` su **Crea tabella** apre il campo del nome, come un clic. Il menu cerca i file nuovi e rinominati ogni volta che si apre.
+
+  Se il menu non compare, verifica che **Menu degli oggetti (#)** sia attivo in **Impostazioni → Editor → Editor Markdown**.
 </Note>
 
 Fai clic su un riferimento per selezionarlo. La barra degli strumenti che compare mostra:
 
-- Il nome della classe, che apre tutti i record della classe in una scheda con le viste **Table**, **Gallery** e **Gantt**
+- Il nome della classe, che apre tutti i record della classe in una scheda con le viste **Tabella**, **Galleria** e **Gantt**. Consulta [Viste dati](/it/data-views)
 - Il nome del record, che apre il file del record
 - Un pulsante di aggiornamento, che aggiorna l’indice delle tue note in Zditor
 - **Info**, che mostra i campi del record
@@ -145,14 +149,14 @@ Fai clic su un riferimento per selezionarlo. La barra degli strumenti che compar
 
 | Tipo | Nell’editor | Uso tipico |
 | --- | --- | --- |
-| `text` | Text | titolo, autore, paese, note |
-| `number` | Number | anno, punteggio, posizione in classifica |
-| `date` | Date | scadenze, date di visione, date di creazione |
-| `checkbox` | Toggle | stato di completamento, tema caldo, elemento in evidenza |
-| `multiselect` | Multi-select | genere, tag, categorie |
-| `array` | List | elenchi del cast, elenchi dei campi di layout |
-| `progress` | Progress | valori da 0 a 100, come punteggi o completamento |
-| `asset` | Image | copertine e altre immagini |
+| `text` | Testo | titolo, autore, paese, note |
+| `number` | Numero | anno, punteggio, posizione in classifica |
+| `date` | Data | scadenze, date di visione, date di creazione |
+| `checkbox` | Interruttore | stato di completamento, tema caldo, elemento in evidenza |
+| `multiselect` | Selezione multipla | genere, tag, categorie |
+| `array` | Elenco | elenchi del cast, elenchi dei campi di layout |
+| `progress` | Avanzamento | valori da 0 a 100, come punteggi o completamento |
+| `asset` | Immagine | copertine e altre immagini |
 
 Consulta la [guida al frontmatter](/it/frontmatter) per tutti i tipi di campo e per sapere come modificare i campi.
 
@@ -160,7 +164,7 @@ Consulta la [guida al frontmatter](/it/frontmatter) per tutti i tipi di campo e 
 
 <Steps>
   <Step title="Copia un record esistente">
-    Parti da un file che ha già lo schema che ti serve, oppure crea il record dal menu `#` con **Create Row**.
+    Parti da un file che ha già lo schema che ti serve, oppure crea il record dal menu `#` con **Crea riga**.
   </Step>
 
   <Step title="Mantieni la struttura dei campi e la classe">

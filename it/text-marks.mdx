@@ -91,14 +91,14 @@ Puoi applicare queste marcature anche dalla barra di formattazione che compare q
   </Accordion>
 
   <Accordion title="Creare e rivedere le marcature nell’editor" icon="mouse-pointer">
-    - **Creare una marcatura**: seleziona il testo, fai clic su **Revision** nella barra di formattazione e scegli un colore. `Mod-R` aggiunge una marcatura verde acqua (`teal`). Una nuova marcatura è una revisione senza descrizione né testo suggerito.
-    - **Aprire una marcatura**: fai clic sul testo marcato. La sua barra degli strumenti mostra **Description** (**Tip Content** per un’annotazione) e, per una revisione, **Suggested Text**.
-    - **Modificare**: cambia il colore in **Revision Type**, la descrizione e il testo suggerito, poi fai clic su **Save Changes**.
-    - **Selettore Tip / Revision**: cambia la modalità. Se trasformi una revisione in annotazione, il testo suggerito viene cancellato.
-    - **Accept Revision**: sostituisce il testo marcato con il testo suggerito. Le annotazioni non si possono accettare.
-    - **Delete**: rimuove la marcatura e mantiene il testo.
+    - **Creare una marcatura**: seleziona il testo, fai clic su **Revisione** nella barra di formattazione e scegli un colore. `Mod-R` aggiunge una marcatura verde acqua (`teal`). Una nuova marcatura è una revisione senza descrizione né testo suggerito.
+    - **Aprire una marcatura**: fai clic sul testo marcato. La sua barra degli strumenti mostra **Descrizione** (**Testo del suggerimento** per un’annotazione) e, per una revisione, **Testo suggerito**.
+    - **Modificare**: cambia il colore in **Tipo di revisione**, la descrizione e il testo suggerito, poi fai clic su **Salva modifiche**.
+    - **Selettore Suggerimento / Revisione**: cambia la modalità. Se trasformi una revisione in annotazione, il testo suggerito viene cancellato.
+    - **Accetta revisione**: sostituisce il testo marcato con il testo suggerito. Le annotazioni non si possono accettare.
+    - **Elimina**: rimuove la marcatura e mantiene il testo.
 
-    Quando un documento contiene marcature, **Remove All Revisions** nella barra del titolo rimuove in un colpo solo tutte le annotazioni e le revisioni, mantenendo il testo. Le annotazioni sono sottolineate con una linea ondulata; le revisioni usano la sottolineatura del tema del documento.
+    Quando un documento contiene marcature, **Rimuovi tutte le revisioni** nella barra del titolo rimuove in un colpo solo tutte le annotazioni e le revisioni, mantenendo il testo. Le annotazioni sono sottolineate con una linea ondulata; le revisioni usano la sottolineatura del tema del documento.
   </Accordion>
 
   <Accordion title="Quando codificare gli spazi come %20" icon="code">
@@ -114,7 +114,7 @@ Puoi applicare queste marcature anche dalla barra di formattazione che compare q
 </AccordionGroup>
 
 <Note>
-  Le marcature di annotazione e di revisione richiedono il plugin **Track changes** in **Settings → Integrations → Plugins**, attivo per impostazione predefinita. Una modifica a questa opzione ha effetto dopo aver riaperto l’editor Markdown.
+  Le marcature di annotazione e di revisione richiedono il plugin **Registra modifiche** in **Impostazioni → Integrazioni → Plugin**, attivo per impostazione predefinita. Una modifica a questa opzione ha effetto dopo aver riaperto l’editor Markdown.
 </Note>
 
 ## Significato consigliato dei colori
@@ -144,5 +144,5 @@ Please change [the original phrase](explain%20why%20it%20should%20change|mode=re
 ```
 
 <Warning>
-  Una `revision` ha bisogno di un valore `advice` per proporre una sostituzione. Senza, **Accept Revision** elimina il testo marcato: lascia vuoto `advice` solo quando suggerisci un’eliminazione.
+  Una `revision` ha bisogno di un valore `advice` per proporre una sostituzione. Senza, **Accetta revisione** elimina il testo marcato: lascia vuoto `advice` solo quando suggerisci un’eliminazione.
 </Warning>

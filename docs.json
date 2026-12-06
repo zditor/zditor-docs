@@ -38,15 +38,19 @@
             "group": "Core Features",
             "pages": [
               "en/file-tree",
+              "en/git",
               "en/knowledge-graph",
               "en/text-marks",
               "en/math-formulas",
               "en/footnotes",
               "en/pdf-annotations",
+              "en/canvas",
               "en/supertag",
+              "en/data-views",
               "en/frontmatter",
               "en/keyboard-shortcuts",
               "en/agent-guide",
+              "en/computer-use",
               "en/mcp-guide",
               "en/config-and-logs"
             ]
@@ -81,15 +85,19 @@
             "group": "核心功能",
             "pages": [
               "zh/file-tree",
+              "zh/git",
               "zh/knowledge-graph",
               "zh/text-marks",
               "zh/math-formulas",
               "zh/footnotes",
               "zh/pdf-annotations",
+              "zh/canvas",
               "zh/supertag",
+              "zh/data-views",
               "zh/frontmatter",
               "zh/keyboard-shortcuts",
               "zh/agent-guide",
+              "zh/computer-use",
               "zh/mcp-guide",
               "zh/config-and-logs"
             ]
@@ -124,15 +132,19 @@
             "group": "主な機能",
             "pages": [
               "ja/file-tree",
+              "ja/git",
               "ja/knowledge-graph",
               "ja/text-marks",
               "ja/math-formulas",
               "ja/footnotes",
               "ja/pdf-annotations",
+              "ja/canvas",
               "ja/supertag",
+              "ja/data-views",
               "ja/frontmatter",
               "ja/keyboard-shortcuts",
               "ja/agent-guide",
+              "ja/computer-use",
               "ja/mcp-guide",
               "ja/config-and-logs"
             ]
@@ -167,15 +179,19 @@
             "group": "Fonctionnalités",
             "pages": [
               "fr/file-tree",
+              "fr/git",
               "fr/knowledge-graph",
               "fr/text-marks",
               "fr/math-formulas",
               "fr/footnotes",
               "fr/pdf-annotations",
+              "fr/canvas",
               "fr/supertag",
+              "fr/data-views",
               "fr/frontmatter",
               "fr/keyboard-shortcuts",
               "fr/agent-guide",
+              "fr/computer-use",
               "fr/mcp-guide",
               "fr/config-and-logs"
             ]
@@ -210,15 +226,19 @@
             "group": "핵심 기능",
             "pages": [
               "ko/file-tree",
+              "ko/git",
               "ko/knowledge-graph",
               "ko/text-marks",
               "ko/math-formulas",
               "ko/footnotes",
               "ko/pdf-annotations",
+              "ko/canvas",
               "ko/supertag",
+              "ko/data-views",
               "ko/frontmatter",
               "ko/keyboard-shortcuts",
               "ko/agent-guide",
+              "ko/computer-use",
               "ko/mcp-guide",
               "ko/config-and-logs"
             ]
@@ -253,15 +273,19 @@
             "group": "Funzionalità",
             "pages": [
               "it/file-tree",
+              "it/git",
               "it/knowledge-graph",
               "it/text-marks",
               "it/math-formulas",
               "it/footnotes",
               "it/pdf-annotations",
+              "it/canvas",
               "it/supertag",
+              "it/data-views",
               "it/frontmatter",
               "it/keyboard-shortcuts",
               "it/agent-guide",
+              "it/computer-use",
               "it/mcp-guide",
               "it/config-and-logs"
             ]
@@ -296,15 +320,19 @@
             "group": "Funciones",
             "pages": [
               "es/file-tree",
+              "es/git",
               "es/knowledge-graph",
               "es/text-marks",
               "es/math-formulas",
               "es/footnotes",
               "es/pdf-annotations",
+              "es/canvas",
               "es/supertag",
+              "es/data-views",
               "es/frontmatter",
               "es/keyboard-shortcuts",
               "es/agent-guide",
+              "es/computer-use",
               "es/mcp-guide",
               "es/config-and-logs"
             ]
@@ -339,15 +367,19 @@
             "group": "Recursos",
             "pages": [
               "pt/file-tree",
+              "pt/git",
               "pt/knowledge-graph",
               "pt/text-marks",
               "pt/math-formulas",
               "pt/footnotes",
               "pt/pdf-annotations",
+              "pt/canvas",
               "pt/supertag",
+              "pt/data-views",
               "pt/frontmatter",
               "pt/keyboard-shortcuts",
               "pt/agent-guide",
+              "pt/computer-use",
               "pt/mcp-guide",
               "pt/config-and-logs"
             ]
@@ -382,15 +414,19 @@
             "group": "Возможности",
             "pages": [
               "ru/file-tree",
+              "ru/git",
               "ru/knowledge-graph",
               "ru/text-marks",
               "ru/math-formulas",
               "ru/footnotes",
               "ru/pdf-annotations",
+              "ru/canvas",
               "ru/supertag",
+              "ru/data-views",
               "ru/frontmatter",
               "ru/keyboard-shortcuts",
               "ru/agent-guide",
+              "ru/computer-use",
               "ru/mcp-guide",
               "ru/config-and-logs"
             ]

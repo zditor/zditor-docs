@@ -20,12 +20,21 @@ Zditor conserva le impostazioni e gli altri dati dell’app in un’unica cartel
 | Windows | `%APPDATA%\com.zditor.ai` | `%LOCALAPPDATA%\com.zditor.ai\logs` |
 | Linux | `~/.local/share/com.zditor.ai` | `~/.local/share/com.zditor.ai/logs` |
 
-La cartella di configurazione contiene le tue impostazioni, la configurazione dei modelli dell’agente, le skill che aggiungi per tutti gli spazi di lavoro, le conversazioni con l’agente e i dati delle connessioni salvate, comprese password, chiavi e token.
+La cartella di configurazione contiene:
 
-Il log corrente è `zditor.log`. Quando diventa troppo grande, Zditor ne avvia uno nuovo e rinomina il vecchio file in `zditor_` seguito da data e ora. Zditor elimina questi log più vecchi quando superano i 30 giorni.
+- le tue impostazioni
+- i provider LLM, di chat vocale e di generazione di immagini dell’agente, comprese le loro chiavi API, e i tuoi server MCP
+- le skill che aggiungi per tutti gli spazi di lavoro
+- le conversazioni con l’agente e i loro allegati
+- le istantanee di ripristino e la cronologia dei documenti
+- le copie locali degli spazi di lavoro remoti e i font che importi
+- il tuo accesso a Zditor
+- i dati delle connessioni salvate, comprese password, chiavi e token
+
+Il log corrente è `zditor.log`. Quando raggiunge circa 40 KB, Zditor ne avvia uno nuovo e rinomina il vecchio file in `zditor_` seguito da data e ora. All’avvio, Zditor elimina i log più vecchi di 30 giorni.
 
 <Tip>
-  Per aprire rapidamente il log corrente, fai clic sull’icona di Zditor nella barra dei menu (macOS) o nell’area di notifica (Windows e Linux) e scegli **Open log file**.
+  Per aprire rapidamente il log corrente, fai clic sull’icona di Zditor nella barra dei menu (macOS) o nell’area di notifica (Windows e Linux) e scegli **Apri file di log**.
 </Tip>
 
 ## Aprire rapidamente le cartelle
@@ -60,13 +69,17 @@ Il log corrente è `zditor.log`. Quando diventa troppo grande, Zditor ne avvia u
 
 ## Consigli per il backup
 
-1. Chiudi completamente Zditor prima di copiare la cartella di configurazione, per evitare conflitti di scrittura. Chiudere la finestra può lasciare Zditor in esecuzione in background: scegli **Quit zditor** dalla sua icona nella barra dei menu o nell’area di notifica.
+1. Chiudi completamente Zditor prima di copiare la cartella di configurazione, per evitare conflitti di scrittura. Chiudendo l’ultima finestra, Zditor resta in esecuzione in background, a meno che **Esci alla chiusura dell’ultima finestra** non sia attivo in **Impostazioni → Personale → Generali**: scegli **Esci da zditor** dalla sua icona nella barra dei menu o nell’area di notifica.
 2. I log servono soprattutto per risolvere i problemi e di solito non richiedono backup completi a lungo termine.
 3. Fai un backup della cartella di configurazione prima di un aggiornamento o di una reinstallazione.
-4. Tieni private le copie della cartella di configurazione, perché contiene le credenziali delle connessioni salvate. Quando segnali un problema, invia i file di log, non la cartella di configurazione.
+4. Tieni private le copie della cartella di configurazione, perché contiene le tue conversazioni, le tue chiavi API e le credenziali delle connessioni salvate. Quando segnali un problema, invia i file di log, non la cartella di configurazione.
 
 <Tip>
-  Per vedere quanto spazio occupano i dati dell’app Zditor e per svuotare le cache, apri **Settings → Personal → Storage & data** nell’app desktop.
+  Con Plus o Pro, **Impostazioni → Personale → Sincronizzazione** crea backup crittografati dei tuoi dati, comprese le conversazioni con l’agente quando è selezionato **Conversazioni dell’agente**.
+</Tip>
+
+<Tip>
+  Per vedere quanto spazio occupano i dati dell’app Zditor e per svuotare le cache, apri **Impostazioni → Personale → Archiviazione e dati** (**Archiviazione** su iPhone, iPad e Android).
 </Tip>
 
 ## Domande frequenti
@@ -88,6 +101,6 @@ echo $XDG_DATA_HOME
 
 Se l’output è vuoto, Zditor usa `~/.local/share`. Su macOS e Windows nessuna variabile d’ambiente modifica questi percorsi: usa quelli della tabella.
 
-### Perché su Linux c’è anche una cartella in ~/.config?
+### Perché su Linux ci sono anche cartelle in ~/.config e ~/.cache?
 
-Zditor salva la dimensione e la posizione della finestra in `~/.config/com.zditor.ai` (oppure in `XDG_CONFIG_HOME`, se l’hai impostata). Tutto il resto si trova in `~/.local/share/com.zditor.ai`.
+Zditor salva la dimensione e la posizione della finestra, e se la finestra è ingrandita o a tutto schermo, in `~/.config/com.zditor.ai` (oppure in `XDG_CONFIG_HOME`, se l’hai impostata). Conserva le cache, come l’immagine del tuo account, in `~/.cache/com.zditor.ai` (oppure in `XDG_CACHE_HOME`). Tutto il resto si trova in `~/.local/share/com.zditor.ai`.

@@ -31,7 +31,9 @@ Zditor prend largement en charge les raccourcis clavier pour l’édition, la mi
 | --- | --- |
 | `Mod-K` | Ouvrir la recherche |
 | `Mod-S` | Enregistrer le document actuel |
-| `Mod-F` | Rechercher dans le document actuel |
+| `Mod-F` | Rechercher dans le document actuel. Dans un onglet PDF, canevas, vue de données ou graphe, ouvrir sa recherche |
+
+Dans la barre de recherche d’un document Markdown, `Enter` passe à l’occurrence suivante, `Shift-Enter` revient à l’occurrence précédente et `Escape` ferme la barre.
 
 ### Modes d’affichage
 
@@ -94,7 +96,7 @@ Ces raccourcis agissent sur le document Markdown actif. Appuyez de nouveau sur l
 | `Mod-T` | Insérer un tableau 3 × 3 |
 
 <Note>
-  Les raccourcis des marques de révision et des formules nécessitent les plugins **Track changes** et **Math formulas**, activés par défaut dans **Settings → Integrations → Plugins**.
+  Les raccourcis des marques de révision et des formules nécessitent les plugins **Suivi des modifications** et **Formules mathématiques**, activés par défaut dans **Réglages → Intégrations → Plugins**.
 </Note>
 
 ## Titres
@@ -223,6 +225,8 @@ Lorsqu’une formule en bloc est sélectionnée, appuyez sur `Enter` pour la mod
 | --- | --- |
 | `Mod-Shift-M` | Ajouter un bloc frontmatter, depuis le premier paragraphe d’un document qui n’en a pas (voir [Frontmatter](/fr/frontmatter)) |
 | `Mod-Shift-V` | Activer ou désactiver un bloc HTML |
+| `Enter` | Sur un bloc de code sélectionné, modifier sa source |
+| `Space` | Sur une image sélectionnée, ouvrir l’aperçu de l’image |
 
 ### Menus de suggestions
 
@@ -233,6 +237,7 @@ Ces touches fonctionnent dans les menus `/`, `@` et `#`.
 | `ArrowUp` | Monter dans la liste |
 | `ArrowDown` | Descendre dans la liste |
 | `Tab` / `Shift-Tab` | Passer à l’élément suivant ou précédent |
+| `Ctrl-N` / `Ctrl-P` | Passer à l’élément suivant ou précédent (la touche `Control`, y compris sous macOS) |
 | `ArrowRight` | Ouvrir le groupe en surbrillance |
 | `ArrowLeft` | Quitter un groupe |
 | `Enter` | Choisir l’élément en surbrillance, ou ouvrir le groupe en surbrillance |
@@ -243,31 +248,31 @@ Dans le sélecteur d’emoji qu’ouvre `:`, les touches fléchées permettent d
 
 ## Personnaliser les raccourcis
 
-Dans l’application de bureau, ouvrez **Settings → Personal → Keyboard shortcuts**.
+Dans l’application de bureau, ouvrez **Réglages → Personnel → Raccourcis clavier**.
 
 <Steps>
   <Step title="Trouver le raccourci">
-    Cherchez par nom, choisissez une catégorie, ou basculez entre **All Bindings**, **Commands** et **Semantic Intents**.
+    Cherchez par nom, choisissez une catégorie, ou basculez entre **Tous les raccourcis**, **Commandes** et **Touches sémantiques**.
   </Step>
   <Step title="Saisir de nouvelles touches">
     Cliquez dans le champ de touches du raccourci et appuyez sur la nouvelle combinaison. Appuyez sur `Escape` pour annuler.
   </Step>
   <Step title="Vérifier les conflits">
-    Un raccourci qui entre en conflit avec un autre de la même catégorie affiche un badge **Conflict**. **Conflicts only** n’affiche que ceux-là.
+    Un raccourci qui entre en conflit avec un autre de la même catégorie affiche un badge **Conflit**. **Conflits uniquement** n’affiche que ceux-là.
   </Step>
 </Steps>
 
-Les raccourcis modifiés affichent un badge **Customized** et un bouton **Reset to default**. **Reset All** rétablit tous les raccourcis par défaut.
+Les raccourcis modifiés affichent un badge **Personnalisé** et un bouton **Rétablir la valeur par défaut**. **Tout réinitialiser** vous demande de confirmer avec **Réinitialiser**, puis rétablit tous les raccourcis par défaut.
 
 <Tip>
-  Les raccourcis marqués **Readonly** ne peuvent pas être modifiés. C’est le cas de la recherche, de l’enregistrement et du zoom, des touches à l’intérieur des blocs de code et des formules, et des touches sémantiques comme `Enter`, `Tab` et `Backspace`. Les modifications prennent effet immédiatement.
+  Les raccourcis marqués **Lecture seule** ne peuvent pas être modifiés. C’est le cas de la recherche, de l’enregistrement et du zoom, des touches à l’intérieur des blocs de code et des formules, et des touches sémantiques comme `Enter`, `Tab` et `Backspace`. Les modifications prennent effet immédiatement.
 </Tip>
 
 ## Questions fréquentes
 
 <AccordionGroup>
   <Accordion title="Pourquoi un raccourci ne fonctionne-t-il pas ?" icon="question">
-    Vérifiez que l’éditeur a le focus, que le type de nœud actuel prend en charge cette action, que vous n’avez pas modifié le raccourci dans **Settings → Personal → Keyboard shortcuts**, et que le système d’exploitation n’a pas intercepté le raccourci avant.
+    Vérifiez que l’éditeur a le focus, que le type de nœud actuel prend en charge cette action, que vous n’avez pas modifié le raccourci dans **Réglages → Personnel → Raccourcis clavier**, et que le système d’exploitation n’a pas intercepté le raccourci avant.
   </Accordion>
 
   <Accordion title="Les raccourcis sont-ils différents sous macOS ?" icon="question">
@@ -275,6 +280,6 @@ Les raccourcis modifiés affichent un badge **Customized** et un bouton **Reset 
   </Accordion>
 
   <Accordion title="Puis-je tout personnaliser ?" icon="question">
-    Non. Les raccourcis marqués **Readonly** dans les paramètres conservent leur valeur par défaut, et certains raccourcis sont réservés par le système d’exploitation.
+    Non. Les raccourcis marqués **Lecture seule** dans les réglages conservent leur valeur par défaut, et certains raccourcis sont réservés par le système d’exploitation.
   </Accordion>
 </AccordionGroup>

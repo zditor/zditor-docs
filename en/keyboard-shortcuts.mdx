@@ -31,7 +31,9 @@ Zditor includes extensive keyboard shortcut support for editing, formatting, str
 | --- | --- |
 | `Mod-K` | Open search |
 | `Mod-S` | Save the current document |
-| `Mod-F` | Search in the current document |
+| `Mod-F` | Search in the current document. In a PDF, canvas, data view, or graph tab, open its search |
+
+In the find bar of a Markdown document, `Enter` goes to the next match, `Shift-Enter` goes to the previous match, and `Escape` closes the bar.
 
 ### View modes
 
@@ -223,6 +225,8 @@ When a display formula is selected, press `Enter` to edit it. See [Math Formulas
 | --- | --- |
 | `Mod-Shift-M` | Add a frontmatter block, from the first paragraph of a document that has none (see [Frontmatter](/en/frontmatter)) |
 | `Mod-Shift-V` | Toggle an HTML block |
+| `Enter` | On a selected code block, edit its source |
+| `Space` | On a selected image, open the image preview |
 
 ### Suggestion menu
 
@@ -233,6 +237,7 @@ These keys work in the `/`, `@`, and `#` menus.
 | `ArrowUp` | Move up in the list |
 | `ArrowDown` | Move down in the list |
 | `Tab` / `Shift-Tab` | Move to the next or previous item |
+| `Ctrl-N` / `Ctrl-P` | Move to the next or previous item (the `Control` key, also on macOS) |
 | `ArrowRight` | Open the highlighted group |
 | `ArrowLeft` | Go back from a group |
 | `Enter` | Choose the highlighted item, or open the highlighted group |
@@ -257,7 +262,7 @@ On desktop, open **Settings → Personal → Keyboard shortcuts**.
   </Step>
 </Steps>
 
-Changed bindings show a **Customized** badge and a **Reset to default** button. **Reset All** restores every default.
+Changed bindings show a **Customized** badge and a **Reset to default** button. **Reset All** asks you to confirm with **Reset**, then restores every default.
 
 <Tip>
   Bindings marked **Readonly** cannot be changed. These include search, save, and zoom, the keys inside code blocks and formulas, and the semantic keys such as `Enter`, `Tab`, and `Backspace`. Changes take effect right away.

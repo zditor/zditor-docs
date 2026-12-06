@@ -36,7 +36,7 @@ O Zditor é compatível com a sintaxe padrão de notas de rodapé do Markdown, e
     This paragraph has a footnote[^1], and it can have another one[^2].
     ```
 
-    Depois que você digita `[^1]`, o Zditor a converte em um número de nota de rodapé sobrescrito.
+    Depois que você digita `[^1]`, o Zditor a converte em uma referência de nota de rodapé sobrescrita, exibida como `[1]`.
   </Accordion>
 
   <Accordion title="Regras de conversão automática" icon="sparkles">
@@ -57,13 +57,13 @@ Uma nova nota de rodapé começa vazia, a menos que o rótulo dela já esteja em
 
 <Steps>
   <Step title="Selecione uma referência">
-    Clique em um número de nota de rodapé no documento.
+    Clique em uma referência de nota de rodapé, como `[1]`, no documento.
   </Step>
   <Step title="Abra o editor">
-    A barra de ferramentas flutuante mostra o rótulo, como `[^1]`, e o conteúdo atual, ou **No corresponding footnote** quando ele está vazio. Clique em **Edit**.
+    A barra de ferramentas flutuante mostra o rótulo, como `[^1]`, e o conteúdo atual, ou **Nenhuma nota de rodapé correspondente** quando ele está vazio. Clique em **Editar**.
   </Step>
   <Step title="Salve ou cancele">
-    Pressione `Enter` ou clique em **Save** para manter o novo conteúdo, ou clique em **Cancel**.
+    Pressione `Enter` ou clique em **Salvar** para manter o novo conteúdo, ou clique em **Cancelar**.
   </Step>
 </Steps>
 
@@ -91,7 +91,7 @@ Clicar no rótulo na barra de ferramentas leva à entrada correspondente na list
 
 ### Referências no texto
 
-As notas de rodapé aparecem como referências sobrescritas no corpo do texto. Passar o ponteiro sobre uma referência mostra o conteúdo atual da nota em uma dica flutuante.
+As notas de rodapé aparecem no corpo do texto como referências sobrescritas entre colchetes, como `[1]`, para que referências vizinhas, como `[1][2]`, continuem distintas. Passar o ponteiro sobre uma referência mostra o conteúdo atual da nota em uma dica flutuante.
 
 ### Lista do fim
 

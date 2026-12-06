@@ -1,0 +1,148 @@
+---
+title: "Computer Use"
+description: "Let Zditor's agent operate other apps on macOS and Windows, and read browser tabs you share with it."
+icon: "computer-mouse"
+---
+
+With Computer Use, Zditor's agent can work in other apps on your computer: it looks at their windows and clicks, types and scrolls in them. It can also read a browser tab you choose to share. Computer Use works in the Zditor desktop app on macOS and Windows, in a local workspace.
+
+<Warning>
+  In other apps the agent acts with your accounts and your data. Read each approval request before you allow it, and keep the **Always ask** permission mode unless you trust the task.
+</Warning>
+
+## Turn it on or off
+
+Computer Use is a plugin and is on by default. To turn it off, open **Settings → Integrations → Plugins** and, under **Agent plugins**, turn off **Computer Use**.
+
+Turning it off removes the agent's computer tools from every chat, ends a computer step that's running, and ends all tab sharing. After you turn it back on, share your tabs again.
+
+## Before you start
+
+<Tabs>
+<Tab title="macOS">
+  Zditor needs two macOS permissions. macOS asks for them the first time the agent needs them:
+
+  - **Accessibility**, to read other apps' windows and operate them.
+  - **Screen Recording**, to take screenshots.
+
+  You can grant or remove them at any time in **System Settings → Privacy & Security**. If one is missing, the step in the conversation shows **macOS is blocking computer use:** with a button, such as **Open Accessibility**, that opens the matching page of System Settings. After you change Screen Recording, restart Zditor if macOS asks you to.
+</Tab>
+
+<Tab title="Windows">
+  Windows needs no extra permissions. To browse the web, the agent uses Microsoft Edge, or Google Chrome if Edge isn't installed.
+</Tab>
+</Tabs>
+
+## What the agent can do
+
+Describe the task in your request, and name the app if it matters. The agent decides when a task needs another app.
+
+- **Look**: list the open apps and windows, read an app's interface, and take screenshots.
+- **Act**: open an app or bring it to the front, click, drag, type text, press keys and shortcuts, and scroll.
+- **Read shared tabs**: read the text of a browser tab you share and capture what it shows. See [Share a browser tab](#share-a-browser-tab).
+
+A cursor and a highlight show where the agent is working.
+
+<Tabs>
+<Tab title="macOS">
+  The agent works in the background: clicks, key presses and scrolls go straight to the app without bringing it to the front or moving your pointer, so you can keep using your Mac. The agent acts only on controls in windows it has just looked at, and looks again when something has changed. It can fill in supported text fields directly.
+</Tab>
+
+<Tab title="Windows">
+  The agent reads apps and operates their controls in the background. Some input only goes to the window in front, so for it the app has to be in front: keyboard shortcuts, typing when no field is targeted, scrolling or clicking at a point on the screen, drags, and right, middle or double clicks.
+
+  The agent doesn't read or type into password fields; enter passwords yourself. On the web, it works in its own Edge or Chrome window, with a separate profile and its own sign-ins, and doesn't touch your browser windows.
+</Tab>
+</Tabs>
+
+## Follow along in the conversation
+
+Each step the agent takes in another app appears in the conversation as its own card. The card says what the agent is doing, such as **Read UI**, **Click UI** or **Type text**, and which app it's working in. Expand a card to see the details. The most recent screenshot appears as a thumbnail.
+
+## Approvals
+
+In the **Always ask** permission mode, the agent asks before it opens an app or brings it to the front, clicks, drags, types, presses keys, scrolls, or loads or runs something in a web page. Looking doesn't need approval: listing apps and windows, reading an app's interface, taking screenshots and reading a shared tab.
+
+The request describes the action, such as the control the agent wants to click, and offers three choices:
+
+- **Allow once** runs this step.
+- **Full access for this chat** runs it and switches the chat to **Full Access**, so no further step in it asks, in other apps or anywhere else.
+- **Reject** doesn't run it, and the agent is told you declined.
+
+Requests from sub-agents offer **Always allow** instead, which allows the same kind of step for the rest of the conversation. With **AI review**, a separate request to your model checks each step; with **Full Access**, steps run without asking. See [Permissions and approvals](/en/agent-guide#permissions-and-approvals).
+
+## Share a browser tab
+
+You can let the agent read a page you have open in your browser. Sharing covers one tab. Through it, the agent can read the page's title, address and visible text and capture what it shows, but it can't navigate or run scripts in the tab. The text leaves out form fields, editable areas, hidden content and frames. Sharing needs Computer Use to be on.
+
+| Browser | System | What you need |
+| :--- | :--- | :--- |
+| Chrome | macOS, Windows | The **Zditor Shared Tab** extension from the [download page](https://zditor.com/download#chrome-extension) |
+| Edge | Windows | The same extension |
+| Safari | macOS | The **Zditor Shared Tab** Safari extension, included with Zditor |
+
+<Tabs>
+<Tab title="Chrome and Edge">
+  <Steps>
+    <Step title="Install the extension">
+      On the [download page](https://zditor.com/download#chrome-extension), under **Zditor Shared Tab**, click **Download ZIP**. Unzip it and keep the folder somewhere permanent. Open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose the folder that contains `manifest.json`.
+    </Step>
+
+    <Step title="Share a tab">
+      Open the page and click the **Zditor Shared Tab** button in the browser toolbar. The button shows **ON** while the tab is shared.
+    </Step>
+
+    <Step title="Ask the agent">
+      In Zditor, ask the agent about the page.
+    </Step>
+  </Steps>
+
+  To capture a shared tab, the agent needs it to be the selected tab in its window; the browser itself can stay in the background.
+</Tab>
+
+<Tab title="Safari">
+  <Steps>
+    <Step title="Turn on the extension">
+      In Safari, open **Settings → Extensions** and turn on **Zditor Shared Tab**. If Safari asks, allow it to access the website.
+    </Step>
+
+    <Step title="Share a tab">
+      Open the page and click the **Zditor Shared Tab** button in the toolbar. The button shows **ON** while the tab is shared.
+    </Step>
+
+    <Step title="Ask the agent">
+      In Zditor, ask the agent about the page.
+    </Step>
+  </Steps>
+</Tab>
+</Tabs>
+
+If you ask the agent to share a particular tab, it can click the extension's button itself; that click needs your approval in **Always ask**.
+
+Sharing ends when you click the button again, close the tab or turn off Computer Use. In Chrome and Edge it also ends when the tab goes to another website or moves to another window, and in Safari when the page navigates. Incognito windows, Private Browsing and pages that aren't websites can't be shared.
+
+## Stop the agent
+
+- Click **Stop current turn** below the message box, or press Esc while Zditor is in front. This also cancels a step that's waiting for approval or in progress.
+- Choose **Reject** on an approval request.
+- Turn off **Computer Use** in **Settings → Integrations → Plugins**. This ends a running step and all tab sharing.
+
+## Where it isn't available
+
+Computer Use isn't available on Linux, iPhone, iPad or Android, or in remote workspaces (SSH, S3 or WebDAV). There, the agent works on files through Zditor instead. See the [Agent Guide](/en/agent-guide).
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The agent says it can't use other apps" icon="plug">
+    Check that **Computer Use** is on in **Settings → Integrations → Plugins** and that the workspace is a local folder. On a Mac, check that Zditor has **Accessibility** and **Screen Recording** permission in **System Settings → Privacy & Security**.
+  </Accordion>
+
+  <Accordion title="“macOS is blocking computer use:”" icon="lock">
+    A macOS permission is missing. Click the button in the step to open the matching page of System Settings, allow Zditor there, and ask the agent to try again. After you change Screen Recording, restart Zditor if macOS asks you to.
+  </Accordion>
+
+  <Accordion title="The agent can't read a tab I shared" icon="globe">
+    Check that the button in the browser toolbar shows **ON**. Sharing ends when the tab goes to another website (in Safari, when the page navigates), moves to another window or is closed, and when Computer Use is turned off. Click the button again to share the tab again.
+  </Accordion>
+</AccordionGroup>

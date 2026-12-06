@@ -4,7 +4,7 @@ description: "Utilisez le Frontmatter YAML pour ajouter des métadonnées struct
 icon: "table"
 ---
 
-Le Frontmatter est le bloc de métadonnées YAML placé en tête d’un document. Dans Zditor, vous pouvez le modifier dans un tableau visuel, la boîte de dialogue **Document properties**, sans avoir à gérer chaque champ à la main. Zditor affiche aussi les propriétés sous forme d’en-tête au-dessus du document.
+Le Frontmatter est le bloc de métadonnées YAML placé en tête d’un document. Dans Zditor, vous pouvez le modifier dans un tableau visuel, la boîte de dialogue **Propriétés du document**, sans avoir à gérer chaque champ à la main. Zditor affiche aussi les propriétés sous forme d’en-tête au-dessus du document.
 
 ## Vue d’ensemble
 
@@ -91,83 +91,88 @@ Document content starts here...
 
 | Type | Libellé dans l’éditeur | Description | Exemple |
 |------|------|------|--------|
-| `text` | Text | Chaîne de texte | `"Hello"` |
-| `number` | Number | Valeur numérique | `42` |
-| `checkbox` | Toggle | Valeur booléenne | `true` / `false` |
+| `text` | Texte | Chaîne de texte | `"Hello"` |
+| `number` | Nombre | Valeur numérique | `42` |
+| `checkbox` | Interrupteur | Valeur booléenne | `true` / `false` |
 | `date` | Date | Date | `2024-01-15` |
-| `datetime` | Date and time | Date et heure | `2024-01-15T10:30` |
-| `time` | Time | Heure | `10:30` |
-| `array` | List | Tableau de chaînes | `[tag-1, tag-2]` |
-| `select` | Select | Choix unique parmi `options` | `"Option A"` |
-| `multiselect` | Multi-select | Choix multiples parmi `options` | `[Option A, Option B]` |
-| `progress` | Progress | Progression de 0 à 100 | `75` |
+| `datetime` | Date et heure | Date et heure | `2024-01-15T10:30` |
+| `time` | Heure | Heure | `10:30` |
+| `array` | Liste | Tableau de chaînes | `[tag-1, tag-2]` |
+| `select` | Choix unique | Choix unique parmi `options` | `"Option A"` |
+| `multiselect` | Choix multiple | Choix multiples parmi `options` | `[Option A, Option B]` |
+| `progress` | Progression | Progression de 0 à 100 | `75` |
 | `asset` | Image | Chemin ou URL d’une image | `"cover.png"` |
 
 ## Éditeur visuel
 
-Zditor propose un éditeur de Frontmatter sous forme de tableau, pour vous éviter d’écrire du YAML à la main à chaque modification. Pour l’ouvrir, cliquez sur **Edit properties** (l’icône d’étiquette) dans la barre de titre d’un document Markdown en vue texte enrichi ou côte à côte. Le document doit être modifiable.
+Zditor propose un éditeur de Frontmatter sous forme de tableau, la boîte de dialogue **Propriétés du document**, pour vous éviter d’écrire du YAML à la main à chaque modification. Le document doit être modifiable. Pour l’ouvrir :
+
+- Sur ordinateur, cliquez sur **Modifier les propriétés** (l’icône d’étiquette) dans la barre de titre d’un document Markdown en vue texte enrichi ou côte à côte. La barre d’outils de la couverture comporte le même bouton.
+- Sur iPhone, iPad et Android, touchez **⋯** en haut de la note et choisissez **Propriétés**. Les propriétés s’ouvrent dans un formulaire plein écran : chaque propriété affiche sa valeur et un interrupteur **Réglages de la propriété** pour sa clé, son type, son nom affiché, sa description et ses options. Touchez **Appliquer** pour enregistrer.
 
 ### Tableau des propriétés
 
-L’onglet **Properties** de **Document properties** liste les champs dans un tableau, avec ces colonnes :
+**Propriétés du document** liste toutes les propriétés dans un seul tableau, avec ces colonnes :
 
-- **Property** pour le nom affiché du champ, avec sa clé en dessous lorsqu’ils diffèrent
-- **Type** pour la nature du champ
-- **Value** pour la valeur actuelle, modifiée avec un contrôle adapté au type
+- **Propriété** pour le nom affiché du champ ; survolez-le pour voir la clé
+- **Valeur** pour la valeur actuelle, modifiée avec un contrôle adapté au type, comme un interrupteur, un curseur de progression, un sélecteur de date ou une liste où vous saisissez un élément puis appuyez sur `Enter`
+- **Type** pour la nature du champ ; choisissez un autre type dans son menu pour le changer
 
-Le bouton en forme d’engrenage, en bout de ligne, ouvre les réglages de la propriété :
+Les réglages d’en-tête `row`, `col`, `warm`, `warmDark` et `display` apparaissent en premier dans le tableau lorsque le document les possède.
 
-- **Property key** pour le nom du champ ; cliquez sur **Update key** pour le renommer
-- **Display name** pour le libellé affiché dans l’éditeur
-- **Field description** pour un complément d’information
+Le bouton en forme d’engrenage, en bout de ligne, ouvre le panneau **Réglages de la propriété** :
+
+- **Clé de la propriété** pour le nom du champ ; cliquez sur **Mettre à jour la clé** pour le renommer
+- **Nom affiché** pour le libellé affiché dans l’éditeur
+- **Description du champ** pour un complément d’information
 - **Options** pour les valeurs des champs `select` et `multiselect`
-- **Delete property** pour supprimer le champ
+- **Supprimer la propriété** pour supprimer le champ
 
-Au-dessus du tableau, vous pouvez rechercher dans les propriétés, cliquer sur **Export CSV**, et cliquer sur **Layout fields** pour afficher aussi les réglages d’en-tête `row`, `col`, `warm`, `warmDark` et `display`, masqués par défaut.
+Au-dessus du tableau, vous pouvez rechercher dans les propriétés, cliquer sur **Exporter en CSV** et cliquer sur **Ajouter une propriété** (+). Pour supprimer plusieurs propriétés à la fois, cliquez sur **Modifier les propriétés** (le crayon), cochez les propriétés ou **Tout sélectionner**, cliquez sur **Supprimer la sélection**, puis sur **OK**.
 
-Si vous changez le type d’un champ et que sa valeur ne peut pas être convertie, Zditor vous demande de choisir entre **Keep value** et **Reset value and change type**.
+Si vous changez le type d’un champ et que sa valeur ne peut pas être convertie, Zditor vous demande de choisir entre **Conserver la valeur** et **Réinitialiser la valeur et changer de type**.
 
-Les modifications ne sont enregistrées que lorsque vous cliquez sur **Apply** ou appuyez sur `Cmd + Enter` (`Ctrl + Enter` sous Windows et Linux). **Cancel** les abandonne.
+Les modifications ne sont enregistrées que lorsque vous cliquez sur **Appliquer** ou appuyez sur `Cmd + Enter` (`Ctrl + Enter` sous Windows et Linux). **Annuler** les abandonne.
 
 ### Ajouter des champs
 
 <AccordionGroup>
   <Accordion title="Ajouter un champ personnalisé" icon="plus" defaultOpen>
-    Cliquez sur **Add property**, saisissez une **Property key**, choisissez un **Type** et, si vous le souhaitez, un **Display name** et une **Field description**. Cliquez ensuite sur **Add property** dans le panneau.
+    Cliquez sur **Ajouter une propriété**, saisissez une **Clé de la propriété**, choisissez un **Type** et, si vous le souhaitez, un **Nom affiché**, une **Description du champ** et des **Options** pour les champs `select` et `multiselect`. Cliquez ensuite sur **Ajouter une propriété** dans le panneau.
   </Accordion>
 
   <Accordion title="Ajouter des champs prédéfinis" icon="ellipsis">
-    Dans le même panneau, choisissez un **Property preset** pour remplir la clé et le type d’un champ courant. Les préréglages que le document possède déjà ne sont pas proposés.
+    Dans le même panneau, choisissez une **Propriété prédéfinie** pour remplir la clé et le type d’un champ courant. Les préréglages que le document possède déjà ne sont pas proposés.
 
-    **Text**
-    - Title, Subject, Description, Author
+    **Texte**
+    - Titre, Sujet, Description, Auteur
 
     **Image**
-    - Avatar, Cover, `coverDark`
+    - Avatar, Couverture, `coverDark`
 
     **Date**
-    - Created, Updated
+    - Date de création, Date de mise à jour
 
-    **List**
+    **Liste**
     - Tags
-    - Information row (`row`) et Title area (`col`)
+    - Ligne d’informations (`row`) et Zone de titre (`col`)
 
-    **Toggle**
-    - Favorite, Template
-    - Show property summary (`display`), Warm tone (`warm`), `warmDark`
+    **Interrupteur**
+    - Favori, Modèle
+    - Afficher le résumé des propriétés (`display`), Tons chauds (`warm`), `warmDark`
   </Accordion>
 </AccordionGroup>
 
-### Disposition de l’en-tête
+### En-tête du document
 
-L’onglet **Header layout** détermine comment les propriétés apparaissent au-dessus du document :
+Zditor affiche les propriétés sous forme d’en-tête au-dessus du document. Les propriétés suivantes, que vous ajoutez avec les préréglages du même nom, contrôlent l’en-tête :
 
-- **Cover image** : l’image derrière l’en-tête. Sans image, l’en-tête utilise une mise en page en texte seul.
-- **Title area** : les propriétés affichées comme **Eyebrow**, **Title** et **Description**. Elles sont enregistrées dans `col`.
-- **Information row** : les propriétés affichées sur une ligne sous le titre, dans l’ordre que vous définissez. Faites-les glisser ou utilisez les boutons fléchés pour les réordonner, et utilisez **Add to information row…** pour en ajouter. Elles sont enregistrées dans `row`.
-- Les interrupteurs **Show property summary** et **Warm tone**, enregistrés dans `display` et `warm`.
+- **Zone de titre** (`col`) : ouvrez ses réglages avec le bouton en forme d’engrenage et choisissez les propriétés affichées comme **Surtitre**, **Titre** et **Description**, ou **Aucun**.
+- **Ligne d’informations** (`row`) : ses réglages listent, dans l’ordre, les propriétés affichées sur une ligne sous le titre. Faites-les glisser ou utilisez les boutons fléchés pour les réordonner, retirez-en une avec son bouton ×, et utilisez **Ajouter à la ligne d’informations…** pour en ajouter.
+- **Afficher le résumé des propriétés** (`display`) et **Tons chauds** (`warm`) : des interrupteurs dans la colonne **Valeur**.
+- **Couverture** (`cover`) : l’image derrière l’en-tête, décrite ci-dessous. Sans image, l’en-tête utilise une mise en page en texte seul.
 
-Tant que vous ne les avez pas définies, la zone de titre affiche `subject`, `title` et `description`, et la ligne d’informations affiche `avatar`, `author`, `updated`, `created` et `tags` lorsqu’ils ont une valeur. Jusqu’à quatre autres propriétés renseignées apparaissent sous forme de récapitulatif sous l’en-tête.
+Tant que vous ne les avez pas définies, la zone de titre affiche `subject`, `title` et `description`, et la ligne d’informations affiche `avatar`, `author`, `updated`, `created` et `tags` lorsqu’ils ont une valeur. Lorsque vous ajoutez **Zone de titre** ou **Ligne d’informations**, la propriété part de cette disposition. Jusqu’à quatre autres propriétés renseignées apparaissent sous forme de récapitulatif sous l’en-tête, suivies du nombre de propriétés restantes.
 
 ## Image de couverture
 
@@ -175,13 +180,13 @@ Utilisez le champ `cover` pour ajouter une image de couverture au document.
 
 <Steps>
   <Step title="Ajouter le champ cover">
-    Ouvrez **Document properties**, allez dans **Header layout** et cliquez sur **Choose image** sous **Cover image**. Vous pouvez aussi saisir un chemin ou une URL dans le champ. Zditor l’enregistre dans un champ `cover` de type `asset`.
+    Dans **Propriétés du document**, cliquez sur **Ajouter une propriété**, choisissez **Couverture** sous **Propriété prédéfinie**, puis cliquez sur **Ajouter une propriété** dans le panneau. Zditor ajoute un champ `cover` de type `asset`.
   </Step>
   <Step title="Choisir une image">
-    Le sélecteur d’images comporte trois onglets : **Upload** pour ajouter une image depuis votre ordinateur, **Library** pour rechercher des images dans l’espace de travail, et **Link** pour coller l’URL d’une image puis cliquer sur **Apply**.
+    Dans la colonne **Valeur**, cliquez sur la miniature de l’image (**Choisir une image**) pour ouvrir le sélecteur d’images, ou saisissez un chemin ou une URL dans le champ à côté. Le sélecteur d’images comporte trois onglets : **Importer** pour ajouter une image depuis votre appareil, **Bibliothèque** pour rechercher des images dans l’espace de travail, et **Lien** pour coller l’URL d’une image puis cliquer sur **Appliquer**. Cliquez ensuite sur **Appliquer** dans **Propriétés du document** pour enregistrer la modification.
   </Step>
   <Step title="Ajuster le thème">
-    Survolez la couverture pour afficher sa barre d’outils, puis cliquez sur **Toggle Tone** pour basculer entre une tonalité chaude et une tonalité froide. La tonalité chaude utilise un texte sombre pour les images claires ; la tonalité froide, un texte blanc pour les images sombres. La même barre d’outils propose **Change Cover**, **Edit properties**, **Copy Meta Information**, **Refresh** et **Delete Meta Information**.
+    La couverture comporte une barre d’outils dans son coin supérieur droit. Cliquez sur **Changer de tonalité** pour basculer entre une tonalité chaude et une tonalité froide. La tonalité chaude utilise un texte sombre pour les images claires ; la tonalité froide, un texte blanc pour les images sombres. La même barre d’outils propose **Changer la couverture**, **Modifier les propriétés**, **Copier les métadonnées**, **Actualiser** et **Supprimer les métadonnées**, et la flèche à son extrémité la replie ou la déplie. Sur iPhone, iPad et Android, touchez la couverture pour afficher ces actions dans la barre d’outils.
   </Step>
 </Steps>
 
@@ -202,8 +207,8 @@ Utilisez le champ `cover` pour ajouter une image de couverture au document.
 | `warm` | Tonalité de la couverture, `true` pour chaude et `false` pour froide |
 | `warmDark` | Tonalité de `coverDark` |
 | `display` | `false` masque le récapitulatif des propriétés sous l’en-tête |
-| `template` | `true` liste le document sous **Templates** dans le menu `/` et dans la barre latérale **Calendar**. Choisir un modèle dans le menu `/` remplace le document actuel par une copie de ce modèle |
-| `favorites` | `true` liste le document dans l’onglet **Favorites** de la barre latérale **Calendar**. Attention au pluriel : le préréglage **Favorite** ajoute `favorite`, que cet onglet ne lit pas |
+| `template` | `true` liste le document sous **Templates** dans le menu `/` et sous **Modèles** dans la barre latérale **Calendrier**. Choisir un modèle dans le menu `/` remplace le document actuel par une copie de ce modèle |
+| `favorites` | `true` liste le document dans l’onglet **Favoris** de la barre latérale **Calendrier**. Attention au pluriel : le préréglage **Favori** ajoute `favorite`, que cet onglet ne lit pas |
 
 ## Questions fréquentes
 
@@ -213,14 +218,14 @@ Utilisez le champ `cover` pour ajouter une image de couverture au document.
   </Accordion>
 
   <Accordion title="Comment exporter les données du Frontmatter ?">
-    Dans **Document properties**, cliquez sur **Export CSV** pour enregistrer les propriétés du document actuel dans un fichier CSV, avec les colonnes Property, Type, Value, Label, Description et Options.
+    Dans **Propriétés du document**, cliquez sur **Exporter en CSV** pour enregistrer les propriétés du document actuel dans un fichier CSV, avec les colonnes Property, Type, Value, Label, Description et Options.
   </Accordion>
 
   <Accordion title="Peut-on mélanger le format abrégé et le format complet ?">
-    Oui. Zditor lit les deux formats dans un même document et déduit automatiquement le type des champs abrégés. Lorsque vous appliquez des modifications dans **Document properties** ou depuis la barre d’outils de la couverture, Zditor réécrit tout le bloc au format complet, et les entrées qu’il n’a pas pu lire, comme les clés sans valeur, sont supprimées.
+    Oui. Zditor lit les deux formats dans un même document et déduit automatiquement le type des champs abrégés. Lorsque vous appliquez des modifications dans **Propriétés du document** ou depuis la barre d’outils de la couverture, Zditor réécrit tout le bloc au format complet, et les entrées qu’il n’a pas pu lire, comme les clés sans valeur, sont supprimées.
   </Accordion>
 
   <Accordion title="Comment supprimer tout le Frontmatter ?">
-    En vue source, supprimez le bloc YAML compris entre les lignes `---` d’ouverture et de fermeture. Si le document a une image de couverture, vous pouvez aussi cliquer sur **Delete Meta Information** dans la barre d’outils de la couverture.
+    En vue source, supprimez le bloc YAML compris entre les lignes `---` d’ouverture et de fermeture. Si le document a une image de couverture, vous pouvez aussi cliquer sur **Supprimer les métadonnées** dans la barre d’outils de la couverture.
   </Accordion>
 </AccordionGroup>

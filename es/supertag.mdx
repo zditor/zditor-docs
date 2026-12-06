@@ -64,7 +64,7 @@ SuperTag permite a Zditor tratar archivos Markdown como registros estructurados 
       value: "ClassicMovieEnglish"
     ```
 
-    Esto es lo que permite a Zditor reunir muchos archivos Markdown en una colección estructurada. La barra lateral **Calendar** muestra tus clases en su pestaña **Objects**.
+    Esto es lo que permite a Zditor reunir muchos archivos Markdown en una colección estructurada. La barra lateral **Calendario** muestra tus clases en su pestaña **Objetos**; haz clic en una para abrir sus [vistas de datos](/es/data-views).
   </Accordion>
 
   <Accordion title="Un archivo de estructura define los campos" icon="list-check">
@@ -95,11 +95,11 @@ SuperTag permite a Zditor tratar archivos Markdown como registros estructurados 
     ---
     ```
 
-    Los registros que creas desde el menú `#` empiezan con estos campos, copiados del archivo de estructura. El archivo de estructura también define las columnas de la tabla de la clase, y en el grafo de conocimiento cada registro enlaza con él.
+    Los registros que creas desde el menú `#`, o con **Nuevo registro** en una vista de datos, empiezan con estos campos: toman los tipos y las etiquetas del archivo de estructura y empiezan vacíos. El archivo de estructura también define las columnas de la tabla de la clase, y en el grafo de conocimiento cada registro enlaza con él.
   </Accordion>
 
   <Accordion title="col y row definen el diseño de las tarjetas" icon="table">
-    Los campos de diseño controlan qué metadatos se destacan en el encabezado del documento y en las tarjetas de los registros de la vista **Gallery** de la clase.
+    Los campos de diseño controlan qué metadatos se destacan en el encabezado del documento y en las tarjetas de los registros de la [vista **Galería**](/es/data-views#galería) de la clase.
 
     ```yaml
     col:
@@ -131,28 +131,32 @@ Usa un enlace Markdown normal con `mode=supertag`:
 En el editor, la referencia aparece como una etiqueta de color, por ejemplo `#ClassicMovieEnglish · The Godfather`. El color depende del nombre de la clase.
 
 <Note>
-  Pocas veces necesitarás escribir esta sintaxis. Escribe `#` en un documento para abrir el menú de objetos, que muestra tus clases; elige una clase y después un registro para insertar una referencia. **Create Row** crea un registro nuevo de la clase en la carpeta del documento actual, con el nombre del texto que escribas, y lo inserta. **Create Table** inicia una clase nueva, que existe en cuanto creas su primera fila. Si el menú no aparece, comprueba que **Object menu (#)** está activado en **Settings → Editor → Markdown Editor**.
+  Pocas veces necesitarás escribir esta sintaxis. Escribe `#` en un documento para abrir el menú de objetos, que muestra tus clases; elige una clase y después un registro para insertar una referencia. Al principio de una línea, el menú se abre en cuanto escribes una letra o un dígito después de `#`, así que `## ` sigue creando un título. Después de un espacio o de `(`, basta con `#` para abrirlo.
+
+  **Crear fila** te pide un nombre, crea un registro de la clase con ese nombre en la carpeta del documento actual e inserta una referencia a él. **Crear tabla** te pide el nombre de una clase nueva y después el de su primera fila; la clase existe en cuanto se crea esa fila. Pulsar `Enter` sobre **Crear tabla** abre su campo de nombre, igual que hacer clic. El menú busca archivos nuevos y renombrados cada vez que se abre.
+
+  Si el menú no aparece, comprueba que **Menú de objetos (#)** está activado en **Ajustes → Editor → Editor de Markdown**.
 </Note>
 
 Haz clic en una referencia para seleccionarla. La barra de herramientas que aparece muestra:
 
-- El nombre de la clase, que abre todos los registros de la clase en una pestaña con las vistas **Table**, **Gallery** y **Gantt**
+- El nombre de la clase, que abre todos los registros de la clase en una pestaña con las vistas **Tabla**, **Galería** y **Gantt**. Consulta [Vistas de datos](/es/data-views)
 - El nombre del registro, que abre el archivo del registro
 - Un botón de actualizar, que actualiza el índice de tus notas en Zditor
-- **Info**, que muestra los campos del registro
+- **Información**, que muestra los campos del registro
 
 ## Tipos de campo habituales
 
 | Tipo | En el editor | Uso habitual |
 | --- | --- | --- |
-| `text` | Text | título, autor, país, notas |
-| `number` | Number | año, puntuación, posición |
-| `date` | Date | fechas límite, fechas de visionado, fechas de creación |
-| `checkbox` | Toggle | completado o no, tono cálido, destacado o no |
-| `multiselect` | Multi-select | género, etiquetas, categorías |
-| `array` | List | listas de reparto, listas de campos de diseño |
-| `progress` | Progress | valores de 0 a 100, como puntuaciones o grado de avance |
-| `asset` | Image | portadas y otras imágenes |
+| `text` | Texto | título, autor, país, notas |
+| `number` | Número | año, puntuación, posición |
+| `date` | Fecha | fechas límite, fechas de visionado, fechas de creación |
+| `checkbox` | Interruptor | completado o no, tono cálido, destacado o no |
+| `multiselect` | Selección múltiple | género, etiquetas, categorías |
+| `array` | Lista | listas de reparto, listas de campos de diseño |
+| `progress` | Progreso | valores de 0 a 100, como puntuaciones o grado de avance |
+| `asset` | Imagen | portadas y otras imágenes |
 
 Consulta la [guía de Frontmatter](/es/frontmatter) para ver todos los tipos de campo y cómo editar los campos.
 
@@ -160,7 +164,7 @@ Consulta la [guía de Frontmatter](/es/frontmatter) para ver todos los tipos de 
 
 <Steps>
   <Step title="Copia un registro existente">
-    Parte de un archivo que ya tenga la estructura que quieres, o crea el registro desde el menú `#` con **Create Row**.
+    Parte de un archivo que ya tenga la estructura que quieres, o crea el registro desde el menú `#` con **Crear fila**.
   </Step>
 
   <Step title="Conserva la estructura de campos y la clase">

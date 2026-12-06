@@ -50,10 +50,10 @@ Le fichier déposé est inséré sous forme de **nœud de pièce jointe** qui po
 
 Pour afficher plutôt le fichier sous forme d’image, de vidéo, de lecteur audio ou de canevas :
 
-1. Cliquez sur la pièce jointe, ouvrez son menu **More** et choisissez **Convert to Link**.
-2. Cliquez sur le nouveau lien et utilisez le bouton correspondant de la barre d’outils du lien : **Convert to image**, **Convert to video**, **Convert to audio** ou **Convert to canvas**. Seuls les boutons adaptés au type de fichier apparaissent.
+1. Cliquez sur la pièce jointe, ouvrez son menu **Plus** et choisissez **Convertir en lien**.
+2. Cliquez sur le nouveau lien et utilisez le bouton correspondant de la barre d’outils du lien : **Convertir en image**, **Convertir en vidéo**, **Convertir en audio** ou **Convertir en canevas**. Seuls les boutons adaptés au type de fichier apparaissent.
 
-Pour un fichier de canevas (`.excalidraw`), le menu **More** de la pièce jointe propose aussi directement **Convert to Canvas**.
+Pour un fichier de canevas (`.excalidraw`), le menu **Plus** de la pièce jointe propose aussi directement **Convertir en canevas**.
 
 C’est utile lorsque vous voulez d’abord insérer le fichier, puis décider de sa présentation finale.
 
@@ -69,7 +69,7 @@ Zditor les insère selon leur type :
 - Fichiers de canevas (`.excalidraw`) -> nœuds canevas
 - Autres fichiers -> nœuds de pièce jointe
 
-Zditor enregistre une copie de chaque fichier déposé à l’emplacement défini dans **Settings → Integrations → Image hosting & uploads**. C’est le moyen le plus rapide d’intégrer des ressources locales dans vos notes ou vos documents.
+Zditor enregistre une copie de chaque fichier déposé à l’emplacement défini dans **Réglages → Intégrations → Hébergement d’images**. C’est le moyen le plus rapide d’intégrer des ressources locales dans vos notes ou vos documents.
 
 #### 4. Glisser des nœuds d’un document Markdown à l’autre
 
@@ -132,11 +132,15 @@ Une liste se déplace d’un seul tenant. Pour déplacer un seul élément de li
 Vous pouvez commencer un glisser à deux endroits :
 
 - **Marge de gauche** : la poignée qui apparaît au survol, pour n’importe quel bloc de premier niveau
-- **Barre d’outils** : le bouton **Drag** de la barre d’outils d’une image, d’une vidéo, d’un fichier audio, d’une pièce jointe, d’un canevas, d’un contenu intégré, d’un bloc de code, d’un tableau, d’un bloc HTML ou d’une formule sélectionnés
+- **Barre d’outils** : le bouton **Faire glisser** de la barre d’outils d’une image, d’une vidéo, d’un fichier audio, d’une pièce jointe, d’un canevas, d’un contenu intégré, d’un bloc de code, d’un tableau, d’un bloc HTML ou d’une formule sélectionnés
 
 <Tip>
   L’intérêt principal du glisser-déposer est l’édition structurelle. C’est bien plus rapide que le couper-coller lorsque vous réorganisez de longues notes, des brouillons ou des plans.
 </Tip>
+
+### Déplacer un onglet vers l’autre volet
+
+Sur ordinateur, la barre de titre de chaque volet de l’éditeur comporte un bouton **Faire glisser l’onglet** à côté de **Fermer l’onglet**. Faites-le glisser sur la moitié gauche ou droite de la zone d’édition pour déplacer l’onglet actuel du volet de ce côté.
 
 ### À lire aussi
 
@@ -189,7 +193,7 @@ Les raccourcis sont particulièrement utiles lorsque :
 - Vous ne voulez pas interrompre votre élan en prenant la souris
 - Vous répétez la même opération de nombreuses fois
 
-Pour la liste complète, et pour modifier les raccourcis dans **Settings → Personal → Keyboard shortcuts**, consultez [Raccourcis clavier](/fr/keyboard-shortcuts).
+Pour la liste complète, et pour modifier les raccourcis dans **Réglages → Personnel → Raccourcis clavier**, consultez [Raccourcis clavier](/fr/keyboard-shortcuts).
 
 ## Menus déclencheurs
 
@@ -201,12 +205,12 @@ Dans un document Markdown, tapez `/` en début de ligne ou après un espace pour
 
 Le menu contient :
 
-- **Heading 1** à **Heading 3**, et **Heading 4-6**
-- **List** : liste de cases à cocher, liste à puces et liste numérotée
-- **Media** : image, vidéo, audio, canevas et pièce jointe, chacun choisi avec un sélecteur de fichiers
-- **MetaInfo** : un bloc frontmatter en tête du document
-- **Code Block** : tableau, HTML, citation, bloc de code, formule en bloc, séparateur, saut de page et diagramme Mermaid
-- **Info** : encadrés d’information, de note, d’avertissement, de conseil et d’erreur
+- **Titre 1** à **Titre 3**, et **Titre 4-6**
+- **Liste** : liste de cases à cocher, liste à puces et liste numérotée
+- **Médias** : image, vidéo, audio, canevas et pièce jointe, chacun choisi avec un sélecteur de fichiers
+- **Métadonnées** : un bloc frontmatter en tête du document
+- **Bloc de code** : tableau, HTML, citation, bloc de code, formule en bloc, séparateur, saut de page et diagramme Mermaid
+- **Information** : encadrés d’information, de note, d’avertissement, de conseil et d’erreur
 - **Templates** : affiché lorsque vous avez des documents avec `template: true` dans leur frontmatter. En choisir un remplace le contenu du document actuel par ce modèle.
 
 Cela vous aide à :
@@ -221,11 +225,13 @@ Dans la zone de saisie de l’agent, `/` liste plutôt les commandes de conversa
 
 Outre `/`, l’éditeur propose plusieurs autres menus déclencheurs courants :
 
-- `@` : créer un lien vers un fichier Markdown ou PDF de l’espace de travail. Pour un PDF qui contient des annotations de zone, vous pouvez aussi en choisir une pour l’insérer sous forme de carte PDF.
-- `#` : insérer ou créer des éléments SuperTag
+- `@` : créer un lien vers un fichier Markdown ou PDF de l’espace de travail. Les fichiers situés dans des sous-dossiers affichent leur dossier. Pour un PDF qui contient des annotations de zone, vous pouvez aussi en choisir une pour l’insérer sous forme de carte PDF.
+- `#` : insérer ou créer des éléments SuperTag. Après un espace, `#` ouvre le menu immédiatement. En début de ligne, le menu s’ouvre dès que vous tapez un nom de tag après le `#`, si bien que `##` ou `###` suivi d’un espace crée toujours un titre. Choisir **Créer un tableau** ou **Créer une ligne**, avec `Enter` ou d’un clic, ouvre un champ pour saisir le nouveau nom.
 - `:` : ouvrir le sélecteur d’emoji ; continuez à taper pour filtrer les emoji par nom
 
-Chaque menu peut être désactivé dans **Settings → Editor → Markdown Editor**, avec **Command menu (/)**, **Link menu (@)**, **Object menu (#)** et **Emoji menu (:)**.
+Chaque fois que le menu `/`, `@` ou `#` s’ouvre, Zditor recherche dans l’espace de travail les fichiers nouveaux ou renommés, si bien que les fichiers que vous venez d’ajouter apparaissent dans le menu.
+
+Chaque menu peut être désactivé dans **Réglages → Éditeur → Éditeur Markdown**, avec **Menu de commandes (/)**, **Menu des liens (@)**, **Menu des objets (#)** et **Menu des emoji (:)**.
 
 <Tip>
   Si vous répétez souvent les mêmes actions dans l’éditeur, les menus déclencheurs sont généralement plus rapides et plus fiables que la saisie répétée de la même syntaxe.
@@ -259,7 +265,7 @@ Vous n’avez donc souvent pas besoin de mémoriser toute la syntaxe à l’avan
 1. Sélectionner d’abord le contenu
 2. Utiliser la barre d’outils pour appliquer ou ajuster l’action
 
-Pour masquer ces barres d’outils, désactivez **Selection toolbar** dans **Settings → Editor → Markdown Editor**.
+Pour masquer ces barres d’outils, désactivez **Barre d’outils de sélection** dans **Réglages → Éditeur → Éditeur Markdown**.
 
 ### Comportement des barres d’outils
 
@@ -277,7 +283,7 @@ Pour masquer ces barres d’outils, désactivez **Selection toolbar** dans **Set
   </Accordion>
 
   <Accordion title="Elles peuvent confier la sélection à l’agent" icon="sparkles">
-    De nombreuses barres d’outils comportent un bouton **ASK AI**, qui ouvre l’agent à côté du document avec votre sélection jointe. Les invites que vous ajoutez dans **Settings → AI → AI Toolbar Prompts** apparaissent comme boutons supplémentaires dans les barres d’outils.
+    De nombreuses barres d’outils comportent un bouton **Demander à l’IA**, qui ouvre l’agent à côté du document avec votre sélection jointe. Les invites que vous ajoutez dans **Réglages → IA → Invites de la barre IA** apparaissent comme boutons supplémentaires dans les barres d’outils.
   </Accordion>
 </AccordionGroup>
 

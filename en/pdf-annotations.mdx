@@ -203,7 +203,7 @@ Shortcut: `Q`. After you draw a line, a rectangle, or an area highlight, Zditor 
 | `Delete` or `Backspace` | Delete the selected strokes |
 | `Cmd/Ctrl + F` | Search the PDF |
 
-The tool letters and the undo and redo keys work once you have clicked in the PDF viewer, and never while you are typing in a field.
+The tool letters and the undo and redo keys work once you have clicked in the PDF viewer, and never while you are typing in a field. All of these shortcuts act only on the PDF in the active tab.
 
 ## Area highlights
 
@@ -286,6 +286,8 @@ When you type `@` in a Markdown document, Zditor opens a reference list. That li
 - The Markdown files in your workspace
 - The PDFs you have annotated
 
+Each file in the list shows the folder it is in, and the list looks for new and renamed files each time it opens.
+
 When you choose a PDF that has area highlights, Zditor opens a second-level menu containing two kinds of entries:
 
 - **The PDF itself**, which inserts a link to the whole PDF
@@ -345,7 +347,19 @@ This pattern is useful when:
 
 ## Layer management
 
-Layers are one of the core organizational features of PDF annotations. Click **Layers** in the title bar to open them in the sidebar. Every PDF starts with a **Default Layer**.
+Layers are one of the core organizational features of PDF annotations. Click **Layers** in the title bar to open them in the sidebar. Every PDF starts with a **Default Layer**, which is shown in the app's language until you rename it.
+
+### The layer list
+
+Each layer has one row, which shows:
+
+- A check mark if it is the active layer
+- The layer's name
+- At the end of the row, how many items are drawn on the layer, counting strokes and area highlights. A hidden layer shows a crossed-out eye there instead, and its name is dimmed.
+
+When you hover over a row, or reach it with the keyboard, the count makes way for the row's buttons: **Delete Layer** (the trash can), **Rename Layer** (the pencil), and **Hide Layer** or **Show Layer** (the eye). **Delete Layer** appears a moment after the pointer, so a quick click on a row only chooses the layer.
+
+The layer list scrolls on its own. When the PDF has area highlights, it takes up at most half of the sidebar, leaving room for the **Annotations** list below.
 
 ### Supported layer actions
 
@@ -353,15 +367,16 @@ The layers sidebar supports:
 
 - Clicking **Add Layer** (the plus) to create a layer, which becomes the active layer
 - Clicking a layer to make it active. Clicking a hidden layer also shows it again.
-- Double-clicking a layer name to rename it. `Enter` confirms and `Esc` cancels.
-- Hovering over a layer and clicking the eye to hide or show it
-- Hovering over a layer and clicking the trash can to delete it. The last remaining layer cannot be deleted.
+- Renaming a layer by double-clicking its name, clicking **Rename Layer**, or pressing `F2` on a focused name. `Enter` confirms, `Esc` cancels, and clicking elsewhere keeps the new name.
+- Moving between layer names with `↑` and `↓`
+- Clicking the eye to hide or show a layer
+- Clicking **Delete Layer** to delete a layer. The last remaining layer cannot be deleted, so its row has no delete button.
 
 <Warning>
   Deleting a layer also deletes the strokes and area highlights stored in that layer. Undo brings them back while the PDF is open.
 </Warning>
 
-Below the layers, the **Annotations** list shows every area highlight with its page, layer, title, and comment. Click one to jump to its page.
+Below the layers, the **Annotations** list shows every area highlight with its page, layer, title, and comment. Click one to jump to its page. Hover over a highlight to show **Regenerate missing thumbnails** (only when its thumbnail is missing) and **Delete Annotation**.
 
 ### What the active layer means
 
@@ -372,7 +387,7 @@ The active layer decides:
 - Where pasted strokes go
 - Which strokes **Clear Page** removes
 
-The eraser, the lasso, and the Select tool work on every visible layer. If you hide the active layer, the first visible layer becomes active.
+The eraser, the lasso, and the Select tool work on every visible layer. If you hide the active layer, the first visible layer becomes active. If every layer is hidden, starting to draw shows the active layer again.
 
 ### Layer visibility
 
@@ -502,6 +517,46 @@ When Zditor uses a dark appearance, the PDF pages are inverted for more comforta
   The inversion is applied only to the PDF pages. Annotations are drawn on a separate layer above them and keep their colors.
 </Tip>
 
+## On iPhone, iPad, and Android
+
+On iPhone, iPad, and Android, PDFs use the same annotation file, tools, layers, and area highlights as in the desktop app. The controls live in the system's own toolbars, menus, and sheets.
+
+### Toolbar
+
+On a phone, the bottom toolbar has the annotation controls at one end and the page controls at the other:
+
+| Control | What it does |
+| --- | --- |
+| **Tools** | Shows the current tool and opens a menu with **Pan**, **Select**, **Lasso**, **Laser**, **Pen**, **Highlighter**, **Area Highlight**, **Eraser**, **Line**, and **Rectangle** |
+| **Pen mode** | Lets only a stylus draw |
+| **Brush settings** | Opens the drawing palette |
+| **Undo** | Takes back the last change |
+| The page count, such as `3 / 12` | Opens **Go to Page**: type a page number and tap **Go** |
+
+The **More** menu in the header holds **Redo** (when there is something to redo), **Zoom** with the current percentage (**Zoom In**, **Zoom Out**, and **Fit width**), **Search…**, **Bookmarks** (when the PDF has an outline), **Layers**, **Keep tool active**, **Refresh** (to load the PDF again), and **Clear Page**.
+
+On iPad, **Tools**, **Pen mode**, **Brush settings**, **Undo**, the page count, and **Fit width** are in the header, next to **More**.
+
+### Drawing
+
+**Brush settings** opens the drawing palette with the pen, highlighter, eraser, lasso, color, and width, and switches to the pen if another kind of tool is active. The palette's menu also has **Undo**, **Draw with finger**, **Advanced stroke settings**, and **Hide drawing tools**.
+
+**Advanced stroke settings** opens a panel with **Pen mode**, **Color**, **Width**, the **Stroke Parameters**, **Cap Start**, **Cap End**, and **Reset**. Changes apply as you make them, so you can try colors and widths while the panel stays open.
+
+With **Pen mode** on, only a stylus such as Apple Pencil draws, and touches of your palm are ignored. **Draw with finger** is the opposite switch: while it is on, **Pen mode** is off and your finger draws as well.
+
+### Layers, bookmarks, and search
+
+- **Layers** opens a sheet with one row per layer. As on the desktop, a row shows a check mark on the active layer, the name, and how many items are drawn on it. Tap a row to make that layer active, or the eye at its end to hide or show the layer; a hidden layer is dimmed and its eye is crossed out. Each row's menu has **Hide Layer** or **Show Layer**, **Rename Layer**, and **Delete Layer**, and **Add Layer** is at the top of the sheet. Below the layers, **Annotations** lists the area highlights: tap one to select it and go to its page, or use its menu for **Regenerate missing thumbnails** and **Delete Annotation**.
+- **Bookmarks** lists the PDF's outline, with the current page's entry highlighted. Tap an entry to go to its page.
+- **Search…** opens a search field with the number of results and buttons for the previous and next result, and lists the matches. On iPhone, the search field and the pages sit below the header.
+
+### Selecting annotations
+
+With **Select**, tap an area highlight to show a small toolbar with its title (or **Edit Annotation**), **Delete Annotation**, and **Close**. Tap the title to open the editor, change the title, comment, or color, and tap **Save**. After you draw a new area highlight, the same editor opens with **Confirm** and **Cancel**.
+
+Selected strokes get a toolbar with the same actions as on the desktop: **Delete**, **Copy**, **Cut**, **Paste**, and **Move to Layer**.
+
 ## Working with the agent
 
 The built-in Native Agent can work with any PDF in your workspace, whether or not it is open in a tab. You can ask it to:
@@ -520,7 +575,7 @@ What to expect:
 - Thumbnails for the agent's highlights are made while the PDF is open. For highlights it made while the PDF was closed, open the PDF and use **Regenerate missing thumbnails** in the Annotations list.
 - Reading, searching, and looking at pages need no approval. Adding, changing, or deleting annotations follows the agent's **Permission mode**.
 
-To connect the agent to an AI service, open **Settings → AI → Agents**.
+To connect the agent to an AI service, open **Settings → AI → LLM**.
 
 ## Performance notes
 
@@ -530,6 +585,8 @@ The page list only renders the pages around the viewport:
 - Other pages are replaced with placeholders that preserve the scroll height
 
 This reduces rendering cost, especially for long PDFs, larger zoom levels, and high-resolution displays.
+
+When a PDF tab is in the background, Zditor releases its rendered pages to save memory. When you return to the tab, the pages are drawn again at the same reading position, the same annotations stay selected, and an open search stays on the result you were viewing.
 
 The first search in a PDF reads the text of every page, so it can take a moment in a long document. Later searches in the same PDF reuse that text.
 
@@ -541,7 +598,7 @@ The first search in a PDF reads the text of every page, so it can take a moment 
   </Accordion>
 
   <Accordion title="Why are some annotations missing?" icon="question">
-    First check whether their layer is hidden in the Layers sidebar. A hidden layer keeps its data, and its area highlights still appear in the Annotations list. Also remember that the active layer only decides where new annotations go; the other layers' data is still there.
+    First check whether their layer is hidden in the Layers sidebar: a hidden layer's row shows a crossed-out eye. A hidden layer keeps its data, and its area highlights still appear in the Annotations list. Also remember that the active layer only decides where new annotations go; the other layers' data is still there.
   </Accordion>
 
   <Accordion title="Why can't search find my handwritten annotations?" icon="question">

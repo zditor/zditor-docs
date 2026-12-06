@@ -64,7 +64,7 @@ SuperTag lets Zditor treat Markdown files as structured records and render refer
       value: "ClassicMovieEnglish"
     ```
 
-    This is what lets Zditor aggregate many Markdown files into one structured collection. The **Calendar** sidebar lists your classes on its **Objects** tab.
+    This is what lets Zditor aggregate many Markdown files into one structured collection. The **Calendar** sidebar lists your classes on its **Objects** tab; click one to open its [data views](/en/data-views).
   </Accordion>
 
   <Accordion title="A schema file defines the fields" icon="list-check">
@@ -95,11 +95,11 @@ SuperTag lets Zditor treat Markdown files as structured records and render refer
     ---
     ```
 
-    Records you create from the `#` menu start with these fields, copied from the schema file. The schema file also defines the columns of the class's table, and in the knowledge graph every record links to it.
+    Records you create from the `#` menu, or with **New Record** in a data view, start with these fields: they take the types and labels from the schema file and start out empty. The schema file also defines the columns of the class's table, and in the knowledge graph every record links to it.
   </Accordion>
 
   <Accordion title="col and row shape card layout" icon="table">
-    Layout fields control which metadata is emphasized in the document header, and on the record cards in the class's **Gallery** view.
+    Layout fields control which metadata is emphasized in the document header, and on the record cards in the class's [**Gallery** view](/en/data-views#gallery).
 
     ```yaml
     col:
@@ -131,12 +131,16 @@ Use a normal Markdown link with `mode=supertag`:
 In the editor, the reference appears as a colored chip such as `#ClassicMovieEnglish · The Godfather`. The color depends on the class name.
 
 <Note>
-  You rarely need to type this syntax. Type `#` in a document to open the object menu, which lists your classes; choose a class, then a record, to insert a reference. **Create Row** creates a new record of the class in the current document's folder, named after the text you enter, and inserts it. **Create Table** starts a new class, which exists once you create its first row. If the menu does not appear, check that **Object menu (#)** is on in **Settings → Editor → Markdown Editor**.
+  You rarely need to type this syntax. Type `#` in a document to open the object menu, which lists your classes; choose a class, then a record, to insert a reference. At the start of a line, the menu opens once you type a letter or digit after the `#`, so `## ` still makes a heading. After a space or `(`, `#` on its own opens it.
+
+  **Create Row** asks for a name, creates a record of the class with that name in the current document's folder, and inserts a reference to it. **Create Table** asks for the name of a new class and then for the name of its first row; the class exists once that row is created. Pressing `Enter` on **Create Table** opens its name field, as clicking does. The menu looks for new and renamed files each time it opens.
+
+  If the menu does not appear, check that **Object menu (#)** is on in **Settings → Editor → Markdown Editor**.
 </Note>
 
 Click a reference to select it. The toolbar that appears shows:
 
-- The class name, which opens all records of the class in a tab with **Table**, **Gallery**, and **Gantt** views
+- The class name, which opens all records of the class in a tab with **Table**, **Gallery**, and **Gantt** views. See [Data views](/en/data-views)
 - The record name, which opens the record file
 - A refresh button, which updates Zditor's index of your notes
 - **Info**, which shows the record's fields

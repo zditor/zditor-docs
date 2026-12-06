@@ -4,7 +4,7 @@ description: "Use o Frontmatter em YAML para adicionar metadados estruturados a 
 icon: "table"
 ---
 
-O Frontmatter é o bloco de metadados YAML no topo de um documento. No Zditor, você pode editá-lo em uma tabela visual, a caixa de diálogo **Document properties**, sem precisar gerenciar cada campo à mão. O Zditor também mostra as propriedades como um cabeçalho acima do documento.
+O Frontmatter é o bloco de metadados YAML no topo de um documento. No Zditor, você pode editá-lo em uma tabela visual, a caixa de diálogo **Propriedades do documento**, sem precisar gerenciar cada campo à mão. O Zditor também mostra as propriedades como um cabeçalho acima do documento.
 
 ## Visão geral
 
@@ -91,83 +91,88 @@ Document content starts here...
 
 | Tipo | Nome no editor | Descrição | Exemplo |
 |------|------|------|--------|
-| `text` | Text | Sequência de texto | `"Hello"` |
-| `number` | Number | Valor numérico | `42` |
-| `checkbox` | Toggle | Valor booleano | `true` / `false` |
-| `date` | Date | Data | `2024-01-15` |
-| `datetime` | Date and time | Data e hora | `2024-01-15T10:30` |
-| `time` | Time | Hora | `10:30` |
-| `array` | List | Lista de strings | `[tag-1, tag-2]` |
-| `select` | Select | Uma opção de `options` | `"Option A"` |
-| `multiselect` | Multi-select | Várias opções de `options` | `[Option A, Option B]` |
-| `progress` | Progress | Progresso de 0 a 100 | `75` |
-| `asset` | Image | Caminho ou URL de imagem | `"cover.png"` |
+| `text` | Texto | Sequência de texto | `"Hello"` |
+| `number` | Número | Valor numérico | `42` |
+| `checkbox` | Sim/não | Valor booleano | `true` / `false` |
+| `date` | Data | Data | `2024-01-15` |
+| `datetime` | Data e hora | Data e hora | `2024-01-15T10:30` |
+| `time` | Hora | Hora | `10:30` |
+| `array` | Lista | Lista de strings | `[tag-1, tag-2]` |
+| `select` | Seleção única | Uma opção de `options` | `"Option A"` |
+| `multiselect` | Seleção múltipla | Várias opções de `options` | `[Option A, Option B]` |
+| `progress` | Progresso | Progresso de 0 a 100 | `75` |
+| `asset` | Imagem | Caminho ou URL de imagem | `"cover.png"` |
 
 ## Editor visual
 
-O Zditor oferece um editor de Frontmatter em forma de tabela, para que você não precise escrever YAML à mão a cada mudança. Para abri-lo, clique em **Edit properties** (o ícone de etiqueta) na barra de título de um documento Markdown no texto formatado ou na visualização dividida. O documento precisa estar editável.
+O Zditor oferece um editor de Frontmatter em forma de tabela, a caixa de diálogo **Propriedades do documento**, para que você não precise escrever YAML à mão a cada mudança. O documento precisa estar editável. Para abri-lo:
+
+- No desktop, clique em **Editar propriedades** (o ícone de etiqueta) na barra de título de um documento Markdown no texto formatado ou na visualização dividida. A barra de ferramentas da capa tem o mesmo botão.
+- No iPhone, no iPad e no Android, toque em **⋯** no topo da nota e escolha **Propriedades**. As propriedades abrem em um formulário de tela cheia: cada propriedade mostra o valor dela e um botão de alternância **Ajustes da propriedade** para a chave, o tipo, o nome de exibição, a descrição e as opções dela. Toque em **Aplicar** para salvar.
 
 ### Tabela de propriedades
 
-A aba **Properties** de **Document properties** lista os campos em uma tabela com estas colunas:
+**Propriedades do documento** lista todas as propriedades em uma única tabela com estas colunas:
 
-- **Property**: o nome de exibição do campo, com a chave embaixo quando forem diferentes
-- **Type**: o tipo do campo
-- **Value**: o valor atual, editado com um controle adequado ao tipo
+- **Propriedade**: o nome de exibição do campo; passe o ponteiro sobre ele para ver a chave
+- **Valor**: o valor atual, editado com um controle adequado ao tipo, como um botão de alternância, um controle deslizante de progresso, um seletor de data ou uma lista em que você digita um item e pressiona `Enter`
+- **Tipo**: o tipo do campo; escolha outro tipo no menu dele para mudá-lo
 
-O botão de engrenagem no fim de uma linha abre as configurações da propriedade:
+As configurações de cabeçalho `row`, `col`, `warm`, `warmDark` e `display` aparecem primeiro na tabela quando o documento as tem.
 
-- **Property key**: o nome do campo; clique em **Update key** para renomeá-lo
-- **Display name**: o rótulo mostrado no editor
-- **Field description**: um contexto adicional
-- **Options**: os valores de `select` e `multiselect`
-- **Delete property**: remove o campo
+O botão de engrenagem no fim de uma linha abre o painel **Ajustes da propriedade**:
 
-Acima da tabela, você pode buscar propriedades, clicar em **Export CSV** e clicar em **Layout fields** para mostrar também as configurações de cabeçalho `row`, `col`, `warm`, `warmDark` e `display`, que ficam ocultas por padrão.
+- **Chave da propriedade**: o nome do campo; clique em **Atualizar chave** para renomeá-lo
+- **Nome de exibição**: o rótulo mostrado no editor
+- **Descrição do campo**: um contexto adicional
+- **Opções**: os valores de `select` e `multiselect`
+- **Apagar propriedade**: remove o campo
 
-Se você mudar o tipo de um campo e o valor dele não puder ser convertido, o Zditor pergunta se você quer manter o valor (**Keep value**) ou redefini-lo e mudar o tipo (**Reset value and change type**).
+Acima da tabela, você pode buscar propriedades, clicar em **Exportar CSV** e clicar em **Adicionar propriedade** (+). Para remover várias propriedades de uma vez, clique em **Editar propriedades** (o lápis), marque as propriedades ou **Selecionar tudo**, clique em **Apagar selecionados** e depois em **OK**.
 
-As alterações só são salvas quando você clica em **Apply** ou pressiona `Cmd + Enter` (`Ctrl + Enter` no Windows e no Linux). **Cancel** as descarta.
+Se você mudar o tipo de um campo e o valor dele não puder ser convertido, o Zditor pergunta se você quer manter o valor (**Manter valor**) ou redefini-lo e mudar o tipo (**Redefinir valor e mudar tipo**).
+
+As alterações só são salvas quando você clica em **Aplicar** ou pressiona `Cmd + Enter` (`Ctrl + Enter` no Windows e no Linux). **Cancelar** as descarta.
 
 ### Adicionar campos
 
 <AccordionGroup>
   <Accordion title="Adicionar um campo personalizado" icon="plus" defaultOpen>
-    Clique em **Add property**, informe uma **Property key**, escolha um **Type** e, se quiser, um **Display name** e uma **Field description**. Depois, clique em **Add property** no painel.
+    Clique em **Adicionar propriedade**, informe uma **Chave da propriedade**, escolha um **Tipo** e, se quiser, um **Nome de exibição**, uma **Descrição do campo** e **Opções** para campos `select` e `multiselect`. Depois, clique em **Adicionar propriedade** no painel.
   </Accordion>
 
   <Accordion title="Adicionar campos predefinidos" icon="ellipsis">
-    No mesmo painel, escolha um **Property preset** para preencher a chave e o tipo de um campo comum. As predefinições que o documento já tem não são oferecidas.
+    No mesmo painel, escolha uma opção em **Propriedade predefinida** para preencher a chave e o tipo de um campo comum. As predefinições que o documento já tem não são oferecidas.
 
-    **Text**
-    - Title, Subject, Description, Author
+    **Texto**
+    - Título, Assunto, Descrição, Autor
 
-    **Image**
-    - Avatar, Cover, `coverDark`
+    **Imagem**
+    - Avatar, Capa, `coverDark`
 
-    **Date**
-    - Created, Updated
+    **Data**
+    - Data de criação, Data de atualização
 
-    **List**
-    - Tags
-    - Information row (`row`) e Title area (`col`)
+    **Lista**
+    - Etiquetas
+    - Linha de informações (`row`) e Área do título (`col`)
 
-    **Toggle**
-    - Favorite, Template
-    - Show property summary (`display`), Warm tone (`warm`), `warmDark`
+    **Sim/não**
+    - Favorito, Modelo
+    - Mostrar resumo das propriedades (`display`), Tom quente (`warm`), `warmDark`
   </Accordion>
 </AccordionGroup>
 
-### Layout do cabeçalho
+### Cabeçalho do documento
 
-A aba **Header layout** define como as propriedades aparecem acima do documento:
+O Zditor mostra as propriedades como um cabeçalho acima do documento. Estas propriedades, que você adiciona com as predefinições de mesmo nome, controlam o cabeçalho:
 
-- **Cover image**: a imagem atrás do cabeçalho. Sem ela, o cabeçalho usa um layout só de texto.
-- **Title area**: as propriedades exibidas como **Eyebrow**, **Title** e **Description**. Elas ficam salvas em `col`.
-- **Information row**: as propriedades exibidas em uma linha abaixo do título, na ordem que você definir. Arraste-as ou use os botões de seta para reordená-las, e use **Add to information row…** para adicionar outras. Elas ficam salvas em `row`.
-- As opções **Show property summary** e **Warm tone**, salvas em `display` e `warm`.
+- **Área do título** (`col`): abra os ajustes dela com o botão de engrenagem e escolha as propriedades exibidas como **Sobretítulo**, **Título** e **Descrição**, ou **Nenhum**.
+- **Linha de informações** (`row`): os ajustes dela listam as propriedades exibidas em uma linha abaixo do título, em ordem. Arraste-as ou use os botões de seta para reordená-las, remova uma com o botão × dela e use **Adicionar à linha de informações…** para adicionar outras.
+- **Mostrar resumo das propriedades** (`display`) e **Tom quente** (`warm`): botões de alternância na coluna **Valor**.
+- **Capa** (`cover`): a imagem atrás do cabeçalho, descrita abaixo. Sem ela, o cabeçalho usa um layout só de texto.
 
-Enquanto você não as define, a área de título mostra `subject`, `title` e `description`, e a linha de informações mostra `avatar`, `author`, `updated`, `created` e `tags` quando têm valor. Até quatro outras propriedades com valor aparecem como resumo abaixo do cabeçalho.
+Enquanto você não as define, a área de título mostra `subject`, `title` e `description`, e a linha de informações mostra `avatar`, `author`, `updated`, `created` e `tags` quando têm valor. Quando você adiciona **Área do título** ou **Linha de informações**, ela começa com esse layout. Até quatro outras propriedades com valor aparecem como resumo abaixo do cabeçalho, seguidas da contagem das demais.
 
 ## Imagem de capa
 
@@ -175,13 +180,13 @@ Use o campo `cover` para adicionar uma imagem de capa ao documento.
 
 <Steps>
   <Step title="Adicione o campo de capa">
-    Abra **Document properties**, vá para **Header layout** e clique em **Choose image**, em **Cover image**. Você também pode digitar um caminho ou URL no campo. O Zditor o guarda em um campo `cover` do tipo `asset`.
+    Em **Propriedades do documento**, clique em **Adicionar propriedade**, escolha **Capa** em **Propriedade predefinida** e clique em **Adicionar propriedade** no painel. O Zditor adiciona um campo `cover` do tipo `asset`.
   </Step>
   <Step title="Escolha uma imagem">
-    O seletor de imagens tem três abas: **Upload**, para adicionar uma imagem do seu computador; **Library**, para buscar imagens no espaço de trabalho; e **Link**, para colar a URL de uma imagem e clicar em **Apply**.
+    Na coluna **Valor**, clique na miniatura da imagem (**Escolher imagem**) para abrir o seletor de imagens, ou digite um caminho ou URL no campo ao lado. O seletor de imagens tem três abas: **Enviar**, para adicionar uma imagem do seu dispositivo; **Biblioteca**, para buscar imagens no espaço de trabalho; e **Link**, para colar a URL de uma imagem e clicar em **Aplicar**. Depois, clique em **Aplicar** em **Propriedades do documento** para salvar a alteração.
   </Step>
   <Step title="Ajuste o tema">
-    Passe o ponteiro sobre a capa para exibir a barra de ferramentas dela e clique em **Toggle Tone** para alternar entre um tom quente e um frio. O tom quente usa texto escuro para imagens claras; o tom frio usa texto branco para imagens escuras. A mesma barra tem **Change Cover**, **Edit properties**, **Copy Meta Information**, **Refresh** e **Delete Meta Information**.
+    A capa tem uma barra de ferramentas no canto superior direito. Clique em **Alternar tom** para alternar entre um tom quente e um frio. O tom quente usa texto escuro para imagens claras; o tom frio usa texto branco para imagens escuras. A mesma barra tem **Alterar capa**, **Editar propriedades**, **Copiar metadados**, **Atualizar** e **Apagar metadados**, e a seta no fim dela a recolhe ou expande. No iPhone, no iPad e no Android, toque na capa para mostrar essas ações na barra de ferramentas.
   </Step>
 </Steps>
 
@@ -202,8 +207,8 @@ Use o campo `cover` para adicionar uma imagem de capa ao documento.
 | `warm` | Tom da capa: `true` para quente e `false` para frio |
 | `warmDark` | Tom de `coverDark` |
 | `display` | `false` oculta o resumo de propriedades abaixo do cabeçalho |
-| `template` | `true` lista o documento em **Templates**, no menu `/` e na barra lateral **Calendar**. Escolher um modelo no menu `/` substitui o documento atual por uma cópia dele |
-| `favorites` | `true` lista o documento na aba **Favorites** da barra lateral **Calendar**. Atenção ao plural: a predefinição **Favorite** adiciona `favorite`, que essa aba não lê |
+| `template` | `true` lista o documento em **Templates**, no menu `/`, e em **Modelos**, na barra lateral **Calendário**. Escolher um modelo no menu `/` substitui o documento atual por uma cópia dele |
+| `favorites` | `true` lista o documento na aba **Favoritos** da barra lateral **Calendário**. Atenção ao plural: a predefinição **Favorito** adiciona `favorite`, que essa aba não lê |
 
 ## Perguntas frequentes
 
@@ -213,14 +218,14 @@ Use o campo `cover` para adicionar uma imagem de capa ao documento.
   </Accordion>
 
   <Accordion title="Como exporto os dados do Frontmatter?">
-    Em **Document properties**, clique em **Export CSV** para salvar as propriedades do documento atual em um arquivo CSV com as colunas Property, Type, Value, Label, Description e Options.
+    Em **Propriedades do documento**, clique em **Exportar CSV** para salvar as propriedades do documento atual em um arquivo CSV com as colunas Property, Type, Value, Label, Description e Options.
   </Accordion>
 
   <Accordion title="Posso misturar o formato abreviado e o completo?">
-    Sim. O Zditor lê os dois formatos no mesmo documento e deduz automaticamente os tipos dos campos abreviados. Quando você aplica alterações em **Document properties** ou pela barra de ferramentas da capa, o Zditor reescreve o bloco inteiro no formato completo, e as entradas que ele não conseguiu ler, como chaves sem valor, são removidas.
+    Sim. O Zditor lê os dois formatos no mesmo documento e deduz automaticamente os tipos dos campos abreviados. Quando você aplica alterações em **Propriedades do documento** ou pela barra de ferramentas da capa, o Zditor reescreve o bloco inteiro no formato completo, e as entradas que ele não conseguiu ler, como chaves sem valor, são removidas.
   </Accordion>
 
   <Accordion title="Como removo todo o Frontmatter?">
-    Na visualização de código, apague o bloco YAML entre as linhas `---` de abertura e de fechamento. Se o documento tiver imagem de capa, você também pode clicar em **Delete Meta Information** na barra de ferramentas da capa.
+    Na visualização de código, apague o bloco YAML entre as linhas `---` de abertura e de fechamento. Se o documento tiver imagem de capa, você também pode clicar em **Apagar metadados** na barra de ferramentas da capa.
   </Accordion>
 </AccordionGroup>

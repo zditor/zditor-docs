@@ -31,7 +31,9 @@ Zditor offre un ampio supporto alle scorciatoie da tastiera per modificare, form
 | --- | --- |
 | `Mod-K` | Apri la ricerca |
 | `Mod-S` | Salva il documento corrente |
-| `Mod-F` | Cerca nel documento corrente |
+| `Mod-F` | Cerca nel documento corrente. In una scheda PDF, lavagna, vista dati o grafo, apri la sua ricerca |
+
+Nella barra di ricerca di un documento Markdown, `Enter` passa al risultato successivo, `Shift-Enter` a quello precedente ed `Escape` chiude la barra.
 
 ### Modalità di visualizzazione
 
@@ -94,7 +96,7 @@ Funzionano nel documento Markdown attivo. Premi di nuovo la stessa scorciatoia p
 | `Mod-T` | Inserisci una tabella 3 × 3 |
 
 <Note>
-  Le scorciatoie per le marcature di revisione e per le formule richiedono i plugin **Track changes** e **Math formulas**, attivi per impostazione predefinita in **Settings → Integrations → Plugins**.
+  Le scorciatoie per le marcature di revisione e per le formule richiedono i plugin **Registra modifiche** e **Formule matematiche**, attivi per impostazione predefinita in **Impostazioni → Integrazioni → Plugin**.
 </Note>
 
 ## Titoli
@@ -223,6 +225,8 @@ Quando è selezionata una formula in blocco, premi `Enter` per modificarla. Cons
 | --- | --- |
 | `Mod-Shift-M` | Aggiungi un blocco frontmatter, a partire dal primo paragrafo di un documento che non ne ha uno (vedi [Frontmatter](/it/frontmatter)) |
 | `Mod-Shift-V` | Attiva o disattiva un blocco HTML |
+| `Enter` | Su un blocco di codice selezionato, modificane il sorgente |
+| `Space` | Su un’immagine selezionata, apri l’anteprima dell’immagine |
 
 ### Menu dei suggerimenti
 
@@ -233,6 +237,7 @@ Questi tasti funzionano nei menu `/`, `@` e `#`.
 | `ArrowUp` | Spostati in alto nell’elenco |
 | `ArrowDown` | Spostati in basso nell’elenco |
 | `Tab` / `Shift-Tab` | Passa alla voce successiva o precedente |
+| `Ctrl-N` / `Ctrl-P` | Passa alla voce successiva o precedente (il tasto `Control`, anche su macOS) |
 | `ArrowRight` | Apri il gruppo evidenziato |
 | `ArrowLeft` | Esci da un gruppo |
 | `Enter` | Scegli la voce evidenziata o apri il gruppo evidenziato |
@@ -243,31 +248,31 @@ Nel selettore di emoji che si apre con `:`, i tasti freccia si spostano nella gr
 
 ## Personalizzazione delle scorciatoie
 
-Su desktop, apri **Settings → Personal → Keyboard shortcuts**.
+Su desktop, apri **Impostazioni → Personale → Abbreviazioni da tastiera**.
 
 <Steps>
   <Step title="Trova la scorciatoia">
-    Cerca per nome, scegli una categoria oppure passa tra **All Bindings**, **Commands** e **Semantic Intents**.
+    Cerca per nome, scegli una categoria oppure passa tra **Tutte le abbreviazioni**, **Comandi** e **Tasti semantici**.
   </Step>
   <Step title="Registra i nuovi tasti">
     Fai clic sul campo dei tasti della scorciatoia e premi la nuova combinazione. Premi `Escape` per annullare.
   </Step>
   <Step title="Controlla i conflitti">
-    Una scorciatoia che coincide con un’altra della stessa categoria mostra il badge **Conflict**. **Conflicts only** elenca solo quelle.
+    Una scorciatoia che coincide con un’altra della stessa categoria mostra il badge **Conflitto**. **Solo conflitti** elenca solo quelle.
   </Step>
 </Steps>
 
-Le scorciatoie modificate mostrano il badge **Customized** e il pulsante **Reset to default**. **Reset All** ripristina tutte le scorciatoie predefinite.
+Le scorciatoie modificate mostrano il badge **Personalizzata** e il pulsante **Ripristina default**. **Reimposta tutto** chiede di confermare con **Reimposta**, poi ripristina tutte le scorciatoie predefinite.
 
 <Tip>
-  Le scorciatoie contrassegnate come **Readonly** non si possono modificare: tra queste ci sono ricerca, salvataggio e zoom, i tasti all’interno dei blocchi di codice e delle formule e i tasti semantici come `Enter`, `Tab` e `Backspace`. Le modifiche hanno effetto immediato.
+  Le scorciatoie contrassegnate come **Sola lettura** non si possono modificare: tra queste ci sono ricerca, salvataggio e zoom, i tasti all’interno dei blocchi di codice e delle formule e i tasti semantici come `Enter`, `Tab` e `Backspace`. Le modifiche hanno effetto immediato.
 </Tip>
 
 ## Domande frequenti
 
 <AccordionGroup>
   <Accordion title="Perché una scorciatoia non funziona?" icon="question">
-    Controlla che l’editor abbia il focus, che il tipo di nodo corrente supporti quell’azione, se hai modificato la scorciatoia in **Settings → Personal → Keyboard shortcuts** e se il sistema operativo intercetta la scorciatoia per primo.
+    Controlla che l’editor abbia il focus, che il tipo di nodo corrente supporti quell’azione, se hai modificato la scorciatoia in **Impostazioni → Personale → Abbreviazioni da tastiera** e se il sistema operativo intercetta la scorciatoia per primo.
   </Accordion>
 
   <Accordion title="Le scorciatoie sono diverse su macOS?" icon="question">
@@ -275,6 +280,6 @@ Le scorciatoie modificate mostrano il badge **Customized** e il pulsante **Reset
   </Accordion>
 
   <Accordion title="Posso personalizzare tutto?" icon="question">
-    No. Le scorciatoie contrassegnate come **Readonly** nelle impostazioni mantengono i valori predefiniti, e alcune scorciatoie sono riservate al sistema operativo.
+    No. Le scorciatoie contrassegnate come **Sola lettura** nelle impostazioni mantengono i valori predefiniti, e alcune scorciatoie sono riservate al sistema operativo.
   </Accordion>
 </AccordionGroup>

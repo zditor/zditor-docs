@@ -1,0 +1,148 @@
+---
+title: "Computer Use"
+description: "Deja que el agente de Zditor maneje otras aplicaciones en macOS y Windows y lea las pestañas del navegador que compartas con él."
+icon: "computer-mouse"
+---
+
+Con Computer Use, el agente de Zditor puede trabajar en otras aplicaciones de tu equipo: ve sus ventanas y hace clic, escribe y se desplaza en ellas. También puede leer una pestaña del navegador que decidas compartir. Computer Use funciona en la aplicación de escritorio de Zditor en macOS y Windows, en un espacio de trabajo local.
+
+<Warning>
+  En otras aplicaciones, el agente actúa con tus cuentas y tus datos. Lee cada solicitud de aprobación antes de permitirla y mantén el modo de permisos **Preguntar siempre**, salvo que confíes en la tarea.
+</Warning>
+
+## Activarlo o desactivarlo
+
+Computer Use es un complemento y está activado de forma predeterminada. Para desactivarlo, abre **Ajustes → Integraciones → Complementos** y, en **Complementos del agente**, desactiva **Computer Use**.
+
+Al desactivarlo, el agente pierde sus herramientas de control del equipo en todos los chats, se detiene el paso de control del equipo que esté en curso y se deja de compartir cualquier pestaña. Cuando lo vuelvas a activar, comparte de nuevo tus pestañas.
+
+## Antes de empezar
+
+<Tabs>
+<Tab title="macOS">
+  Zditor necesita dos permisos de macOS. macOS te los pide la primera vez que el agente los necesita:
+
+  - **Accesibilidad**, para leer las ventanas de otras aplicaciones y manejarlas.
+  - **Grabación de pantalla**, para hacer capturas de pantalla.
+
+  Puedes concederlos o quitarlos en cualquier momento en **Ajustes del Sistema → Privacidad y seguridad**. Si falta alguno, el paso en la conversación muestra **macOS está bloqueando el control del equipo:** con un botón, como **Abrir Accesibilidad**, que abre la página correspondiente de Ajustes del Sistema. Después de cambiar Grabación de pantalla, reinicia Zditor si macOS te lo pide.
+</Tab>
+
+<Tab title="Windows">
+  Windows no necesita permisos adicionales. Para navegar por la web, el agente usa Microsoft Edge, o Google Chrome si Edge no está instalado.
+</Tab>
+</Tabs>
+
+## Qué puede hacer el agente
+
+Describe la tarea en tu solicitud y nombra la aplicación si importa. El agente decide cuándo una tarea necesita otra aplicación.
+
+- **Ver**: listar las aplicaciones y ventanas abiertas, leer la interfaz de una aplicación y hacer capturas de pantalla.
+- **Actuar**: abrir una aplicación o traerla al frente, hacer clic, arrastrar, escribir texto, pulsar teclas y atajos, y desplazarse.
+- **Leer pestañas compartidas**: leer el texto de una pestaña del navegador que compartas y capturar lo que muestra. Consulta [Compartir una pestaña del navegador](#compartir-una-pestaña-del-navegador).
+
+Un cursor y un resaltado muestran dónde está trabajando el agente.
+
+<Tabs>
+<Tab title="macOS">
+  El agente trabaja en segundo plano: los clics, las pulsaciones de teclas y los desplazamientos van directamente a la aplicación sin traerla al frente ni mover tu puntero, así que puedes seguir usando tu Mac. El agente solo actúa sobre controles de ventanas que acaba de ver, y vuelve a mirar cuando algo ha cambiado. Puede rellenar directamente los campos de texto compatibles.
+</Tab>
+
+<Tab title="Windows">
+  El agente lee las aplicaciones y maneja sus controles en segundo plano. Algunas entradas solo llegan a la ventana que está al frente, así que para ellas la aplicación tiene que estar al frente: los atajos de teclado, escribir cuando no hay ningún campo de destino, desplazarse o hacer clic en un punto de la pantalla, arrastrar, y los clics con el botón derecho o central y los dobles clics.
+
+  El agente no lee los campos de contraseña ni escribe en ellos; introduce tú las contraseñas. En la web, trabaja en su propia ventana de Edge o Chrome, con un perfil aparte y sus propios inicios de sesión, y no toca las ventanas de tu navegador.
+</Tab>
+</Tabs>
+
+## Seguir el trabajo en la conversación
+
+Cada paso que el agente da en otra aplicación aparece en la conversación como una tarjeta propia. La tarjeta indica qué está haciendo el agente, como **Leer interfaz**, **Hacer clic en la interfaz** o **Escribir texto**, y en qué aplicación trabaja. Despliega una tarjeta para ver los detalles. La captura de pantalla más reciente aparece como miniatura.
+
+## Aprobaciones
+
+En el modo de permisos **Preguntar siempre**, el agente pregunta antes de abrir una aplicación o traerla al frente, hacer clic, arrastrar, escribir, pulsar teclas, desplazarse, o cargar o ejecutar algo en una página web. Mirar no requiere aprobación: listar aplicaciones y ventanas, leer la interfaz de una aplicación, hacer capturas de pantalla y leer una pestaña compartida.
+
+La solicitud describe la acción, como el control en el que el agente quiere hacer clic, y ofrece tres opciones:
+
+- **Permitir una vez** ejecuta este paso.
+- **Acceso completo para esta conversación** lo ejecuta y cambia el chat a **Acceso completo**, así que ningún otro paso en él vuelve a preguntar, ni en otras aplicaciones ni en ningún otro sitio.
+- **Rechazar** no lo ejecuta, y se le indica al agente que lo has rechazado.
+
+Las solicitudes de los subagentes ofrecen en su lugar **Permitir siempre**, que permite el mismo tipo de paso durante el resto de la conversación. Con **Revisión por IA**, una solicitud aparte a tu modelo comprueba cada paso; con **Acceso completo**, los pasos se ejecutan sin preguntar. Consulta [Permisos y aprobaciones](/es/agent-guide#permisos-y-aprobaciones).
+
+## Compartir una pestaña del navegador
+
+Puedes dejar que el agente lea una página que tengas abierta en el navegador. El uso compartido se limita a una pestaña. A través de ella, el agente puede leer el título, la dirección y el texto visible de la página y capturar lo que muestra, pero no puede navegar ni ejecutar scripts en la pestaña. El texto no incluye los campos de formulario, las áreas editables, el contenido oculto ni los marcos. Para compartir, Computer Use tiene que estar activado.
+
+| Navegador | Sistema | Qué necesitas |
+| :--- | :--- | :--- |
+| Chrome | macOS, Windows | La extensión **Zditor Shared Tab** de la [página de descargas](https://zditor.com/download#chrome-extension) |
+| Edge | Windows | La misma extensión |
+| Safari | macOS | La extensión de Safari **Zditor Shared Tab**, incluida con Zditor |
+
+<Tabs>
+<Tab title="Chrome y Edge">
+  <Steps>
+    <Step title="Instala la extensión">
+      En la [página de descargas](https://zditor.com/download#chrome-extension), en **Zditor Shared Tab**, haz clic en **Descargar ZIP**. Descomprímelo y guarda la carpeta en un lugar permanente. Abre `chrome://extensions` o `edge://extensions`, activa el **Modo de desarrollador**, haz clic en **Cargar descomprimida** y elige la carpeta que contiene `manifest.json`.
+    </Step>
+
+    <Step title="Comparte una pestaña">
+      Abre la página y haz clic en el botón **Zditor Shared Tab** de la barra de herramientas del navegador. El botón muestra **ON** mientras la pestaña está compartida.
+    </Step>
+
+    <Step title="Pregunta al agente">
+      En Zditor, pregunta al agente sobre la página.
+    </Step>
+  </Steps>
+
+  Para capturar una pestaña compartida, el agente necesita que sea la pestaña seleccionada de su ventana; el navegador en sí puede quedarse en segundo plano.
+</Tab>
+
+<Tab title="Safari">
+  <Steps>
+    <Step title="Activa la extensión">
+      En Safari, abre **Ajustes → Extensiones** y activa **Zditor Shared Tab**. Si Safari te lo pide, permite que acceda al sitio web.
+    </Step>
+
+    <Step title="Comparte una pestaña">
+      Abre la página y haz clic en el botón **Zditor Shared Tab** de la barra de herramientas. El botón muestra **ON** mientras la pestaña está compartida.
+    </Step>
+
+    <Step title="Pregunta al agente">
+      En Zditor, pregunta al agente sobre la página.
+    </Step>
+  </Steps>
+</Tab>
+</Tabs>
+
+Si pides al agente que comparta una pestaña concreta, puede hacer clic él mismo en el botón de la extensión; ese clic necesita tu aprobación en **Preguntar siempre**.
+
+El uso compartido termina cuando vuelves a hacer clic en el botón, cierras la pestaña o desactivas Computer Use. En Chrome y Edge también termina cuando la pestaña pasa a otro sitio web o a otra ventana, y en Safari, cuando la página navega. No se pueden compartir las ventanas de incógnito, la navegación privada ni las páginas que no son sitios web.
+
+## Detener al agente
+
+- Haz clic en **Detener el turno actual**, bajo el cuadro de mensaje, o pulsa Esc con Zditor al frente. Esto también cancela un paso que está esperando aprobación o en curso.
+- Elige **Rechazar** en una solicitud de aprobación.
+- Desactiva **Computer Use** en **Ajustes → Integraciones → Complementos**. Esto termina el paso en curso y deja de compartir todas las pestañas.
+
+## Dónde no está disponible
+
+Computer Use no está disponible en Linux, iPhone, iPad ni Android, ni en los espacios de trabajo remotos (SSH, S3 o WebDAV). Allí, el agente trabaja con los archivos a través de Zditor. Consulta la [guía del agente](/es/agent-guide).
+
+## Solución de problemas
+
+<AccordionGroup>
+  <Accordion title="El agente dice que no puede usar otras aplicaciones" icon="plug">
+    Comprueba que **Computer Use** está activado en **Ajustes → Integraciones → Complementos** y que el espacio de trabajo es una carpeta local. En un Mac, comprueba que Zditor tiene los permisos de **Accesibilidad** y **Grabación de pantalla** en **Ajustes del Sistema → Privacidad y seguridad**.
+  </Accordion>
+
+  <Accordion title="«macOS está bloqueando el control del equipo:»" icon="lock">
+    Falta un permiso de macOS. Haz clic en el botón del paso para abrir la página correspondiente de Ajustes del Sistema, permite allí a Zditor y pide al agente que lo vuelva a intentar. Después de cambiar Grabación de pantalla, reinicia Zditor si macOS te lo pide.
+  </Accordion>
+
+  <Accordion title="El agente no puede leer una pestaña que he compartido" icon="globe">
+    Comprueba que el botón de la barra de herramientas del navegador muestra **ON**. El uso compartido termina cuando la pestaña pasa a otro sitio web (en Safari, cuando la página navega), se mueve a otra ventana o se cierra, y cuando se desactiva Computer Use. Vuelve a hacer clic en el botón para compartir la pestaña de nuevo.
+  </Accordion>
+</AccordionGroup>

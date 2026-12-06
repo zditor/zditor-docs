@@ -1,0 +1,334 @@
+---
+title: "Guida a Git"
+description: "Clona repository, rivedi le modifiche ed esegui commit, e sincronizzati con i remoti usando il Git integrato di Zditor."
+icon: "code-branch"
+---
+
+Zditor ha Git integrato, quindi non serve installare Git. Il pannello **Git** mostra che cosa è cambiato nel tuo spazio di lavoro e ti permette di aggiungere modifiche allo staging, eseguire commit, pull e push, cambiare branch e sfogliare la cronologia dei commit. Puoi clonare repository da una connessione Git o dal tuo account GitHub, e l’agente usa lo stesso Git integrato.
+
+## Panoramica
+
+<CardGroup cols={2}>
+  <Card title="Clona e apri" icon="download">
+    Clona un repository HTTPS, oppure uno del tuo account GitHub. Ogni clone si apre come spazio di lavoro locale.
+  </Card>
+
+  <Card title="Rivedi le modifiche" icon="code-compare">
+    Vedi i file in staging e non in staging con il loro stato, e apri ogni modifica come diff unificato o affiancato.
+  </Card>
+
+  <Card title="Commit e sincronizzazione" icon="arrows-rotate">
+    Esegui il commit con Cmd+Invio o Ctrl+Invio, poi esegui fetch, pull e push. Il pannello indica se il tuo branch è avanti o indietro rispetto al remoto.
+  </Card>
+
+  <Card title="Branch e cronologia" icon="code-branch">
+    Cambia o crea branch, sfoglia il grafo dei commit ed esegui il checkout di qualsiasi commit.
+  </Card>
+
+  <Card title="Il tuo lavoro resta al sicuro" icon="shield-halved">
+    Un pull che sovrascriverebbe le tue modifiche locali si ferma prima di cambiare qualcosa.
+  </Card>
+
+  <Card title="Supporto dell’agente" icon="robot">
+    L’agente può eseguire comandi Git e clonare repository dagli account GitHub collegati.
+  </Card>
+</CardGroup>
+
+## Dove funziona Git
+
+Git funziona negli spazi di lavoro locali: cartelle sul tuo dispositivo, compresi i cloni creati dalle connessioni Git e GitHub. Gli indirizzi remoti seguono queste regole:
+
+- I remoti **HTTPS** funzionano ovunque. I remoti **SSH** funzionano solo su desktop.
+- I remoti `http://` e `git://` vengono rifiutati.
+- Non inserire un nome utente o una password in un indirizzo HTTPS. Inserisci le credenziali separatamente, come descritto in [Credenziali HTTPS](#credenziali-https).
+
+## Portare un repository in Zditor
+
+### Aprire un repository esistente
+
+Se una cartella è già un repository Git, aprila come spazio di lavoro e fai clic su **Git** per vederne lo stato.
+
+### Creare un nuovo repository
+
+In uno spazio di lavoro che non è un repository, il pannello Git mostra **Non è un repository Git**. Fai clic su **Inizializza repository** per crearne uno nella cartella dello spazio di lavoro. I tuoi file restano come sono e compaiono come file nuovi non tracciati finché non ne esegui il commit.
+
+### Clonare con una connessione a un repository Git
+
+<Steps>
+  <Step title="Aggiungi il repository">
+    Apri **Impostazioni → Integrazioni → Connessioni** e, in **Repository Git**, fai clic su **Aggiungi repository Git**.
+  </Step>
+
+  <Step title="Inserisci i dettagli">
+    Inserisci un **Nome visualizzato** e il **Percorso locale** del repository; **Scegli** apre un selettore di cartelle. Per clonare, inserisci l’indirizzo HTTPS in **Repository remoto (facoltativo)**. Puoi anche impostare un **Branch iniziale (facoltativo)**, usato solo per il primo clone, un **Nome utente remoto (facoltativo)** e una **Chiave di accesso (lettura/scrittura)** creata presso il tuo provider Git.
+  </Step>
+
+  <Step title="Verifica la connessione">
+    Fai clic su **Verifica connessione**. Zditor controlla di poter leggere il remoto (**Accesso in lettura verificato**) ed esegue un controllo preliminare del push (**Controllo preliminare del push superato**). La verifica non modifica nulla sul remoto, e la protezione dei branch o altre regole del repository possono comunque rifiutare un push reale.
+  </Step>
+
+  <Step title="Salva e apri">
+    Fai clic su **Salva e apri**. Se il percorso locale contiene già un repository, Zditor lo apre. Altrimenti clona il remoto in quel percorso, o crea un nuovo repository se hai lasciato vuoto il remoto, e apre la cartella come spazio di lavoro.
+  </Step>
+</Steps>
+
+I repository salvati sono elencati in **Repository Git** con il badge **Git integrato**, e con **Chiave salvata** quando è salvata una chiave di accesso. **Apri** apre il repository come spazio di lavoro e **Modifica** cambia la connessione. **Clona**, o **Inizializza** per una connessione senza remoto, prepara di nuovo la cartella, ad esempio dopo che è stata eliminata. Se quella cartella contiene già altri file, Zditor mostra **La cartella non è vuota** e propone di modificare la connessione.
+
+**Elimina connessione**, nell’editor della connessione, rimuove la connessione e la chiave salvata. I file del repository restano sul tuo dispositivo.
+
+### Clonare dal tuo account GitHub
+
+La connessione GitHub è separata dal tuo account Zditor.
+
+<Steps>
+  <Step title="Collega GitHub">
+    In **Impostazioni → Integrazioni → Connessioni**, in **Account GitHub**, fai clic su **Connetti account GitHub**. Zditor mostra un codice. Fai clic su **Copia codice** e su **Apri autorizzazione GitHub**, poi inserisci il codice su GitHub e autorizza questo dispositivo. Se il codice scade prima, annulla e collegati di nuovo.
+  </Step>
+
+  <Step title="Scegli un account">
+    Fai clic su **Sfoglia repository**. In **Accesso ai repository**, scegli l’account personale o dell’organizzazione in cui è installata la GitHub App. Se non compare alcun account, installa l’App sul tuo account e scegli a quali repository può accedere: **Apri GitHub**, in **Gestisci accesso ai repository**, ti porta lì.
+  </Step>
+
+  <Step title="Clona un repository">
+    Trova il repository e fai clic su **Clona e apri**. **Cerca nei repository caricati** copre i repository caricati finora; **Carica altro** carica i successivi. Su desktop, scegli una cartella: Zditor clona il repository in una nuova cartella al suo interno, con il nome del repository. Su iPhone, iPad e Android, inserisci invece un nome in **Cartella dello spazio di lavoro**.
+  </Step>
+</Steps>
+
+Zditor salva il clone in **Repository Git** e lo apre come spazio di lavoro. Pull e push in quel repository usano la tua autorizzazione GitHub, quindi non serve alcun token. Se l’autorizzazione scade o viene revocata, fai clic su **Riconnetti**. Un repository contrassegnato come **Sola lettura** si può clonare, ma con questa connessione non puoi eseguirvi il push.
+
+<Note>
+  Se **Account GitHub** mostra **Configura una GitHub App**, fai clic su **Configura**, inserisci l’**ID client** e lo **Slug dell’app** dell’App (il nome alla fine di `github.com/apps/your-app`) e fai clic su **Salva configurazione dell’app**. Questi identificativi sono pubblici; non servono né un client secret né una chiave privata.
+</Note>
+
+### Remoti SSH su desktop
+
+Su desktop, il Git integrato può eseguire fetch, pull e push tramite SSH, con remoti come `git@github.com:owner/repo.git` o `ssh://user@host/path`. Una connessione **Repository Git** accetta solo indirizzi HTTPS, indirizzi `file://` e percorsi locali, quindi SSH vale per i repository che apri come cartelle e per i cloni creati dall’agente.
+
+Zditor prova prima le chiavi caricate nel tuo agente SSH, poi `~/.ssh/id_ed25519`, `~/.ssh/id_ecdsa` e `~/.ssh/id_rsa`. Una chiave protetta da passphrase funziona solo tramite l’agente SSH. Se l’indirizzo non contiene un nome utente, Zditor usa il tuo nome utente sul computer.
+
+### Credenziali HTTPS
+
+Per HTTPS, Zditor usa solo le credenziali che gli fornisci in Zditor:
+
+- La chiave di accesso salvata con la connessione **Repository Git** di questa cartella. È conservata nell’archivio sicuro del sistema e non viene mai scritta nella configurazione di Zditor.
+- Per un repository clonato dal tuo account GitHub, la tua autorizzazione GitHub.
+- Un **Nome utente remoto (facoltativo)** e un **Token di accesso (facoltativo)** inseriti nelle **Impostazioni del repository** del pannello Git. Il token è conservato solo in memoria, finché non chiudi il pannello Git, e nel frattempo ha la precedenza sulla chiave salvata.
+
+Se non viene indicato un nome utente, Zditor invia il token con il nome utente `x-access-token`.
+
+## Il pannello Git
+
+Fai clic su **Git** nella barra di navigazione a sinistra. Il pannello carica il repository la prima volta che lo apri e continua a mostrare quello stato finché non lo aggiorni o non esegui un’azione Git. Per ricaricarlo, apri **Altre azioni Git** e scegli **Aggiorna**.
+
+In cima al pannello:
+
+- **Il nome del branch.** Fai clic su di esso per cambiare branch.
+- **Modifiche** e **Cronologia dei commit** passano dall’elenco delle modifiche al grafo dei commit e viceversa.
+- **Altre azioni Git** contiene **Esegui il fetch dal remoto**, **Esegui pull**, **Esegui push**, **Cambia branch**, **Impostazioni del repository** e **Aggiorna**. Mostra anche il confronto tra il tuo branch e il remoto.
+
+Mentre è in corso un’azione Git, in cima al pannello compare una barra di avanzamento, e lì vengono mostrati anche gli errori.
+
+## Rivedere le modifiche
+
+La vista **Modifiche** elenca i file modificati in due gruppi:
+
+- **Modifiche in staging**: le modifiche che entrano nel prossimo commit
+- **Modifiche**: le modifiche non ancora in staging
+
+Ogni file mostra una lettera di stato. Punta la lettera per vederne il significato:
+
+| Lettera | Significato |
+| --- | --- |
+| `M` | Modificato (Modified) |
+| `A` | Aggiunto (Added) |
+| `D` | Eliminato (Deleted) |
+| `R` | Rinominato (Renamed) |
+| `C` | Copiato (Copied) |
+| `T` | Tipo cambiato (Type changed) |
+| `U` | Non tracciato (Untracked): un file nuovo che Git non traccia ancora |
+
+I file con conflitti di merge sono contrassegnati come **Conflict**.
+
+Che cosa puoi fare con un file:
+
+- **Fai clic su di esso** per aprirne il diff in una scheda.
+- **Aggiungi allo staging** (**+**) o **Rimuovi dallo staging** (**−**). Le intestazioni dei gruppi hanno **Aggiungi tutte le modifiche allo staging** e **Rimuovi tutte le modifiche dallo staging**.
+- Apri **Altre azioni sui file** per **Apri file** e, per un file non in staging, **Scarta modifica**. Scartare elimina le modifiche non in staging del file, e cancella il file se non è tracciato.
+
+**Ripristina tutte le modifiche**, nell’intestazione **Modifiche**, scarta tutto ciò che c’è in quel gruppo: i file tracciati tornano al loro stato in staging e i file nuovi non tracciati vengono eliminati. Le modifiche in staging vengono mantenute. Risolvi prima gli eventuali conflitti.
+
+<Warning>
+  **Scarta modifica** e **Ripristina tutte le modifiche** chiedono conferma. Non si possono annullare.
+</Warning>
+
+### Diff
+
+Una scheda di diff mostra il percorso del file, il numero di hunk e le righe aggiunte e rimosse. Usa **Vista unificata** o **Vista affiancata** per cambiare il layout, e **Aggiorna** per caricare di nuovo il diff.
+
+- Un file nuovo non tracciato mostra tutte le sue righe come aggiunte.
+- Un file binario mostra **File binario modificato**.
+- Le righe più lunghe di 4 KB vengono accorciate ai primi 512 byte, seguiti da `…`.
+- Se al caricamento del diff il file non ha più modifiche senza commit, ad esempio dopo che ne hai eseguito il commit e hai fatto clic su **Aggiorna**, la scheda mostra **Questo file non ha più modifiche senza commit.**
+- Quando passi a un’altra scheda e poi torni indietro, il diff mantiene la posizione di scorrimento e il testo selezionato.
+
+## Commit
+
+1. Aggiungi allo staging le modifiche di cui vuoi eseguire il commit.
+2. Scrivi un messaggio in **Messaggio di commit…**.
+3. Fai clic su **Esegui commit**, oppure premi Cmd+Invio (Ctrl+Invio su Windows e Linux).
+
+Se non c’è nulla in staging, il pulsante diventa **Staging di tutto e commit**: aggiunge allo staging tutte le modifiche e ne esegue il commit. Punta il pulsante per vedere il branch su cui va il commit, ad esempio **Esegui commit su main**. Non puoi eseguire un commit finché un file ha un conflitto.
+
+I commit richiedono il nome e l’email di un autore. Se Git non li ha per il repository, il commit non riesce con `Git author is not configured`. Apri **Altre azioni Git → Impostazioni del repository**, compila **Nome autore** ed **Email autore** e salva. Zditor li memorizza nella configurazione Git del repository.
+
+## Sincronizzarsi con il remoto
+
+**Altre azioni Git** mostra il confronto tra il tuo branch e il suo branch di tracciamento:
+
+| Stato | Significato |
+| --- | --- |
+| **Stesso commit** | Il tuo branch e il branch remoto sono allo stesso commit. |
+| **Il branch locale è avanti di 2 commit** | Hai commit di cui eseguire il push. |
+| **Il branch locale è indietro di 3 commit** | Il remoto ha commit di cui eseguire il pull. |
+| **Divergenti: 1 avanti, 2 indietro** | Entrambi i lati hanno nuovi commit. Consulta [Quando entrambi i lati hanno nuovi commit](#quando-entrambi-i-lati-hanno-nuovi-commit). |
+| **Nessun branch di tracciamento** | Il branch non ha ancora un branch di tracciamento sul remoto. **Esegui push** ne imposta uno. |
+| **Nessun remoto di default configurato** | Il repository non ha un remoto. |
+| **HEAD scollegato** | Hai eseguito il checkout di un commit, non di un branch. |
+| **Nessun commit** | Il repository non ha ancora commit. |
+
+Il confronto usa il branch remoto com’era al tuo ultimo fetch, non il remoto in tempo reale.
+
+- **Esegui il fetch dal remoto** scarica i nuovi commit dal remoto senza modificare i tuoi file.
+- **Esegui pull** porta nel tuo branch i nuovi commit del remoto.
+- **Esegui push** carica i tuoi commit. Se il branch non ha ancora un branch di tracciamento, Zditor lo invia al remoto e imposta il tracciamento.
+
+Se il remoto ha commit che il tuo branch non ha, il push viene rifiutato. Esegui prima il pull, poi di nuovo il push.
+
+Prima di un pull, ogni documento aperto nel repository deve essere salvato. Altrimenti Zditor si ferma con `Save or resolve open document changes before pull`. Dopo il pull, i documenti aperti vengono ricaricati dal disco. Il cambio di branch e il checkout dei commit funzionano allo stesso modo.
+
+## Quando le modifiche in arrivo sovrascriverebbero i file locali
+
+Il Git di Zditor esegue i controlli prima di scrivere qualsiasi cosa. Se i commit di cui esegui il pull modificherebbero un file che hai modificato, o sostituirebbero un file non tracciato, il pull si ferma con un messaggio come `pull would overwrite local changes at notes/plan.md`. Non cambia nulla nei tuoi file né nella cronologia. Le modifiche locali ai file che il pull non tocca vengono mantenute.
+
+Per continuare, esegui il commit delle modifiche ai file elencati o scartale, poi esegui di nuovo il pull.
+
+### Quando entrambi i lati hanno nuovi commit
+
+Se sia il tuo branch sia il remoto sono andati avanti, un pull deve eseguire un merge o un rebase. Zditor segue le impostazioni Git del repository, come `pull.rebase` e `pull.ff`:
+
+- **Nessuna impostazione:** il pull si ferma con `Need to specify how to reconcile divergent branches.` Zditor non può cambiare queste impostazioni. Impostane una con un altro client Git, ad esempio `git config pull.rebase false` per il merge o `git config pull.rebase true` per il rebase.
+- **Merge:** Zditor crea un commit di merge intitolato come farebbe Git, ad esempio `Merge branch 'main' of https://github.com/owner/repo`. Si rifiuta di farlo mentre hai modifiche in staging.
+- **Rebase:** Zditor riapplica i tuoi commit locali sopra quelli del remoto. Prima esegui il commit delle modifiche in staging e delle modifiche ai file tracciati, oppure scartale.
+- **Solo fast-forward** (`pull.ff=only`): il pull si ferma, perché i branch non si possono portare avanti con un fast-forward.
+
+Se il merge o il rebase causerebbero un conflitto, il pull si ferma ed elenca i file in conflitto, e i tuoi commit e i tuoi file non vengono modificati. Risolvi il merge con un altro client Git, poi esegui di nuovo il pull. Zditor si rifiuta anche di unire branch che non hanno una cronologia in comune.
+
+## Branch e cronologia
+
+### Cambiare e creare branch
+
+Fai clic sul nome del branch in cima al pannello per vedere **Branch locali** e **Branch remoti**, e scegline uno. Scegliendo un branch remoto si crea un branch locale che lo traccia.
+
+**Altre azioni Git → Cambia branch** apre un riquadro in cui puoi usare **Cerca branch**, oppure digitare un **Nome del nuovo branch** e fare clic su **Crea e passa al branch** per avviare un branch dal commit attuale. Premi Esc o fai clic su **Chiudi riquadro** per chiuderlo.
+
+Per cambiare branch, l’albero di lavoro deve essere pulito. Con modifiche senza commit, Zditor mostra **Gestisci le modifiche senza commit prima di cambiare revisione.** Prima esegui il commit delle modifiche o scartale.
+
+### Cronologia dei commit
+
+**Cronologia dei commit** mostra il grafo dei commit, 50 commit alla volta; **Carica altro** ne mostra altri. Ogni riga mostra il riepilogo del commit, l’autore, la data e gli eventuali branch o tag che puntano a esso. La barra degli strumenti in basso contiene:
+
+- **Ambito della cronologia**: **Tutti i branch** o **Branch attuale**
+- **Mostra commit attuale**, che scorre fino al commit di cui hai eseguito il checkout
+
+Fai clic su un commit per vederne i dettagli: **Copia ID commit**, **Esegui checkout** e i file modificati con le righe aggiunte e rimosse, oppure **Binario**. Fai clic su un file per aprire il diff di quel commit per il file. Un commit di merge viene confrontato con il suo primo genitore.
+
+**Esegui checkout** chiede conferma, poi ti porta su quel commit con HEAD scollegato, senza spostare alcun branch. Il nome del branch mostra l’ID del commit con **HEAD scollegato**. Per continuare a lavorare, torna a un branch o creane uno nuovo.
+
+## Hook e commit firmati
+
+Il Git di Zditor non esegue gli hook Git e non può firmare i commit. Invece di saltarli, si rifiuta di procedere:
+
+- **Esegui commit** si ferma quando il repository ha un hook eseguibile `pre-commit`, `prepare-commit-msg`, `commit-msg` o `post-commit`.
+- **I commit di merge**, compresi quelli creati da un pull, si fermano per `pre-merge-commit`, `prepare-commit-msg`, `commit-msg` o `post-merge`.
+- **Esegui push** si ferma per `pre-push`.
+- **Esegui commit** si ferma quando il repository richiede commit firmati (`commit.gpgSign`).
+
+Gli hook vengono cercati in `core.hooksPath` o in `.git/hooks`. Per questi repository, usa un client Git che esegua gli hook o firmi i commit.
+
+## Git LFS
+
+Nei repository che usano Git LFS (file contrassegnati con `filter=lfs` in `.gitattributes`), Zditor lavora con l’archivio LFS locale del repository:
+
+- Aggiungere allo staging un file LFS ne salva il contenuto nell’archivio locale e aggiunge allo staging un puntatore a esso, come fa Git LFS.
+- Il checkout o il ripristino di un file lo scrivono a partire dall’archivio locale. Se il contenuto non c’è, l’operazione si ferma con `LFS object … is unavailable locally; fetch it with Git LFS`.
+- Zditor non scarica né carica contenuti LFS. Esegui il fetch e il push degli oggetti LFS con un client Git in cui è installato Git LFS.
+
+I file che richiedono un altro filtro Git, cioè uno con un comando clean o smudge configurato, vengono rifiutati con un messaggio che indica che il filtro richiede un client Git in grado di eseguirlo.
+
+## Lavorare con l’agente
+
+L’agente usa lo stesso Git integrato, tramite uno strumento `git`. Puoi chiedergli di:
+
+- Controllare lo stato e leggere diff, log, blame e file a qualsiasi revisione
+- Aggiungere modifiche allo staging ed eseguire commit, modificare l’ultimo commit (amend) e creare, cambiare, rinominare o eliminare branch
+- Eseguire merge, rebase, cherry-pick o revert di commit
+- Mettere da parte le modifiche con stash, creare tag, gestire i remoti ed eseguire fetch, pull, push o clone
+- Elencare i repository a cui possono accedere gli account GitHub collegati e clonarne uno in una nuova cartella dello spazio di lavoro corrente
+
+Cosa aspettarsi:
+
+- In **Chiedi sempre**, ogni azione Git o GitHub richiede la tua approvazione.
+- Merge, rebase, cherry-pick e revert si fermano senza cambiare nulla quando si verificherebbe un conflitto. Il rebase non è mai interattivo.
+- L’agente può leggere le impostazioni Git, ma può modificare solo `user.name` e `user.email`.
+- Per aggiungere worktree e aggiornare i submodule serve un client Git.
+- Clonare da GitHub non cambia lo spazio di lavoro e non salva una connessione Git.
+- L’agente può usare Git negli spazi di lavoro locali, compresi i repository aperti da una connessione Git o GitHub, su desktop e su iPhone, iPad e Android, dove funzionano solo i remoti HTTPS. Non può usare Git negli spazi di lavoro S3, WebDAV o SSH.
+
+Consulta la [guida all’agente](/it/agent-guide) per le modalità dei permessi e le approvazioni.
+
+## Su iPhone, iPad e Android
+
+Per aprire il controllo versione, tocca **Cambia vista** nello spazio di lavoro e scegli **Controllo versione** in **Vista**. Su iPad, **Controllo versione** si trova anche nella barra laterale. Funziona come su desktop, con queste differenze:
+
+- In uno spazio di lavoro senza repository, **Configura il controllo versione** offre **Crea repository Git**.
+- Le modifiche sono raggruppate in **In staging** e **Non in staging**, e **Filtra per nome o percorso** restringe l’elenco. Tocca un file per vederne il diff, oppure aprine le azioni: **Visualizza modifiche**, **Apri file**, **Aggiungi allo staging** o **Rimuovi dallo staging**, e **Scarta modifiche**.
+- Il diff si può mostrare unificato o affiancato. Offre **A capo automatico**, **Modifica precedente** e **Modifica successiva**, e un modo per copiare il diff. Da lì, **Aggiungi file allo staging** o **Rimuovi dallo staging** aggiunge il file allo staging o lo rimuove dallo staging.
+- **Azioni del repository** contiene **Cronologia dei commit**, **Cambia branch**, **Esegui il fetch dal remoto**, **Esegui pull**, **Esegui push**, **Staging di tutto e commit**, **Commit e push**, **Aggiorna** e **Impostazioni del repository**.
+- Se al momento del commit non c’è nulla in staging, prima tutte le modifiche vengono aggiunte allo staging. **Commit e push** esegue il push subito dopo il commit.
+- In **Impostazioni del repository**, un token di accesso che digiti è conservato solo in memoria e viene cancellato quando lasci la vista. Altrimenti viene usata la chiave salvata con la connessione Git.
+- Funzionano solo i remoti HTTPS. I remoti SSH vengono rifiutati.
+- Se un pull ha conflitti, risolvi il merge con un client Git desktop, poi riprova.
+
+Anche le connessioni funzionano in modo un po’ diverso. Ogni repository di **Repository Git** è conservato nell’app come cartella di spazio di lavoro a sé: inserisci un nome in **Cartella dello spazio di lavoro** invece di un percorso locale (lascialo vuoto per usare il nome del repository), salva, poi tocca **Clona** o **Inizializza** nell’elenco.
+
+## Domande frequenti
+
+<AccordionGroup>
+  <Accordion title="Devo installare Git?" icon="question">
+    No. Zditor ha Git integrato. Lo usano sia il pannello Git sia l’agente, su desktop e su iPhone, iPad e Android.
+  </Accordion>
+
+  <Accordion title="Perché il pannello Git indica Nessuno spazio di lavoro locale?" icon="question">
+    Git funziona solo negli spazi di lavoro locali. Apri una cartella sul tuo dispositivo, oppure clona il repository con **Repository Git** o **Account GitHub** in **Impostazioni → Integrazioni → Connessioni**.
+  </Accordion>
+
+  <Accordion title="Perché un pull si ferma quando entrambi i lati hanno nuovi commit?" icon="question">
+    Zditor esegue il merge o il rebase in base all’impostazione `pull.rebase` o `pull.ff` del repository. Senza di essa, il pull si ferma e non cambia nulla. Impostala con un altro client Git, poi esegui di nuovo il pull. Consulta [Quando entrambi i lati hanno nuovi commit](#quando-entrambi-i-lati-hanno-nuovi-commit).
+  </Accordion>
+
+  <Accordion title="Perché il mio push è stato rifiutato?" icon="question">
+    Di solito il remoto ha commit che il tuo branch non ha. Esegui prima il pull, poi di nuovo il push. Anche la protezione dei branch e altre regole sul remoto possono rifiutare un push.
+  </Accordion>
+
+  <Accordion title="Perché il commit non riesce con un messaggio su un hook?" icon="question">
+    Il repository ha un hook Git eseguibile, che il Git di Zditor non può eseguire. Invece di saltarlo, Zditor si rifiuta di eseguire il commit. Esegui il commit in un client Git che esegua gli hook. Consulta [Hook e commit firmati](#hook-e-commit-firmati).
+  </Accordion>
+
+  <Accordion title="Posso usare remoti SSH?" icon="question">
+    Su desktop, sì. Zditor usa le chiavi del tuo agente SSH, poi `id_ed25519`, `id_ecdsa` o `id_rsa` in `~/.ssh`. Su iPhone, iPad e Android, usa un remoto HTTPS.
+  </Accordion>
+
+  <Accordion title="Dove viene conservata la mia chiave di accesso?" icon="question">
+    Una chiave di accesso salvata con una connessione Git è conservata nell’archivio sicuro del sistema e non viene mai scritta nella configurazione di Zditor. Un token digitato nelle **Impostazioni del repository** è conservato solo in memoria.
+  </Accordion>
+</AccordionGroup>

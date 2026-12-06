@@ -64,7 +64,7 @@ O SuperTag permite que o Zditor trate arquivos Markdown como registros estrutura
       value: "ClassicMovieEnglish"
     ```
 
-    É isso que permite ao Zditor reunir vários arquivos Markdown em uma única coleção estruturada. A barra lateral **Calendar** lista suas classes na aba **Objects**.
+    É isso que permite ao Zditor reunir vários arquivos Markdown em uma única coleção estruturada. A barra lateral **Calendário** lista suas classes na aba **Objetos**; clique em uma para abrir as [visualizações de dados](/pt/data-views) dela.
   </Accordion>
 
   <Accordion title="Um arquivo de esquema define os campos" icon="list-check">
@@ -95,11 +95,11 @@ O SuperTag permite que o Zditor trate arquivos Markdown como registros estrutura
     ---
     ```
 
-    Os registros que você cria pelo menu `#` começam com esses campos, copiados do arquivo de esquema. O arquivo de esquema também define as colunas da tabela da classe, e, no grafo de conhecimento, todo registro se liga a ele.
+    Os registros que você cria pelo menu `#`, ou com **Novo registro** em uma visualização de dados, começam com esses campos: eles recebem os tipos e os rótulos do arquivo de esquema e começam vazios. O arquivo de esquema também define as colunas da tabela da classe, e, no grafo de conhecimento, todo registro se liga a ele.
   </Accordion>
 
   <Accordion title="col e row definem o layout dos cartões" icon="table">
-    Os campos de layout controlam quais metadados ganham ênfase no cabeçalho do documento e nos cartões de registro da visualização **Gallery** da classe.
+    Os campos de layout controlam quais metadados ganham ênfase no cabeçalho do documento e nos cartões de registro da [visualização **Galeria**](/pt/data-views#galeria) da classe.
 
     ```yaml
     col:
@@ -131,28 +131,32 @@ Use um link Markdown normal com `mode=supertag`:
 No editor, a referência aparece como um chip colorido, como `#ClassicMovieEnglish · The Godfather`. A cor depende do nome da classe.
 
 <Note>
-  Raramente você precisa digitar essa sintaxe. Digite `#` em um documento para abrir o menu de objetos, que lista suas classes; escolha uma classe e depois um registro para inserir uma referência. **Create Row** cria um novo registro da classe na pasta do documento atual, com o nome do texto que você digitar, e o insere. **Create Table** inicia uma nova classe, que passa a existir quando você cria a primeira linha dela. Se o menu não aparecer, verifique se **Object menu (#)** está ativado em **Settings → Editor → Markdown Editor**.
+  Raramente você precisa digitar essa sintaxe. Digite `#` em um documento para abrir o menu de objetos, que lista suas classes; escolha uma classe e depois um registro para inserir uma referência. No início de uma linha, o menu abre quando você digita uma letra ou um dígito depois do `#`, então `## ` continua criando um título. Depois de um espaço ou de `(`, basta o `#` para abri-lo.
+
+  **Criar linha** pede um nome, cria um registro da classe com esse nome na pasta do documento atual e insere uma referência a ele. **Criar tabela** pede o nome de uma nova classe e depois o nome da primeira linha dela; a classe passa a existir quando essa linha é criada. Pressionar `Enter` em **Criar tabela** abre o campo de nome, assim como clicar. O menu procura arquivos novos e renomeados toda vez que é aberto.
+
+  Se o menu não aparecer, verifique se **Menu de objetos (#)** está ativado em **Ajustes → Editor → Editor de Markdown**.
 </Note>
 
 Clique em uma referência para selecioná-la. A barra de ferramentas que aparece mostra:
 
-- O nome da classe, que abre todos os registros da classe em uma aba com as visualizações **Table**, **Gallery** e **Gantt**
+- O nome da classe, que abre todos os registros da classe em uma aba com as visualizações **Tabela**, **Galeria** e **Gantt**. Veja [Visualizações de dados](/pt/data-views)
 - O nome do registro, que abre o arquivo do registro
 - Um botão de atualizar, que atualiza o índice das suas notas no Zditor
-- **Info**, que mostra os campos do registro
+- **Informações**, que mostra os campos do registro
 
 ## Tipos de campo comuns
 
 | Tipo | No editor | Uso típico |
 | --- | --- | --- |
-| `text` | Text | título, autor, país, observações |
-| `number` | Number | ano, nota, posição |
-| `date` | Date | prazos, datas em que assistiu, datas de criação |
-| `checkbox` | Toggle | status de concluído, tema quente, item em destaque |
-| `multiselect` | Multi-select | gênero, tags, categorias |
-| `array` | List | listas de elenco, listas de campos de layout |
-| `progress` | Progress | valores de 0 a 100, como notas ou porcentagem de conclusão |
-| `asset` | Image | capas e outras imagens |
+| `text` | Texto | título, autor, país, observações |
+| `number` | Número | ano, nota, posição |
+| `date` | Data | prazos, datas em que assistiu, datas de criação |
+| `checkbox` | Sim/não | status de concluído, tema quente, item em destaque |
+| `multiselect` | Seleção múltipla | gênero, tags, categorias |
+| `array` | Lista | listas de elenco, listas de campos de layout |
+| `progress` | Progresso | valores de 0 a 100, como notas ou porcentagem de conclusão |
+| `asset` | Imagem | capas e outras imagens |
 
 Veja todos os tipos de campo e como editá-los no [guia de Frontmatter](/pt/frontmatter).
 
@@ -160,7 +164,7 @@ Veja todos os tipos de campo e como editá-los no [guia de Frontmatter](/pt/fron
 
 <Steps>
   <Step title="Copie um registro existente">
-    Comece por um arquivo que já tenha o esquema desejado ou crie o registro pelo menu `#` com **Create Row**.
+    Comece por um arquivo que já tenha o esquema desejado ou crie o registro pelo menu `#` com **Criar linha**.
   </Step>
 
   <Step title="Mantenha a estrutura de campos e a classe">

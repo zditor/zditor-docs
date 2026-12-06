@@ -91,14 +91,14 @@ Você também pode aplicar essas marcas pela barra de formatação que aparece a
   </Accordion>
 
   <Accordion title="Criar e revisar marcas no editor" icon="mouse-pointer">
-    - **Criar uma marca**: selecione o texto, clique em **Revision** na barra de formatação e escolha uma cor. `Mod-R` adiciona uma marca verde-azulada (`teal`). Uma marca nova é uma revisão sem descrição e sem texto sugerido.
-    - **Abrir uma marca**: clique no texto marcado. A barra de ferramentas dela mostra a **Description** (**Tip Content**, no caso de uma anotação) e, no caso de uma revisão, o **Suggested Text**.
-    - **Edit**: altere a cor em **Revision Type**, a descrição e o texto sugerido e clique em **Save Changes**.
-    - Seletor **Tip / Revision**: muda o modo. Mudar uma revisão para anotação apaga o texto sugerido dela.
-    - **Accept Revision**: substitui o texto marcado pelo texto sugerido. As anotações não têm a ação de aceitar.
-    - **Delete**: remove a marca e mantém o texto.
+    - **Criar uma marca**: selecione o texto, clique em **Revisão** na barra de formatação e escolha uma cor. `Mod-R` adiciona uma marca verde-azulada (`teal`). Uma marca nova é uma revisão sem descrição e sem texto sugerido.
+    - **Abrir uma marca**: clique no texto marcado. A barra de ferramentas dela mostra a **Descrição** (**Conteúdo da anotação**, no caso de uma anotação) e, no caso de uma revisão, o **Texto sugerido**.
+    - **Editar**: altere a cor em **Tipo de revisão**, a descrição e o texto sugerido e clique em **Salvar alterações**.
+    - Seletor **Anotação / Revisão**: muda o modo. Mudar uma revisão para anotação apaga o texto sugerido dela.
+    - **Aceitar revisão**: substitui o texto marcado pelo texto sugerido. As anotações não têm a ação de aceitar.
+    - **Apagar**: remove a marca e mantém o texto.
 
-    Quando um documento tem marcas, **Remove All Revisions**, na barra de título, remove de uma vez todas as marcas de anotação e de revisão e mantém o texto. As anotações aparecem com sublinhado ondulado; as revisões usam o sublinhado do tema do documento.
+    Quando um documento tem marcas, **Remover todas as revisões**, na barra de título, remove de uma vez todas as marcas de anotação e de revisão e mantém o texto. As anotações aparecem com sublinhado ondulado; as revisões usam o sublinhado do tema do documento.
   </Accordion>
 
   <Accordion title="Quando codificar espaços como %20" icon="code">
@@ -114,7 +114,7 @@ Você também pode aplicar essas marcas pela barra de formatação que aparece a
 </AccordionGroup>
 
 <Note>
-  As marcas de anotação e de revisão precisam do plugin **Track changes**, em **Settings → Integrations → Plugins**. Ele vem ativado por padrão. Uma mudança nele vale depois que você reabre o editor de Markdown.
+  As marcas de anotação e de revisão precisam do plugin **Controlar alterações**, em **Ajustes → Integrações → Plugins**. Ele vem ativado por padrão. Uma mudança nele vale depois que você reabre o editor de Markdown.
 </Note>
 
 ## Significados sugeridos das cores
@@ -144,5 +144,5 @@ Please change [the original phrase](explain%20why%20it%20should%20change|mode=re
 ```
 
 <Warning>
-  Uma `revision` precisa de um valor em `advice` para oferecer uma substituição. Sem ele, **Accept Revision** exclui o texto marcado; por isso, deixe `advice` vazio apenas quando estiver sugerindo uma exclusão.
+  Uma `revision` precisa de um valor em `advice` para oferecer uma substituição. Sem ele, **Aceitar revisão** exclui o texto marcado; por isso, deixe `advice` vazio apenas quando estiver sugerindo uma exclusão.
 </Warning>

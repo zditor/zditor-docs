@@ -50,10 +50,10 @@ Il file rilasciato viene inserito come **nodo allegato**, che rimanda al file ne
 
 Per mostrare invece il file come immagine, video, lettore audio o lavagna:
 
-1. Fai clic sull’allegato, apri il suo menu **More** e scegli **Convert to Link**.
-2. Fai clic sul nuovo link e usa il pulsante corrispondente nella barra degli strumenti del link: **Convert to image**, **Convert to video**, **Convert to audio** o **Convert to canvas**. Compaiono solo i pulsanti adatti al tipo di file.
+1. Fai clic sull’allegato, apri il suo menu **Altro** e scegli **Converti in link**.
+2. Fai clic sul nuovo link e usa il pulsante corrispondente nella barra degli strumenti del link: **Converti in immagine**, **Converti in video**, **Converti in audio** o **Converti in lavagna**. Compaiono solo i pulsanti adatti al tipo di file.
 
-Per un file di lavagna (`.excalidraw`), il menu **More** dell’allegato offre anche direttamente **Convert to Canvas**.
+Per un file di lavagna (`.excalidraw`), il menu **Altro** dell’allegato offre anche direttamente **Converti in lavagna**.
 
 È utile quando vuoi prima inserire il file e decidere solo dopo come presentarlo.
 
@@ -69,7 +69,7 @@ Zditor li inserisce in base al tipo di file:
 - File di lavagna (`.excalidraw`) → nodi lavagna
 - Altri file → nodi allegato
 
-Zditor salva una copia di ogni file rilasciato nella posizione impostata in **Settings → Integrations → Image hosting & uploads**. È il modo più rapido per portare risorse locali in note o documenti.
+Zditor salva una copia di ogni file rilasciato nella posizione impostata in **Impostazioni → Integrazioni → Hosting e caricamento immagini**. È il modo più rapido per portare risorse locali in note o documenti.
 
 #### 4. Trascinare nodi tra documenti Markdown
 
@@ -132,11 +132,15 @@ Un elenco si sposta per intero. Per spostare una singola voce, usa `Alt-ArrowUp`
 Puoi iniziare un trascinamento da due punti:
 
 - **Margine sinistro**: la maniglia che compare al passaggio del puntatore, per qualsiasi blocco di primo livello
-- **Barra degli strumenti**: il pulsante **Drag** nella barra degli strumenti di un’immagine, un video, un file audio, un allegato, una lavagna, un contenuto incorporato, un blocco di codice, una tabella, un blocco HTML o una formula selezionati
+- **Barra degli strumenti**: il pulsante **Trascina** nella barra degli strumenti di un’immagine, un video, un file audio, un allegato, una lavagna, un contenuto incorporato, un blocco di codice, una tabella, un blocco HTML o una formula selezionati
 
 <Tip>
   Il vero valore del trascinamento è la modifica strutturale: quando riorganizzi note lunghe, bozze o scalette, è molto più rapido di tagliare e incollare.
 </Tip>
+
+### Spostare una scheda nell’altro riquadro
+
+Su desktop, la barra del titolo di ogni riquadro dell’editor ha un pulsante **Trascina pannello** accanto a **Chiudi pannello**. Trascinalo sulla metà sinistra o destra dell’area dell’editor per spostare la scheda attuale del riquadro su quel lato.
 
 ### Per approfondire
 
@@ -189,7 +193,7 @@ Le scorciatoie sono particolarmente utili quando:
 - Non vuoi interrompere il ritmo per prendere il mouse
 - Ripeti molte volte la stessa operazione
 
-Per l’elenco completo e per modificare le scorciatoie in **Settings → Personal → Keyboard shortcuts**, consulta [Scorciatoie da tastiera](/it/keyboard-shortcuts).
+Per l’elenco completo e per modificare le scorciatoie in **Impostazioni → Personale → Abbreviazioni da tastiera**, consulta [Scorciatoie da tastiera](/it/keyboard-shortcuts).
 
 ## Menu rapidi
 
@@ -201,11 +205,11 @@ In un documento Markdown, digita `/` all’inizio di una riga o dopo uno spazio 
 
 Il menu contiene:
 
-- Da **Heading 1** a **Heading 3**, e **Heading 4-6**
-- **List**: elenco con caselle di controllo, elenco puntato ed elenco numerato
-- **Media**: immagine, video, audio, lavagna e allegato, ciascuno scelto con un selettore di file
-- **MetaInfo**: un blocco frontmatter in cima al documento
-- **Code Block**: tabella, HTML, citazione, blocco di codice, formula in blocco, linea divisoria, interruzione di pagina e diagramma Mermaid
+- Da **Intestazione 1** a **Intestazione 3**, e **Intestazione 4-6**
+- **Elenco**: elenco con caselle di controllo, elenco puntato ed elenco numerato
+- **Contenuti multimediali**: immagine, video, audio, lavagna e allegato, ciascuno scelto con un selettore di file
+- **Metadati**: un blocco frontmatter in cima al documento
+- **Blocco di codice**: tabella, HTML, citazione, blocco di codice, formula in blocco, linea divisoria, interruzione di pagina e diagramma Mermaid
 - **Info**: riquadri di informazione, nota, avviso, suggerimento ed errore
 - **Templates**: compare quando hai documenti con `template: true` nel frontmatter. Sceglierne uno sostituisce il contenuto del documento corrente con il modello.
 
@@ -221,11 +225,13 @@ Nella casella dei messaggi dell’agente, invece, `/` elenca i comandi della con
 
 Oltre a `/`, l’editor offre altri menu rapidi di uso comune:
 
-- `@`: crea un link a un file Markdown o PDF dello spazio di lavoro. Per un PDF con evidenziazioni puoi anche scegliere un’evidenziazione e inserirla come card PDF.
-- `#`: inserisce o crea elementi SuperTag
+- `@`: crea un link a un file Markdown o PDF dello spazio di lavoro. I file nelle sottocartelle mostrano la loro cartella. Per un PDF con evidenziazioni puoi anche scegliere un’evidenziazione e inserirla come card PDF.
+- `#`: inserisce o crea elementi SuperTag. Dopo uno spazio, `#` apre subito il menu. All’inizio di una riga, il menu si apre quando digiti il nome di un tag dopo `#`, così `##` o `###` seguiti da uno spazio creano comunque un titolo. Se scegli **Crea tabella** o **Crea riga**, con `Enter` o con un clic, si apre un campo per il nuovo nome.
 - `:`: apre il selettore di emoji; continua a digitare per filtrare le emoji per nome
 
-Ogni menu si può disattivare in **Settings → Editor → Markdown Editor**, con le opzioni **Command menu (/)**, **Link menu (@)**, **Object menu (#)** ed **Emoji menu (:)**.
+Ogni volta che si apre il menu `/`, `@` o `#`, Zditor controlla se nello spazio di lavoro ci sono file nuovi o rinominati, così i file appena aggiunti compaiono nel menu.
+
+Ogni menu si può disattivare in **Impostazioni → Editor → Editor Markdown**, con le opzioni **Menu dei comandi (/)**, **Menu dei link (@)**, **Menu degli oggetti (#)** e **Menu delle emoji (:)**.
 
 <Tip>
   Se ripeti spesso le stesse azioni nell’editor, i menu rapidi sono di solito più veloci e affidabili che riscrivere ogni volta la stessa sintassi.
@@ -259,7 +265,7 @@ Così spesso non devi ricordare tutta la sintassi in anticipo. Un modo di proced
 1. Seleziona prima il contenuto
 2. Usa la barra degli strumenti per applicare o regolare l’azione
 
-Per nascondere queste barre, disattiva **Selection toolbar** in **Settings → Editor → Markdown Editor**.
+Per nascondere queste barre, disattiva **Barra strumenti di selezione** in **Impostazioni → Editor → Editor Markdown**.
 
 ### Comportamento delle barre degli strumenti
 
@@ -277,7 +283,7 @@ Per nascondere queste barre, disattiva **Selection toolbar** in **Settings → E
   </Accordion>
 
   <Accordion title="Possono passare la selezione all’agente" icon="sparkles">
-    Molte barre includono il pulsante **ASK AI**, che apre l’agente accanto al documento con la selezione allegata. I prompt che aggiungi in **Settings → AI → AI Toolbar Prompts** compaiono come pulsanti aggiuntivi nelle barre.
+    Molte barre includono il pulsante **Chiedi all’IA**, che apre l’agente accanto al documento con la selezione allegata. I prompt che aggiungi in **Impostazioni → IA → Prompt della barra IA** compaiono come pulsanti aggiuntivi nelle barre.
   </Accordion>
 </AccordionGroup>
 

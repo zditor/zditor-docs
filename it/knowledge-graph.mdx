@@ -8,9 +8,9 @@ Il grafo della conoscenza è una delle funzioni più distintive di Zditor. Trasf
 
 ## Panoramica
 
-Apri il grafo con il pulsante **Graph** nella barra di navigazione a sinistra. Si apre in una scheda e mostra lo spazio di lavoro corrente.
+Apri il grafo con il pulsante **Grafo** nella barra di navigazione a sinistra. Si apre in una scheda e mostra lo spazio di lavoro corrente. Ogni spazio di lavoro ha una sola scheda del grafo: facendo di nuovo clic su **Grafo** passi a quella scheda invece di aprirne un’altra.
 
-Ogni file Markdown (`.md`) diventa un nodo, così come ogni file a cui queste note rimandano. Ogni link diventa una relazione orientata dal file che lo contiene al file a cui punta. Il layout dispone i nodi automaticamente e mantiene il grafo leggibile mentre sposti la vista, cambi lo zoom ed esamini le relazioni. I punti più grandi sono i file con più collegamenti.
+Ogni file Markdown (`.md`) diventa un nodo, così come ogni file a cui queste note rimandano. Ogni link diventa una relazione orientata dal file che lo contiene al file a cui punta, con il testo del link come nome. Il layout dispone i nodi automaticamente e mantiene il grafo leggibile mentre sposti la vista, cambi lo zoom ed esamini le relazioni. I punti più grandi sono i file con più collegamenti.
 
 ### Perché usare il grafo della conoscenza?
 
@@ -47,11 +47,13 @@ Zditor riconosce i link e le immagini standard di Markdown:
 
 Contano anche i link che Zditor scrive per i contenuti incorporati, come audio, video, card PDF, lavagne e riferimenti SuperTag (`[text](path|mode=...)`).
 
+Ogni link è una relazione. Ad esempio, `[Setup guide](setup.md)` scritto in `README.md` è una relazione che va da `README.md` a `setup.md` e si chiama **Setup guide**.
+
 <AccordionGroup>
   <Accordion title="Parti di un link" icon="link" defaultOpen>
     **Testo del link**
     - Il contenuto tra `[]`
-    - Usato come etichetta della relazione nel grafo
+    - Dà il nome alla relazione: è la sua etichetta nel grafo e il titolo dei suoi dettagli
     - Descrive il significato della relazione
 
     **Percorso del link**
@@ -66,31 +68,46 @@ Contano anche i link che Zditor scrive per i contenuti incorporati, come audio, 
     - Il file che contiene il link è l’**origine**
     - Il file collegato è la **destinazione**
     - La relazione va dall’origine alla destinazione
-    - Il testo del link è mostrato come etichetta della relazione
+    - Il testo del link è il nome della relazione
+
+    Un link senza testo, come un’immagine con il testo alternativo vuoto, non ha un’etichetta nell’area del grafo. I suoi dettagli mostrano invece il tipo di relazione.
   </Accordion>
 
   <Accordion title="Vedere la direzione" icon="arrow-right">
-    Seleziona un file o una relazione per vedere in che direzione puntano i link. Con **Show directional flow** attivo, dei piccoli punti si muovono lungo le relazioni selezionate dall’origine alla destinazione.
+    Le linee delle relazioni non hanno punte di freccia. Per vedere in che direzione punta una relazione:
 
-    Il pannello dei dettagli di un file elenca i link in uscita sotto **References** e quelli in entrata sotto **Referenced by**. Così individui i file centrali, le risorse più citate e i file che si collegano a vicenda.
+    - Seleziona un file o una relazione. Con **Mostra flusso direzionale** attivo, dei piccoli punti si muovono lungo la relazione selezionata, o lungo tutte le relazioni del file selezionato, dall’origine alla destinazione.
+    - Nei dettagli di una relazione compare prima il file di origine, poi una freccia, poi il file di destinazione.
+    - I dettagli di un file elencano i file a cui rimanda sotto **Riferimenti** e i file che rimandano a esso sotto **Citato da**.
+
+    Così individui i file centrali, le risorse più citate e i file che si collegano a vicenda.
   </Accordion>
 
   <Accordion title="Tipi di relazione" icon="tags">
-    Le relazioni sono raggruppate per tipo di link: **Images**, **Audio**, **Videos**, **PDF Card**, **Attachment**, **Embed**, **Excalidraw**, **Supertag**, **Data Table** e **Other** per i link semplici. Alcuni tipi sono disegnati con linee tratteggiate o punteggiate.
+    Le relazioni sono raggruppate per tipo di link: **Immagini**, **Audio**, **Video**, **Card PDF**, **Allegato**, **Contenuto incorporato**, **Excalidraw**, **Supertag**, **Tabella dati** e **Altro** per i link semplici.
 
-    I record SuperTag ricevono anche una relazione **Data Table** verso il file di schema della loro classe, con il nome della classe come etichetta.
+    Nell’app desktop, le linee delle relazioni sono disegnate con il tuo **Colore dettagli** (**Impostazioni → Personale → Aspetto**), e alcuni tipi hanno uno stile di linea proprio:
+
+    | Linea | Tipi di relazione |
+    | --- | --- |
+    | Tratteggiata | **Allegato**, **Tabella dati** |
+    | Punteggiata | **Excalidraw**, **Supertag** |
+    | Tratto-punto | **Contenuto incorporato** |
+    | Continua | **Immagini**, **Audio**, **Video**, **Card PDF**, **Altro** |
+
+    I record SuperTag ricevono anche una relazione **Tabella dati** verso il file di schema della loro classe, con il nome della classe come etichetta.
   </Accordion>
 </AccordionGroup>
 
 ### Più link tra gli stessi file
 
 <AccordionGroup>
-  <Accordion title="Più link nella stessa direzione" icon="arrows-turn-right">
-    Se il file A rimanda al file B più volte con testi di link diversi, il grafo disegna ogni relazione con una curva propria, così restano visibili invece di fondersi in un’unica linea. Lo stesso link ripetuto con lo stesso testo in un file conta una sola volta.
+  <Accordion title="Più relazioni da un file a un altro" icon="arrows-turn-right">
+    Due file possono essere collegati da più relazioni, ciascuna con un proprio nome. Se il file A rimanda al file B tre volte con tre testi di link diversi, il grafo ha tre relazioni da A a B. Ognuna è disegnata con una curva propria, con la sua etichetta e i suoi dettagli, invece di fondersi in un’unica linea. Lo stesso link ripetuto con lo stesso testo in un file conta una sola volta.
   </Accordion>
 
   <Accordion title="Link in entrambe le direzioni" icon="arrows-left-right">
-    Quando A rimanda a B e B rimanda ad A, le due relazioni sono disegnate su curve separate per non sovrapporsi. Un link da un file a sé stesso è disegnato come un anello.
+    Quando A rimanda a B e B rimanda ad A, le due relazioni sono disegnate come curve ai due lati del percorso diretto tra i file, così non si sovrappongono. Tutte le relazioni tra gli stessi due file, in entrambe le direzioni, vengono distribuite fianco a fianco in questo modo; se sono in numero dispari, quella centrale è una linea retta. Un link da un file a sé stesso è disegnato come un anello, e ogni ulteriore link a sé stesso come un anello più grande.
   </Accordion>
 </AccordionGroup>
 
@@ -112,9 +129,9 @@ Contano anche i link che Zditor scrive per i contenuti incorporati, come audio, 
   Usa testi dei link concisi e descrittivi, così le etichette delle relazioni restano utili e leggibili nel grafo.
 </Tip>
 
-Un link a un file che non esiste crea comunque un nodo. Questi nodi sono disegnati come cerchi vuoti e tratteggiati, e la barra del titolo indica quanti ne sono visibili, ad esempio **2 missing**.
+Un link a un file che non esiste crea comunque un nodo. Zditor verifica se ogni file del grafo esiste e segnala quelli mancanti: sono disegnati come cerchi vuoti con un contorno rosso tratteggiato, e la barra del titolo indica quanti ne sono visibili, ad esempio **Mancanti: 2**. I loro dettagli indicano **Il file non esiste** e non si possono aprire.
 
-Il grafo riguarda gli spazi di lavoro locali. Quando lo apri, Zditor aggiorna il proprio indice dello spazio di lavoro. Finché **Watch workspace files** è attivo in **Settings → Personal → General** (impostazione predefinita), le modifiche alle note compaiono nel grafo man mano che le salvi. Fai clic su **Refresh file index** nella barra del titolo per ripetere la scansione in qualsiasi momento.
+Il grafo riguarda gli spazi di lavoro locali. Quando lo apri, Zditor aggiorna il proprio indice dello spazio di lavoro. Finché **Monitora i file dello spazio di lavoro** è attivo in **Impostazioni → Personale → Generali** (impostazione predefinita), le modifiche alle note compaiono nel grafo man mano che le salvi. Fai clic su **Aggiorna indice dei file** nella barra del titolo per ripetere la scansione in qualsiasi momento.
 
 ### Esempio
 
@@ -126,16 +143,20 @@ Il grafo riguarda gli spazi di lavoro locali. Quando lo apri, Zditor aggiorna il
 <!-- docs/quickstart.md -->
 Read [README](./README.md) first
 See [API Docs](./api.md)
+Error codes are listed in [Error reference](./api.md#errors)
 ```
 
 Ne risultano relazioni come queste:
 
 ```text
-README.md ----[Quickstart]----> quickstart.md
-README.md ----[API Docs]-----> api.md
-quickstart.md --[README]-----> README.md
-quickstart.md --[API Docs]---> api.md
+README.md ----[Quickstart]--------> quickstart.md
+README.md ----[API Docs]----------> api.md
+quickstart.md --[README]----------> README.md
+quickstart.md --[API Docs]--------> api.md
+quickstart.md --[Error reference]-> api.md
 ```
+
+`README.md` e `quickstart.md` rimandano l’uno all’altro, quindi le loro due relazioni sono disegnate come due curve separate. `quickstart.md` ha due relazioni verso `api.md`, **API Docs** ed **Error reference**, e ciascuna è disegnata con una curva propria e una propria etichetta. La parte `#errors` viene ignorata, quindi il secondo link punta comunque ad `api.md`.
 
 ## Struttura dell’interfaccia
 
@@ -143,7 +164,7 @@ La vista del grafo è composta da queste parti:
 
 ### Barra del titolo
 
-La barra del titolo mostra **Graph** e quanti file e relazioni sono visibili in quel momento, ad esempio **42 files · 57 relations**, più il numero di file mancanti, se ce ne sono. A destra si trovano **Search** e **Refresh file index**.
+La barra del titolo mostra **Grafo** e quanti file e relazioni sono visibili in quel momento, ad esempio **File: 42 · Relazioni: 57**, più il numero di file mancanti, se ce ne sono. A destra si trovano il pulsante di ricerca (**Cerca file o relazioni…**) e **Aggiorna indice dei file**. Durante la ricerca, il campo di ricerca prende il loro posto.
 
 ### Area del grafo
 
@@ -151,38 +172,48 @@ L’area del grafo mostra nodi e relazioni e permette di spostare la vista e cam
 
 ### Controlli dello zoom
 
-Nell’angolo in basso a sinistra ci sono **Zoom out**, il livello di zoom attuale, **Zoom in** e **Fit to view**. Fai clic sul livello di zoom per tornare al 100%.
+Nell’angolo in basso a sinistra ci sono **Riduci**, il livello di zoom attuale, **Ingrandisci** e **Adatta alla vista**. Fai clic sul livello di zoom (**Reimposta zoom**) per tornare al 100%.
 
 ### Controlli del grafo
 
 Nell’angolo in basso a destra ci sono tre pannelli:
 
-- **Filters**, per tipi di file, tipi di relazione e file isolati
-- **Color legend**, per i colori in uso, con i relativi conteggi
-- **Display**, per colori, etichette, flusso direzionale, opacità delle linee e layout
+- **Filtri**, per tipi di file, tipi di relazione e file isolati
+- **Legenda colori**, per i colori in uso, con i relativi conteggi
+- **Visualizzazione**, per colori, etichette, flusso direzionale, opacità delle linee, spessore delle linee e layout
 
 ### Pannello dei dettagli
 
-Selezionando un file o una relazione si apre un pannello dei dettagli nell’angolo in alto a destra.
+Selezionando un file o una relazione si apre un pannello dei dettagli nell’angolo in alto a destra. Il suo contenuto è descritto in [Interazioni di base](#interazioni-di-base).
+
+### Nomi dei file ed etichette delle relazioni
+
+Nell’app desktop, i nomi sono disposti in modo da restare leggibili:
+
+- Il nome di un file sta accanto al suo punto, dal lato opposto ai file vicini. Intorno a un file selezionato, i nomi dei file correlati si aprono a ventaglio allontanandosi da esso. I nomi non si sovrappongono mai tra loro e, dove c’è spazio, restano lontani dai punti.
+- I nomi lunghi vengono accorciati al centro e conservano la parte finale. Passa il puntatore su un file per vederne il nome completo.
+- Ingrandendo compaiono più nomi, a partire dai file con più collegamenti. Mentre un file è selezionato, hanno un nome solo quel file, i file correlati e i risultati della ricerca.
+- Le etichette delle relazioni sono più piccole e meno evidenti dei nomi dei file, e compaiono a metà della loro linea. La relazione sotto il puntatore e quella selezionata mostrano sempre la loro etichetta. Le altre etichette delle relazioni compaiono dal 110% di zoom, dove la linea è abbastanza lunga da contenerle, ma non tra due file che hanno entrambi più di quattro collegamenti. Mentre un file è selezionato, solo le sue relazioni hanno un’etichetta.
+- Un’etichetta di relazione che ripete soltanto il nome di uno dei suoi file viene omessa, e la stessa etichetta compare una sola volta intorno a un file.
 
 <Tip>
-  Il grafo aggiunge dettagli man mano che ingrandisci: compaiono più etichette dei file, a partire da quelli con più collegamenti, poi le etichette delle relazioni, e i nodi si ingrandiscono mostrando un’icona per il tipo di file.
+  Il grafo aggiunge dettagli man mano che ingrandisci: più nomi dei file, poi le etichette delle relazioni. Tra il 90% e il 150% di zoom i punti si ingrandiscono e mostrano un’icona per il tipo di file; dal 150% in su mantengono quella dimensione sullo schermo.
 </Tip>
 
 ## Riconoscimento dei tipi di file
 
-Per impostazione predefinita, i nodi sono colorati in base al tipo di file. Apri **Color legend** per vedere il colore di ciascun tipo.
+Per impostazione predefinita, i nodi sono colorati in base al tipo di file. Apri **Legenda colori** per vedere il colore di ciascun tipo.
 
 | Tipo | Estensioni |
 | --- | --- |
 | **Markdown** | `.md`, `.mdx`, `.markdown` |
-| **Images** | `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`, `.avif`, `.heic`, `.bmp`, `.tiff` e altri formati di immagine |
-| **Videos** | `.mp4`, `.mov`, `.avi`, `.mkv`, `.webm`, `.flv`, `.wmv` |
+| **Immagini** | `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`, `.avif`, `.heic`, `.bmp`, `.tiff` e altri formati di immagine |
+| **Video** | `.mp4`, `.mov`, `.avi`, `.mkv`, `.webm`, `.flv`, `.wmv` |
 | **Audio** | `.mp3`, `.wav`, `.ogg`, `.flac`, `.aac`, `.m4a`, `.wma` |
-| **Code** | File sorgente, web, di configurazione e di testo semplice, come `.js`, `.ts`, `.py`, `.json`, `.yaml`, `.html`, `.css` e `.txt` |
+| **Codice** | File sorgente, web, di configurazione e di testo semplice, come `.js`, `.ts`, `.py`, `.json`, `.yaml`, `.html`, `.css` e `.txt` |
 | **PDF** | `.pdf` |
-| **Documents** | `.doc`, `.docx`, `.rtf`, `.odt`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, `.csv` |
-| **Other** | Tutto il resto, comprese le lavagne (`.excalidraw`) |
+| **Documenti** | `.doc`, `.docx`, `.rtf`, `.odt`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, `.csv` |
+| **Altro** | Tutto il resto, comprese le lavagne (`.excalidraw`) |
 
 In alternativa puoi colorare i nodi per comunità. Vedi [Impostazioni di visualizzazione](#impostazioni-di-visualizzazione).
 
@@ -196,7 +227,7 @@ In alternativa puoi colorare i nodi per comunità. Vedi [Impostazioni di visuali
   </Accordion>
 
   <Accordion title="Zoom" icon="magnifying-glass">
-    Scorri con la rotellina del mouse o con il trackpad per ingrandire e ridurre attorno al puntatore, oppure usa i controlli dello zoom nell’angolo in basso a sinistra. **Fit to view** porta nella vista tutti i nodi visibili.
+    Scorri con la rotellina del mouse o con il trackpad per ingrandire e ridurre attorno al puntatore, oppure usa i controlli dello zoom nell’angolo in basso a sinistra. **Adatta alla vista** porta nella vista tutti i nodi visibili.
   </Accordion>
 </AccordionGroup>
 
@@ -204,11 +235,22 @@ In alternativa puoi colorare i nodi per comunità. Vedi [Impostazioni di visuali
 
 <AccordionGroup>
   <Accordion title="Clic su un nodo" icon="mouse-pointer" defaultOpen>
-    Un clic su un nodo lo seleziona, ne evidenzia le relazioni, attenua il resto del grafo e ne apre i dettagli: **Open file**, **Locate in graph** e i suoi link sotto **References** e **Referenced by**. Fai clic su un file correlato nell’elenco per passare ai suoi dettagli e usa la freccia indietro per tornare.
+    Un clic su un nodo lo seleziona, ne evidenzia le relazioni, attenua il resto del grafo e ne apre i dettagli:
+
+    - **Riferimenti** e **Citato da**, ciascuno con il proprio conteggio, elencano i file a cui rimanda e i file che rimandano a esso
+    - Fai clic su un file nell’elenco per passare ai dettagli di quel file, oppure fai clic su **Mostra dettagli della relazione** (l’icona del link) accanto a esso per vedere la relazione
+    - Quando il file ha più di 10 relazioni, un campo **Cerca file correlati o relazioni…** filtra l’elenco. Gli elenchi lunghi mostrano 50 righe alla volta, con **Mostra altro** sotto
+    - **Apri file** e **Individua nel grafo** si trovano in fondo
+
+    Usa la freccia indietro (**Torna ai dettagli precedenti**) per tornare ai dettagli da cui sei arrivato, e **Chiudi dettagli** per chiudere il pannello. Se i filtri attuali nascondono l’elemento selezionato, il pannello offre **Modifica i filtri per mostrare questo elemento**.
   </Accordion>
 
   <Accordion title="Doppio clic su un nodo" icon="hand-pointer">
     Il doppio clic apre il file corrispondente nell’editor.
+  </Accordion>
+
+  <Accordion title="Passare il puntatore su un nodo" icon="eye">
+    Passando il puntatore su un nodo se ne vede il nome completo e le sue relazioni passano in primo piano.
   </Accordion>
 
   <Accordion title="Trascinare un nodo" icon="arrows-alt">
@@ -220,11 +262,11 @@ In alternativa puoi colorare i nodi per comunità. Vedi [Impostazioni di visuali
 
 <AccordionGroup>
   <Accordion title="Clic su una relazione" icon="link">
-    Un clic su una relazione la seleziona, evidenzia la linea, ne mostra l’etichetta e ne apre i dettagli: il tipo di relazione e i file **Source** e **Target**, ciascuno con un pulsante per aprirlo.
+    Un clic su una relazione la seleziona, evidenzia la linea e i suoi due file, ne mostra l’etichetta e ne apre i dettagli. Il titolo è il testo del link, seguito dal tipo di relazione. Sotto compare prima il file di origine, poi una freccia, poi il file di destinazione. Fai clic sul nome di un file per vederne i dettagli, oppure sul pulsante accanto per aprire il file.
   </Accordion>
 
   <Accordion title="Etichetta al passaggio del puntatore" icon="tag">
-    Passa il puntatore su una relazione per evidenziarla e mostrarne il testo del link in un tooltip.
+    Passa il puntatore su una relazione per evidenziarla, mostrarne l’etichetta nell’area del grafo e vederne il testo del link in un tooltip.
   </Accordion>
 </AccordionGroup>
 
@@ -232,39 +274,39 @@ In alternativa puoi colorare i nodi per comunità. Vedi [Impostazioni di visuali
 
 ### Come cercare
 
-1. Fai clic su **Search** nella barra del titolo, oppure premi `/`
-2. Inserisci parte del nome di un file, una cartella o il testo di un link
-3. Scegli un risultato con il mouse, oppure con `↑`, `↓` e `Enter`
+1. Fai clic sul pulsante di ricerca nella barra del titolo, oppure premi `Cmd/Ctrl + F` o `/`
+2. Digita parte del nome di un file, una cartella o il testo di un link
+3. Il grafo mantiene solo ciò che corrisponde, e il testo corrispondente è evidenziato nei nomi dei file
 
-Scegliendo un risultato lo selezioni e ne apri i dettagli. Fai clic su **Locate in graph** per centrarlo nella vista.
+Premi `Esc` o fai clic su **Chiudi ricerca** per chiudere il campo e mostrare di nuovo l’intero grafo.
 
-### Ambito della ricerca
+### Cosa trova la ricerca
 
 <AccordionGroup>
-  <Accordion title="Ricerca di file" icon="circle-nodes">
-    Cerca per nome del file o per una cartella del suo percorso, ad esempio `README` o `projects`.
+  <Accordion title="File" icon="circle-nodes">
+    Un file corrisponde quando il suo percorso nello spazio di lavoro contiene il testo, quindi puoi cercare per nome del file o per cartella, ad esempio `README` o `projects`.
   </Accordion>
 
-  <Accordion title="Ricerca di relazioni" icon="link">
-    Cerca per testo del link o per percorso dei file collegati.
+  <Accordion title="Relazioni" icon="link">
+    Una relazione corrisponde quando il testo del link o il tipo di relazione contiene il testo, ad esempio `Card PDF`. Una relazione corrispondente resta visibile insieme ai suoi due file. Restano visibili anche le relazioni tra due file corrispondenti.
   </Accordion>
 </AccordionGroup>
 
-La ricerca copre l’intero grafo, compresi gli elementi nascosti dai filtri attuali, e mostra fino a 30 risultati. Se scegli un elemento nascosto, il pannello dei dettagli offre **Adjust filters to show this item**.
+La ricerca opera entro i filtri attuali: i file e le relazioni nascosti da **Filtri** o da **Legenda colori** restano nascosti. Il testo corrispondente è evidenziato solo mentre **Mostra etichette di file e relazioni** è attivo. Se non c’è alcuna corrispondenza, la vista indica **Nessun file o relazione corrispondente**; fai clic su **Cancella ricerca** per svuotare il campo.
 
 ## Filtri
 
-Usa i filtri per limitare il grafo ai contenuti che contano per l’attività in corso. Apri **Filters** nell’angolo in basso a destra.
+Usa i filtri per limitare il grafo ai contenuti che contano per l’attività in corso. Apri **Filtri** nell’angolo in basso a destra.
 
 ### Opzioni di filtro
 
-- **File types**: Markdown, Images, Videos, Audio, Code, PDF, Documents, Other
-- **Relation types**: Images, Audio, Videos, PDF Card, Attachment, Embed, Excalidraw, Supertag, Data Table, Other
-- **Show isolated files**, per mostrare o nascondere i file senza link
-- **Reset filters**, per mostrare di nuovo tutto
+- **Tipi di file**: Markdown, Immagini, Video, Audio, Codice, PDF, Documenti, Altro
+- **Tipi di relazione**: Immagini, Audio, Video, Card PDF, Allegato, Contenuto incorporato, Excalidraw, Supertag, Tabella dati, Altro
+- **Mostra file isolati**, per mostrare o nascondere i file senza link
+- **Reimposta filtri**, per mostrare di nuovo tutto
 
 <Tip>
-  Ogni tipo indica quanti file o relazioni contiene, e puoi disattivare più tipi contemporaneamente. Il pulsante **Filters** indica quanti sono nascosti. Anche in **Color legend** un clic su un tipo di file lo mostra o lo nasconde.
+  Ogni tipo indica quanti file o relazioni contiene, e puoi disattivare più tipi contemporaneamente. Il pulsante **Filtri** indica quanti sono nascosti. Anche in **Legenda colori** un clic su un tipo di file lo mostra o lo nasconde, e **Tutti i file** mostra di nuovo tutti i tipi.
 </Tip>
 
 <Warning>
@@ -275,41 +317,64 @@ Usa i filtri per limitare il grafo ai contenuti che contano per l’attività in
 
 ### Impostazioni di visualizzazione
 
-Apri **Display** nell’angolo in basso a destra.
+Apri **Visualizzazione** nell’angolo in basso a destra. Zditor salva queste impostazioni e le usa per ogni grafo.
 
 <AccordionGroup>
   <Accordion title="Colore" icon="palette">
-    **By file type** colora ogni nodo in base al suo tipo. **By community** colora i gruppi di file strettamente collegati tra loro. Le comunità vengono individuate automaticamente dai link; **Color legend** le elenca dalla più grande, ciascuna con il nome del suo file più collegato. I file senza link sono raggruppati in **Ungrouped**. Fai clic su una comunità nella legenda per mostrare solo quella.
+    **Per tipo di file** colora ogni nodo in base al suo tipo. **Per comunità** colora i gruppi di file strettamente collegati tra loro. Anche le schede **Tipi di file** e **Comunità** di **Legenda colori** passano dall’una all’altra modalità. Le comunità vengono individuate automaticamente dai link; **Legenda colori** le elenca dalla più grande, ciascuna con il nome del suo file più collegato. I file senza link sono raggruppati in **Senza gruppo**. Fai clic su una comunità nella legenda per mostrare solo quella.
   </Accordion>
 
-  <Accordion title="Show file and relation labels" icon="text-size">
-    Mostra o nasconde i nomi dei file e il testo dei link delle relazioni. Attivo per impostazione predefinita.
+  <Accordion title="Mostra etichette di file e relazioni" icon="text-size">
+    Mostra o nasconde i nomi dei file e le etichette delle relazioni. Attivo per impostazione predefinita. Con le etichette disattivate, passando il puntatore su un file se ne vede comunque il nome.
   </Accordion>
 
-  <Accordion title="Show directional flow" icon="arrow-right">
-    Anima la direzione delle relazioni selezionate, o di tutte le relazioni del file selezionato. Attivo per impostazione predefinita.
+  <Accordion title="Mostra flusso direzionale" icon="arrow-right">
+    Anima la direzione della relazione selezionata, o di tutte le relazioni del file selezionato. Attivo per impostazione predefinita.
   </Accordion>
 
-  <Accordion title="Edge opacity" icon="minus">
+  <Accordion title="Opacità delle linee" icon="minus">
     Imposta l’intensità con cui sono disegnate le linee delle relazioni, dal 5% all’80%. Il valore predefinito è il 28%.
+  </Accordion>
+
+  <Accordion title="Spessore delle linee" icon="pen-ruler">
+    Imposta lo spessore delle linee delle relazioni, da 0,5 px a 4 px. Il valore predefinito è 1 px.
   </Accordion>
 </AccordionGroup>
 
 ### Impostazioni del layout
 
 <AccordionGroup>
-  <Accordion title="Pause layout / Resume layout" icon="pause">
-    Ferma o riavvia il layout. Il layout si ferma anche da solo quando il grafo si stabilizza.
+  <Accordion title="Sospendi layout / Riprendi layout" icon="pause">
+    Ferma o riavvia il layout. Il layout si ferma anche da solo quando il grafo si stabilizza. Un layout in pausa viene ricordato: i grafi si aprono con il layout in pausa finché non scegli **Riprendi layout**.
   </Accordion>
 
-  <Accordion title="Reset layout and pinned positions" icon="arrows-rotate">
+  <Accordion title="Reimposta layout e posizioni fissate" icon="arrows-rotate">
     Sblocca tutti i nodi fissati e ridispone il grafo da capo.
   </Accordion>
 </AccordionGroup>
 
 <Note>
-  **Resume layout** rimette in movimento i nodi finché non si stabilizzano, e lo stesso accade trascinando un nodo mentre il layout non è in pausa. Filtri e impostazioni di visualizzazione appartengono alla scheda del grafo e non vengono salvati quando la chiudi.
+  **Riprendi layout** rimette in movimento i nodi finché non si stabilizzano, e lo stesso accade trascinando un nodo mentre il layout non è in pausa. Finché la scheda del grafo resta aperta, se passi a un’altra scheda e poi torni indietro ritrovi il grafo come l’avevi lasciato, con la stessa vista, gli stessi filtri, la stessa ricerca, la stessa selezione e le stesse posizioni dei nodi. Chiudendo la scheda tutto questo viene azzerato; restano solo le impostazioni di visualizzazione.
 </Note>
+
+## Su iPhone, iPad e Android
+
+Il grafo è disponibile anche su iPhone, iPad e Android, dove viene disegnato in modo nativo. File, relazioni, filtri, legenda colori, impostazioni di visualizzazione e dettagli funzionano come descritto sopra.
+
+Per aprirlo, tocca **Cambia vista** nello spazio di lavoro e scegli **Grafo** in **Vista**. Su iPad, **Grafo** si trova anche nella barra laterale. Come su desktop, ogni spazio di lavoro ha una sola scheda del grafo. Su iPhone e iPad, il grafo si apre dall’indice dei file salvato e controlla in background se i file sono cambiati.
+
+| Gesto | Cosa fa |
+| --- | --- |
+| Tocco su un file o una relazione | Seleziona l’elemento e ne apre i dettagli |
+| Doppio tocco su un file | Apre il file |
+| Pizzico | Aumenta o riduce lo zoom |
+| Trascinamento | Sposta la vista, o sposta il file sotto il dito |
+
+Sul telefono, l’intestazione ha **Aggiorna indice dei file** e **Altre opzioni**, che contiene **Cerca file o relazioni…** e i comandi dello zoom. La barra degli strumenti in basso ha **Adatta alla vista** a un’estremità e **Filtri**, **Legenda colori** e **Visualizzazione** all’altra. Su iPad, questi controlli si trovano nell’intestazione.
+
+Su telefoni e tablet, la ricerca elenca i file e le relazioni corrispondenti invece di filtrare il grafo: digita il nome di un file, un percorso o il testo di un link, e compaiono fino a 30 risultati. Sceglierne uno reimposta i filtri, seleziona l’elemento e lo porta nella vista.
+
+Selezionando un file se ne aprono i dettagli in un pannello, con **Apri file** e **Individua nel grafo**, **Riferimenti** e **Citato da**, e i file correlati. I dettagli di una relazione mostrano i file di origine e di destinazione sotto **Origine → Destinazione**, e il tipo di relazione.
 
 ## Statistiche
 
@@ -319,9 +384,9 @@ Il grafo riporta questi numeri:
 | --- | --- |
 | **Barra del titolo** | File e relazioni visibili, e file mancanti |
 | **Controlli dello zoom** | Livello di zoom attuale |
-| **Filters** | Numero di file o relazioni di ciascun tipo |
-| **Color legend** | Numero di file di ciascun tipo o in ciascuna comunità |
-| **Pannello dei dettagli** | Numero di **References** e **Referenced by** per il file selezionato |
+| **Filtri** | Numero di file o relazioni di ciascun tipo |
+| **Legenda colori** | Numero di file di ciascun tipo o in ciascuna comunità |
+| **Pannello dei dettagli** | Numero di **Riferimenti** e **Citato da** per il file selezionato |
 
 ## Suggerimenti avanzati
 
@@ -351,7 +416,7 @@ Il grafo riporta questi numeri:
   </Accordion>
 
   <Accordion title="Verificare cosa dipende da una nota" icon="code-branch">
-    Prima di rinominare o riscrivere una nota, selezionala e controlla **Referenced by** per vedere quali note rimandano a essa.
+    Prima di rinominare o riscrivere una nota, selezionala e controlla **Citato da** per vedere quali note rimandano a essa.
   </Accordion>
 
   <Accordion title="Trovare i file orfani" icon="unlink">
@@ -367,11 +432,11 @@ Il grafo riporta questi numeri:
 
 <Steps>
   <Step title="Nascondi ciò che non ti serve">
-    Disattiva tipi di file, tipi di relazione o file isolati in **Filters**, così il grafo mostra solo ciò su cui stai lavorando.
+    Disattiva tipi di file, tipi di relazione o file isolati in **Filtri**, così il grafo mostra solo ciò su cui stai lavorando.
   </Step>
 
   <Step title="Metti in pausa il layout">
-    Quando la disposizione ti sembra giusta, scegli **Pause layout** in **Display** per fermare i nodi.
+    Quando la disposizione ti sembra giusta, scegli **Sospendi layout** in **Visualizzazione** per fermare i nodi.
   </Step>
 
   <Step title="Fissa dei nodi di riferimento">
@@ -379,7 +444,7 @@ Il grafo riporta questi numeri:
   </Step>
 
   <Step title="Disattiva le etichette">
-    Disattiva **Show file and relation labels** per disegnare solo punti e linee in un grafo molto grande.
+    Disattiva **Mostra etichette di file e relazioni** per disegnare solo punti e linee in un grafo molto grande.
   </Step>
 </Steps>
 
@@ -387,23 +452,27 @@ Il grafo riporta questi numeri:
 
 <AccordionGroup>
   <Accordion title="Perché il grafo è vuoto?" icon="question">
-    Il grafo indicizza i file `.md` negli spazi di lavoro locali. Assicurati che sia aperto uno spazio di lavoro locale, che le note abbiano l’estensione `.md` e che non si trovino in cartelle nascoste o ignorate, poi fai clic su **Refresh file index**. Se la vista indica **No files match these filters**, scegli **Reset filters**.
+    Il grafo indicizza i file `.md` negli spazi di lavoro locali. Assicurati che sia aperto uno spazio di lavoro locale, che le note abbiano l’estensione `.md` e che non si trovino in cartelle nascoste o ignorate, poi fai clic su **Aggiorna indice dei file**. Se la vista indica **Nessun file corrisponde a questi filtri**, scegli **Reimposta filtri**. Se indica **Nessun file o relazione corrispondente**, scegli **Cancella ricerca**.
   </Accordion>
 
   <Accordion title="Perché alcuni nodi sono fuori dall’area visibile?" icon="question">
-    Fai clic su **Fit to view**, riduci lo zoom oppure cerca il file e fai clic su **Locate in graph**.
+    Fai clic su **Adatta alla vista** o riduci lo zoom. Con un file o una relazione selezionati, **Individua nel grafo** porta l’elemento nella vista.
   </Accordion>
 
   <Accordion title="Come ripristino le posizioni dei nodi fissati?" icon="question">
-    Apri **Display** e scegli **Reset layout and pinned positions**.
+    Apri **Visualizzazione** e scegli **Reimposta layout e posizioni fissate**.
   </Accordion>
 
   <Accordion title="Perché il doppio clic non apre il file?" icon="question">
-    Il file potrebbe non esistere: i file mancanti sono disegnati come cerchi vuoti e tratteggiati e non si possono aprire. Assicurati anche di non aver trascinato il nodo tra un clic e l’altro.
+    Il file potrebbe non esistere: i file mancanti sono disegnati come cerchi vuoti con un contorno rosso tratteggiato e non si possono aprire. Assicurati anche di non aver trascinato il nodo tra un clic e l’altro.
+  </Accordion>
+
+  <Accordion title="Perché una relazione non mostra la sua etichetta?" icon="question">
+    Le etichette delle relazioni compaiono dal 110% di zoom, e solo dove la linea ha spazio per contenerle. Passa il puntatore sulla relazione o selezionala per vederne l’etichetta a qualsiasi livello di zoom. Una relazione senza testo del link non ha etichetta.
   </Accordion>
 
   <Accordion title="Perché le relazioni si sovrappongono?" icon="question">
-    Ingrandisci, seleziona prima il file o allontana i nodi trascinandoli. Anche abbassare **Edge opacity** rende più leggibili le zone affollate.
+    Ingrandisci, seleziona prima il file o allontana i nodi trascinandoli. Anche abbassare **Opacità delle linee** o **Spessore delle linee** rende più leggibili le zone affollate.
   </Accordion>
 
   <Accordion title="Posso esportare o condividere il grafo?" icon="question">
@@ -411,18 +480,18 @@ Il grafo riporta questi numeri:
   </Accordion>
 
   <Accordion title="Perché il grafo continua a muoversi?" icon="question">
-    Il layout si muove finché non si stabilizza, e trascinare un nodo lo riavvia. Scegli **Pause layout** in **Display** per fermarlo e fissa alcuni nodi di riferimento per mantenere stabile la disposizione.
+    Il layout si muove finché non si stabilizza, e trascinare un nodo lo riavvia. Scegli **Sospendi layout** in **Visualizzazione** per fermarlo e fissa alcuni nodi di riferimento per mantenere stabile la disposizione.
   </Accordion>
 </AccordionGroup>
 
 ## Scorciatoie da tastiera
 
-Fai prima clic sull’area del grafo, così il grafo riceve il focus della tastiera.
+`Cmd/Ctrl + F` funziona ogni volta che la scheda del grafo è attiva. Per gli altri tasti, fai prima clic sull’area del grafo, così il grafo riceve il focus della tastiera.
 
 | Scorciatoia | Cosa fa |
 | --- | --- |
-| `/` | Apre la ricerca |
-| `Esc` | Annulla la selezione del nodo o della relazione |
+| `Cmd/Ctrl + F` o `/` | Apre la ricerca |
+| `Esc` | Nel campo di ricerca, chiude la ricerca. Nell’area del grafo, annulla la selezione del nodo o della relazione |
 | `+` o `=` | Aumenta lo zoom |
 | `-` | Riduce lo zoom |
 | `Enter` | Apre il file selezionato |
@@ -431,5 +500,5 @@ Fai prima clic sull’area del grafo, così il grafo riceve il focus della tasti
 ## Note tecniche
 
 <Note>
-  Il grafo viene disegnato dalla scheda grafica e il suo layout viene calcolato in background, così da non rallentare la modifica. Se il sistema è impostato per ridurre il movimento, il layout parte in pausa e il flusso direzionale non è animato. Se il grafo non può essere disegnato, la vista mostra **Unable to load the graph. Please retry.** con un pulsante **Retry**.
+  Il grafo viene disegnato dalla scheda grafica e il suo layout viene calcolato in background, così da non rallentare la modifica. Nei grafi molto grandi, con 2.500 o più file o moltissime relazioni, le posizioni dei nodi vengono ridisegnate al massimo 12 volte al secondo mentre il layout si assesta, così lo spostamento della vista, lo zoom e il passaggio del puntatore restano reattivi. Se il sistema è impostato per ridurre il movimento, il layout parte in pausa e il flusso direzionale non è animato. Se il grafo non può essere disegnato, la vista mostra **Impossibile caricare il grafo. Riprova.** con un pulsante **Riprova**.
 </Note>

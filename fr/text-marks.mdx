@@ -91,14 +91,14 @@ Vous pouvez aussi appliquer ces marques depuis la barre d’outils de mise en fo
   </Accordion>
 
   <Accordion title="Créer et relire des marques dans l’éditeur" icon="mouse-pointer">
-    - **Créer une marque** : sélectionnez du texte, cliquez sur **Revision** dans la barre d’outils de mise en forme et choisissez une couleur. `Mod-R` ajoute une marque bleu canard. Une nouvelle marque est une révision sans description ni texte suggéré.
-    - **Ouvrir une marque** : cliquez sur le texte marqué. Sa barre d’outils affiche la **Description** (**Tip Content** pour une annotation) et, pour une révision, le **Suggested Text**.
-    - **Modifier** : changez la couleur sous **Revision Type**, la description et le texte suggéré, puis cliquez sur **Save Changes**.
-    - **Interrupteur Tip / Revision** : change le mode. Transformer une révision en annotation efface son texte suggéré.
-    - **Accept Revision** : remplace le texte marqué par le texte suggéré. Les annotations n’ont pas d’action d’acceptation.
-    - **Delete** : supprime la marque et conserve le texte.
+    - **Créer une marque** : sélectionnez du texte, cliquez sur **Révision** dans la barre d’outils de mise en forme et choisissez une couleur. `Mod-R` ajoute une marque bleu canard. Une nouvelle marque est une révision sans description ni texte suggéré.
+    - **Ouvrir une marque** : cliquez sur le texte marqué. Sa barre d’outils affiche la **Description** (**Contenu de l’annotation** pour une annotation) et, pour une révision, le **Texte suggéré**.
+    - **Modifier** : changez la couleur sous **Type de révision**, la description et le texte suggéré, puis cliquez sur **Enregistrer les modifications**.
+    - **Interrupteur Annotation / Révision** : change le mode. Transformer une révision en annotation efface son texte suggéré.
+    - **Accepter la révision** : remplace le texte marqué par le texte suggéré. Les annotations n’ont pas d’action d’acceptation.
+    - **Supprimer** : supprime la marque et conserve le texte.
 
-    Lorsqu’un document contient des marques, **Remove All Revisions**, dans sa barre de titre, supprime d’un coup toutes les marques d’annotation et de révision en conservant le texte. Les annotations sont soulignées d’une ligne ondulée ; les révisions utilisent le soulignement du thème du document.
+    Lorsqu’un document contient des marques, **Retirer toutes les révisions**, dans sa barre de titre, supprime d’un coup toutes les marques d’annotation et de révision en conservant le texte. Les annotations sont soulignées d’une ligne ondulée ; les révisions utilisent le soulignement du thème du document.
   </Accordion>
 
   <Accordion title="Quand encoder les espaces en %20" icon="code">
@@ -114,7 +114,7 @@ Vous pouvez aussi appliquer ces marques depuis la barre d’outils de mise en fo
 </AccordionGroup>
 
 <Note>
-  Les marques d’annotation et de révision nécessitent le plugin **Track changes** dans **Settings → Integrations → Plugins**. Il est activé par défaut. Une modification de ce réglage s’applique après la réouverture de l’éditeur Markdown.
+  Les marques d’annotation et de révision nécessitent le plugin **Suivi des modifications** dans **Réglages → Intégrations → Plugins**. Il est activé par défaut. Une modification de ce réglage s’applique après la réouverture de l’éditeur Markdown.
 </Note>
 
 ## Signification conseillée des couleurs
@@ -144,5 +144,5 @@ Please change [the original phrase](explain%20why%20it%20should%20change|mode=re
 ```
 
 <Warning>
-  Une `revision` a besoin d’une valeur `advice` pour proposer un remplacement. Sans elle, **Accept Revision** supprime le texte marqué : ne laissez donc `advice` vide que si vous suggérez une suppression.
+  Une `revision` a besoin d’une valeur `advice` pour proposer un remplacement. Sans elle, **Accepter la révision** supprime le texte marqué : ne laissez donc `advice` vide que si vous suggérez une suppression.
 </Warning>

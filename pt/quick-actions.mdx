@@ -50,10 +50,10 @@ O arquivo solto é inserido como um **nó de anexo** que aponta para o arquivo n
 
 Para exibir o arquivo como imagem, vídeo, player de áudio ou tela:
 
-1. Clique no anexo, abra o menu **More** dele e escolha **Convert to Link**.
-2. Clique no novo link e use o botão correspondente na barra de ferramentas do link: **Convert to image**, **Convert to video**, **Convert to audio** ou **Convert to canvas**. Só aparecem os botões adequados ao tipo de arquivo.
+1. Clique no anexo, abra o menu **Mais** dele e escolha **Converter em link**.
+2. Clique no novo link e use o botão correspondente na barra de ferramentas do link: **Converter em imagem**, **Converter em vídeo**, **Converter em áudio** ou **Converter em tela**. Só aparecem os botões adequados ao tipo de arquivo.
 
-Para um arquivo de tela (`.excalidraw`), o menu **More** do anexo também oferece **Convert to Canvas** diretamente.
+Para um arquivo de tela (`.excalidraw`), o menu **Mais** do anexo também oferece **Converter em tela** diretamente.
 
 Isso é útil quando você quer inserir primeiro e decidir a apresentação final depois.
 
@@ -69,7 +69,7 @@ O Zditor os insere de acordo com o tipo de arquivo:
 - Arquivos de tela (`.excalidraw`) -> nós de tela
 - Outros arquivos -> nós de anexo
 
-O Zditor guarda uma cópia de cada arquivo solto no local definido em **Settings → Integrations → Image hosting & uploads**. É a forma mais rápida de trazer arquivos locais para notas ou documentos.
+O Zditor guarda uma cópia de cada arquivo solto no local definido em **Ajustes → Integrações → Hospedagem e envio de imagens**. É a forma mais rápida de trazer arquivos locais para notas ou documentos.
 
 #### 4. Arrastar nós entre documentos Markdown
 
@@ -132,11 +132,15 @@ Uma lista se move por inteiro. Para mover um único item de lista, use `Alt-Arro
 Você pode começar a arrastar a partir de dois lugares:
 
 - **Margem esquerda**: a alça que aparece ao passar o ponteiro, para qualquer bloco de nível superior
-- **Barra de ferramentas**: o botão **Drag** na barra de ferramentas de uma imagem, vídeo, arquivo de áudio, anexo, tela, conteúdo incorporado, bloco de código, tabela, bloco HTML ou fórmula selecionados
+- **Barra de ferramentas**: o botão **Arrastar** na barra de ferramentas de uma imagem, vídeo, arquivo de áudio, anexo, tela, conteúdo incorporado, bloco de código, tabela, bloco HTML ou fórmula selecionados
 
 <Tip>
   O grande valor de arrastar e soltar está na edição estrutural. É muito mais rápido do que recortar e colar quando você está reorganizando notas longas, rascunhos ou estruturas de tópicos.
 </Tip>
+
+### Mover uma aba para o outro painel
+
+No desktop, a barra de título de cada painel do editor tem um botão **Arrastar aba** ao lado de **Fechar aba**. Arraste-o para a metade esquerda ou direita da área do editor para mover a aba atual do painel para esse lado.
 
 ### Veja também
 
@@ -189,7 +193,7 @@ Os atalhos são especialmente úteis quando:
 - Você não quer quebrar o ritmo indo até o mouse
 - Você está repetindo a mesma operação muitas vezes
 
-Para ver a lista completa e saber como alterar atalhos em **Settings → Personal → Keyboard shortcuts**, consulte [Atalhos de teclado](/pt/keyboard-shortcuts).
+Para ver a lista completa e saber como alterar atalhos em **Ajustes → Pessoal → Atalhos de teclado**, consulte [Atalhos de teclado](/pt/keyboard-shortcuts).
 
 ## Menus de gatilho
 
@@ -201,12 +205,12 @@ Em um documento Markdown, digite `/` no início de uma linha ou depois de um esp
 
 O menu tem:
 
-- **Heading 1** a **Heading 3** e **Heading 4-6**
-- **List**: lista de tarefas, lista com marcadores e lista numerada
-- **Media**: imagem, vídeo, áudio, tela e anexo de arquivo, cada um escolhido com um seletor de arquivos
-- **MetaInfo**: um bloco de frontmatter no topo do documento
-- **Code Block**: tabela, HTML, citação, bloco de código, fórmula em bloco, divisor, quebra de página e um diagrama Mermaid
-- **Info**: caixas de aviso de informação, nota, alerta, dica e erro
+- **Título 1** a **Título 3** e **Título 4-6**
+- **Lista**: lista de tarefas, lista com marcadores e lista numerada
+- **Mídia**: imagem, vídeo, áudio, tela e anexo de arquivo, cada um escolhido com um seletor de arquivos
+- **Metadados**: um bloco de frontmatter no topo do documento
+- **Bloco de código**: tabela, HTML, citação, bloco de código, fórmula em bloco, divisor, quebra de página e um diagrama Mermaid
+- **Informação**: caixas de aviso de informação, nota, alerta, dica e erro
 - **Templates**: aparece quando você tem documentos com `template: true` no frontmatter. Escolher um deles substitui o conteúdo do documento atual pelo modelo.
 
 Isso ajuda você a:
@@ -221,11 +225,13 @@ Na caixa de mensagem do agente, `/` lista comandos de conversa: `/share`, `/expo
 
 Além do `/`, o editor oferece outros menus de gatilho comuns:
 
-- `@`: cria um link para um arquivo Markdown ou PDF do espaço de trabalho. No caso de um PDF com destaques, você também pode escolher um destaque para inseri-lo como cartão de PDF.
-- `#`: insere ou cria itens do SuperTag
+- `@`: cria um link para um arquivo Markdown ou PDF do espaço de trabalho. Os arquivos em subpastas mostram a pasta onde estão. No caso de um PDF com destaques, você também pode escolher um destaque para inseri-lo como cartão de PDF.
+- `#`: insere ou cria itens do SuperTag. Depois de um espaço, o `#` abre o menu na hora. No início de uma linha, o menu abre quando você digita um nome de tag depois do `#`, então `##` ou `###` seguido de um espaço continua criando um título. Escolher **Criar tabela** ou **Criar linha**, com `Enter` ou com um clique, abre um campo para o novo nome.
 - `:`: abre o seletor de emojis; continue digitando para filtrar os emojis pelo nome
 
-Cada menu pode ser desativado em **Settings → Editor → Markdown Editor**, nas opções **Command menu (/)**, **Link menu (@)**, **Object menu (#)** e **Emoji menu (:)**.
+Toda vez que o menu `/`, `@` ou `#` abre, o Zditor verifica se há arquivos novos ou renomeados no espaço de trabalho, então os arquivos que você acabou de adicionar aparecem no menu.
+
+Cada menu pode ser desativado em **Ajustes → Editor → Editor de Markdown**, nas opções **Menu de comandos (/)**, **Menu de links (@)**, **Menu de objetos (#)** e **Menu de emojis (:)**.
 
 <Tip>
   Se você repete as mesmas ações no editor com frequência, os menus de gatilho costumam ser mais rápidos e confiáveis do que digitar a mesma sintaxe toda vez.
@@ -259,7 +265,7 @@ Assim, muitas vezes você não precisa decorar toda a sintaxe com antecedência.
 1. Selecionar o conteúdo primeiro
 2. Usar a barra de ferramentas para aplicar ou ajustar a ação
 
-Para ocultar essas barras, desative **Selection toolbar** em **Settings → Editor → Markdown Editor**.
+Para ocultar essas barras, desative **Barra de ferramentas de seleção** em **Ajustes → Editor → Editor de Markdown**.
 
 ### Comportamento das barras de ferramentas
 
@@ -277,7 +283,7 @@ Para ocultar essas barras, desative **Selection toolbar** em **Settings → Edit
   </Accordion>
 
   <Accordion title="Pode passar a seleção para o agente" icon="sparkles">
-    Muitas barras têm um botão **ASK AI**, que abre o agente ao lado do documento com a seleção anexada. Os prompts que você adiciona em **Settings → AI → AI Toolbar Prompts** aparecem como botões extras nas barras.
+    Muitas barras têm um botão **Perguntar à IA**, que abre o agente ao lado do documento com a seleção anexada. Os prompts que você adiciona em **Ajustes → IA → Prompts da barra de IA** aparecem como botões extras nas barras.
   </Accordion>
 </AccordionGroup>
 

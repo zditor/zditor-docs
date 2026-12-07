@@ -1,0 +1,148 @@
+---
+title: "Computer Use"
+description: "Permetti all’agente di Zditor di usare altre app su macOS e Windows e di leggere le schede del browser che condividi con lui."
+icon: "computer-mouse"
+---
+
+Con Computer Use, l’agente di Zditor può lavorare in altre app del tuo computer: ne guarda le finestre e vi fa clic, digita e scorre. Può anche leggere una scheda del browser che scegli di condividere. Computer Use funziona nell’app desktop di Zditor su macOS e Windows, in uno spazio di lavoro locale.
+
+<Warning>
+  Nelle altre app l’agente agisce con i tuoi account e i tuoi dati. Leggi ogni richiesta di approvazione prima di consentirla e mantieni la modalità dei permessi **Chiedi sempre**, a meno che tu non ti fidi dell’attività.
+</Warning>
+
+## Attivarlo o disattivarlo
+
+Computer Use è un plugin ed è attivo per impostazione predefinita. Per disattivarlo, apri **Impostazioni → Integrazioni → Plugin** e, in **Plugin dell’agente**, disattiva **Computer Use**.
+
+Disattivarlo rimuove gli strumenti per il computer dell’agente da tutte le chat, termina un passaggio sul computer in corso e termina tutte le condivisioni di schede. Dopo averlo riattivato, condividi di nuovo le schede.
+
+## Prima di iniziare
+
+<Tabs>
+<Tab title="macOS">
+  Zditor ha bisogno di due autorizzazioni di macOS, che macOS chiede la prima volta che servono all’agente:
+
+  - **Accessibilità**, per leggere le finestre delle altre app e usarle.
+  - **Registrazione schermo**, per acquisire screenshot.
+
+  Puoi concederle o revocarle in qualsiasi momento in **Impostazioni di Sistema → Privacy e sicurezza**. Se ne manca una, il passaggio nella conversazione mostra **macOS blocca l’uso del computer:** con un pulsante, come **Apri Accessibilità**, che apre la pagina corrispondente di Impostazioni di Sistema. Dopo aver modificato Registrazione schermo, riavvia Zditor se macOS te lo chiede.
+</Tab>
+
+<Tab title="Windows">
+  Windows non richiede autorizzazioni aggiuntive. Per navigare sul web, l’agente usa Microsoft Edge, oppure Google Chrome se Edge non è installato.
+</Tab>
+</Tabs>
+
+## Che cosa può fare l’agente
+
+Descrivi l’attività nella tua richiesta e, se è importante, indica l’app. È l’agente a decidere quando un’attività richiede un’altra app.
+
+- **Guardare**: elencare le app e le finestre aperte, leggere l’interfaccia di un’app e acquisire screenshot.
+- **Agire**: aprire un’app o portarla in primo piano, fare clic, trascinare, digitare testo, premere tasti e scorciatoie e scorrere.
+- **Leggere le schede condivise**: leggere il testo di una scheda del browser che condividi e catturare ciò che mostra. Consulta [Condividere una scheda del browser](#condividere-una-scheda-del-browser).
+
+Un cursore e un’evidenziazione mostrano dove sta lavorando l’agente.
+
+<Tabs>
+<Tab title="macOS">
+  L’agente lavora in background: clic, pressioni di tasti e scorrimenti arrivano direttamente all’app senza portarla in primo piano né spostare il tuo puntatore, così puoi continuare a usare il Mac. L’agente agisce solo sui controlli delle finestre che ha appena guardato, e guarda di nuovo quando qualcosa è cambiato. Può compilare direttamente i campi di testo supportati.
+</Tab>
+
+<Tab title="Windows">
+  L’agente legge le app e ne usa i controlli in background. Alcuni input arrivano solo alla finestra in primo piano, quindi per questi l’app deve essere in primo piano: scorciatoie da tastiera, digitazione quando non è indicato alcun campo, scorrimento o clic in un punto dello schermo, trascinamenti, clic con il pulsante destro o centrale e doppi clic.
+
+  L’agente non legge i campi password e non vi digita; le password inseriscile tu. Sul web lavora in una propria finestra di Edge o Chrome, con un profilo separato e accessi propri, e non tocca le tue finestre del browser.
+</Tab>
+</Tabs>
+
+## Seguire il lavoro nella conversazione
+
+Ogni passaggio che l’agente compie in un’altra app compare nella conversazione come una card a sé. La card indica che cosa sta facendo l’agente, ad esempio **Leggi interfaccia**, **Fai clic nell’interfaccia** o **Digita testo**, e in quale app sta lavorando. Espandi una card per vederne i dettagli. Lo screenshot più recente compare come miniatura.
+
+## Approvazioni
+
+Nella modalità dei permessi **Chiedi sempre**, l’agente chiede conferma prima di aprire un’app o portarla in primo piano, fare clic, trascinare, digitare, premere tasti, scorrere, o caricare o eseguire qualcosa in una pagina web. Guardare non richiede approvazione: elencare app e finestre, leggere l’interfaccia di un’app, acquisire screenshot e leggere una scheda condivisa.
+
+La richiesta descrive l’azione, ad esempio il controllo su cui l’agente vuole fare clic, e offre tre scelte:
+
+- **Consenti una volta** esegue questo passaggio.
+- **Accesso completo per questa chat** lo esegue e passa la chat ad **Accesso completo**, così nessun altro passaggio della chat chiede conferma, né nelle altre app né altrove.
+- **Rifiuta** non lo esegue, e all’agente viene comunicato che hai rifiutato.
+
+Le richieste dei sub-agenti offrono invece **Consenti sempre**, che consente lo stesso tipo di passaggio per il resto della conversazione. Con **Revisione IA**, una richiesta separata al tuo modello controlla ogni passaggio; con **Accesso completo**, i passaggi vengono eseguiti senza chiedere. Consulta [Permessi e approvazioni](/it/agent-guide#permessi-e-approvazioni).
+
+## Condividere una scheda del browser
+
+Puoi permettere all’agente di leggere una pagina che hai aperto nel browser. La condivisione riguarda una sola scheda. Attraverso di essa, l’agente può leggere il titolo, l’indirizzo e il testo visibile della pagina e catturare ciò che mostra, ma non può navigare né eseguire script nella scheda. Il testo esclude campi dei moduli, aree modificabili, contenuti nascosti e frame. Per condividere serve che Computer Use sia attivo.
+
+| Browser | Sistema | Che cosa serve |
+| :--- | :--- | :--- |
+| Chrome | macOS, Windows | L’estensione **Zditor Shared Tab** dalla [pagina di download](https://zditor.com/download#chrome-extension) |
+| Edge | Windows | La stessa estensione |
+| Safari | macOS | L’estensione Safari **Zditor Shared Tab**, inclusa in Zditor |
+
+<Tabs>
+<Tab title="Chrome ed Edge">
+  <Steps>
+    <Step title="Installa l’estensione">
+      Nella [pagina di download](https://zditor.com/download#chrome-extension), sotto **Zditor Shared Tab**, fai clic su **Scarica ZIP**. Decomprimi il file e conserva la cartella in una posizione permanente. Apri `chrome://extensions` o `edge://extensions`, attiva **Modalità sviluppatore**, fai clic su **Carica estensione non pacchettizzata** e scegli la cartella che contiene `manifest.json`.
+    </Step>
+
+    <Step title="Condividi una scheda">
+      Apri la pagina e fai clic sul pulsante **Zditor Shared Tab** nella barra degli strumenti del browser. Il pulsante mostra **ON** finché la scheda è condivisa.
+    </Step>
+
+    <Step title="Chiedi all’agente">
+      In Zditor, fai all’agente una domanda sulla pagina.
+    </Step>
+  </Steps>
+
+  Per catturare una scheda condivisa, l’agente ha bisogno che sia la scheda selezionata nella sua finestra; il browser stesso può restare in background.
+</Tab>
+
+<Tab title="Safari">
+  <Steps>
+    <Step title="Attiva l’estensione">
+      In Safari, apri **Impostazioni → Estensioni** e attiva **Zditor Shared Tab**. Se Safari lo chiede, consenti all’estensione di accedere al sito web.
+    </Step>
+
+    <Step title="Condividi una scheda">
+      Apri la pagina e fai clic sul pulsante **Zditor Shared Tab** nella barra degli strumenti. Il pulsante mostra **ON** finché la scheda è condivisa.
+    </Step>
+
+    <Step title="Chiedi all’agente">
+      In Zditor, fai all’agente una domanda sulla pagina.
+    </Step>
+  </Steps>
+</Tab>
+</Tabs>
+
+Se chiedi all’agente di condividere una determinata scheda, può fare clic da solo sul pulsante dell’estensione; in **Chiedi sempre** quel clic richiede la tua approvazione.
+
+La condivisione termina quando fai di nuovo clic sul pulsante, chiudi la scheda o disattivi Computer Use. In Chrome ed Edge termina anche quando la scheda passa a un altro sito web o viene spostata in un’altra finestra, e in Safari quando la pagina passa a un altro indirizzo. Le finestre in incognito, la navigazione privata e le pagine che non sono siti web non si possono condividere.
+
+## Fermare l’agente
+
+- Fai clic su **Interrompi il turno attuale** sotto la casella dei messaggi, oppure premi Esc mentre Zditor è in primo piano. Questo annulla anche un passaggio in attesa di approvazione o in corso.
+- Scegli **Rifiuta** in una richiesta di approvazione.
+- Disattiva **Computer Use** in **Impostazioni → Integrazioni → Plugin**. Questo termina un passaggio in corso e tutte le condivisioni di schede.
+
+## Dove non è disponibile
+
+Computer Use non è disponibile su Linux, iPhone, iPad o Android, né negli spazi di lavoro remoti (SSH, S3 o WebDAV). Lì l’agente lavora invece sui file tramite Zditor. Consulta la [guida all’agente](/it/agent-guide).
+
+## Risoluzione dei problemi
+
+<AccordionGroup>
+  <Accordion title="L’agente dice di non poter usare altre app" icon="plug">
+    Verifica che **Computer Use** sia attivo in **Impostazioni → Integrazioni → Plugin** e che lo spazio di lavoro sia una cartella locale. Su un Mac, verifica che Zditor abbia le autorizzazioni **Accessibilità** e **Registrazione schermo** in **Impostazioni di Sistema → Privacy e sicurezza**.
+  </Accordion>
+
+  <Accordion title="«macOS blocca l’uso del computer:»" icon="lock">
+    Manca un’autorizzazione di macOS. Fai clic sul pulsante nel passaggio per aprire la pagina corrispondente di Impostazioni di Sistema, consenti l’accesso a Zditor e chiedi all’agente di riprovare. Dopo aver modificato Registrazione schermo, riavvia Zditor se macOS te lo chiede.
+  </Accordion>
+
+  <Accordion title="L’agente non riesce a leggere una scheda che ho condiviso" icon="globe">
+    Verifica che il pulsante nella barra degli strumenti del browser mostri **ON**. La condivisione termina quando la scheda passa a un altro sito web (in Safari, quando la pagina passa a un altro indirizzo), viene spostata in un’altra finestra o viene chiusa, e quando Computer Use viene disattivato. Fai di nuovo clic sul pulsante per condividere di nuovo la scheda.
+  </Accordion>
+</AccordionGroup>

@@ -34,7 +34,7 @@ Zditor incluye un visor de PDF para leer y anotar. Puedes dibujar en las página
   </Card>
 
   <Card title="Integración con el agente" icon="robot">
-    El agente integrado, Native Agent, puede leer, buscar y anotar los PDF de tu espacio de trabajo.
+    El agente integrado puede leer, buscar y anotar los PDF de tu espacio de trabajo.
   </Card>
 </CardGroup>
 
@@ -65,36 +65,36 @@ En la aplicación de escritorio, el visor de PDF tiene cuatro zonas.
 
 La barra de título, encima del PDF, contiene:
 
-- **Undo** y **Redo**, a la izquierda
-- **Print**, **Search**, **Bookmarks**, **Layers** y **Clear Page**, a la derecha
+- **Deshacer** y **Rehacer**, a la izquierda
+- **Imprimir**, **Buscar**, **Marcadores**, **Capas** y **Borrar anotaciones de la página**, a la derecha
 
-Cuando la pestaña es estrecha, **Bookmarks**, **Layers** y **Clear Page** pasan a un menú **More**. Mientras buscas, el campo de búsqueda ocupa el lugar de estos botones.
+Cuando la pestaña es estrecha, **Marcadores**, **Capas** y **Borrar anotaciones de la página** pasan a un menú **Más**. Mientras buscas, el campo de búsqueda ocupa el lugar de estos botones.
 
 ### Barra de herramientas de anotación
 
 Una barra de herramientas redondeada flota sobre la parte superior de las páginas. De izquierda a derecha, contiene:
 
-- **Keep tool active**
+- **Mantener la herramienta activa**
 - Las herramientas de anotación
 - Seis colores
-- El control deslizante **Width**
-- **Stroke Parameters**
+- El control deslizante **Grosor**
+- **Parámetros del trazo**
 
-Cuando la pestaña es demasiado estrecha para mostrarlo todo, el control de grosor y después los colores pasan al botón de parámetros de trazo, que entonces muestra el color actual y se llama **Brush settings**. Si aun así no cabe, las herramientas pasan a un menú **More**, empezando por las menos usadas, como **Laser** y **Line**. El menú muestra la letra del atajo de cada herramienta.
+Cuando la pestaña es demasiado estrecha para mostrarlo todo, el control de grosor y después los colores pasan al botón de parámetros de trazo, que entonces muestra el color actual y se llama **Ajustes del pincel**. Si aun así no cabe, las herramientas pasan a un menú **Más**, empezando por las menos usadas, como **Láser** y **Línea**. El menú muestra la letra del atajo de cada herramienta.
 
 ### Controles de zoom y de página
 
-La esquina inferior izquierda contiene **Zoom Out**, el porcentaje de zoom, **Zoom In** y el número de la página actual.
+La esquina inferior izquierda contiene **Reducir**, el porcentaje de zoom, **Ampliar** y el número de la página actual.
 
 ### Barra lateral izquierda
 
-**Bookmarks**, **Layers** y **Search** abren una barra lateral a la izquierda de las páginas. Muestra una de estas cosas:
+**Marcadores**, **Capas** y **Buscar** abren una barra lateral a la izquierda de las páginas. Muestra una de estas cosas:
 
 - Los marcadores del PDF
 - Las capas, con la lista de resaltados de área
 - Los resultados de búsqueda
 
-Haz clic de nuevo en **Bookmarks** o **Layers** para cerrarla.
+Haz clic de nuevo en **Marcadores** o **Capas** para cerrarla.
 
 ## Herramientas de anotación
 
@@ -102,7 +102,7 @@ Elige una herramienta en la barra de herramientas de anotación o pulsa su letra
 
 ### Seleccionar
 
-Atajo: `V`. La herramienta de selección (**Select**) selecciona y mueve anotaciones en lugar de dibujar. Los PDF se abren con esta herramienta activa.
+Atajo: `V`. La herramienta de selección (**Seleccionar**) selecciona y mueve anotaciones en lugar de dibujar. Los PDF se abren con esta herramienta activa.
 
 Con la herramienta de selección puedes:
 
@@ -114,24 +114,24 @@ Al hacer clic en un espacio vacío, se anula la selección.
 
 ### Lápiz
 
-Atajo: `P`. El lápiz (**Pen**) sirve para dibujar a mano alzada: notas manuscritas, círculos, flechas y trazados libres. Elige uno de los seis colores y ajusta el grosor con **Width**.
+Atajo: `P`. El lápiz sirve para dibujar a mano alzada: notas manuscritas, círculos, flechas y trazados libres. Elige uno de los seis colores y ajusta el **Grosor**.
 
-**Stroke Parameters** define la forma de cada trazo:
+**Parámetros del trazo** define la forma de cada trazo:
 
-- **Pressure sensitivity**: varía el grosor según la presión del lápiz. No tiene efecto con un ratón.
-- **Smoothing**: suaviza el contorno de cada trazo
-- **Stabilization**: hace que la línea siga al lápiz con un ligero retraso, para que los trazos rápidos salgan más firmes
-- **Taper Start** y **Taper End**: estrechan el trazo hasta terminar en punta al empezar o al acabar
-- **Cap Start** y **Cap End**: redondean el principio o el final de un trazo que no se estrecha
-- **Reset**: restablece los parámetros de trazo predeterminados
+- **Sensibilidad a la presión**: varía el grosor según la presión del lápiz. No tiene efecto con un ratón.
+- **Suavizado**: suaviza el contorno de cada trazo
+- **Estabilización**: hace que la línea siga al lápiz con un ligero retraso, para que los trazos rápidos salgan más firmes
+- **Afinado inicial** y **Afinado final**: estrechan el trazo hasta terminar en punta al empezar o al acabar
+- **Extremo inicial** y **Extremo final**: redondean el principio o el final de un trazo que no se estrecha
+- **Restablecer**: restablece los parámetros de trazo predeterminados
 
 <Tip>
-  El grosor y los parámetros de trazo se aplican a los trazos nuevos; los existentes conservan los ajustes con los que se dibujaron. Zditor recuerda tus elecciones como valores de dibujo predeterminados, que también puedes definir en **Settings → Editor → PDF Editor**.
+  El grosor y los parámetros de trazo se aplican a los trazos nuevos; los existentes conservan los ajustes con los que se dibujaron. Zditor recuerda tus elecciones como valores de dibujo predeterminados, que también puedes definir en **Ajustes → Editor → Editor de PDF**.
 </Tip>
 
 ### Resaltador
 
-Atajo: `M`. El resaltador (**Highlighter**) también dibuja a mano alzada, pero se comporta de forma distinta al lápiz:
+Atajo: `M`. El resaltador también dibuja a mano alzada, pero se comporta de forma distinta al lápiz:
 
 - Es semitransparente, así que el texto de debajo sigue siendo legible
 - Se funde con la página como un marcador fluorescente
@@ -139,10 +139,10 @@ Atajo: `M`. El resaltador (**Highlighter**) también dibuja a mano alzada, pero 
 
 ### Goma de borrar
 
-Atajo: `E`. Arrastra la goma de borrar (**Eraser**) sobre los trazos que quieras quitar.
+Atajo: `E`. Arrastra la goma de borrar sobre los trazos que quieras quitar.
 
 - Elimina enteros todos los trazos que toca su recorrido, incluidas las líneas y los rectángulos
-- Su tamaño sigue el ajuste de **Width**
+- Su tamaño sigue el ajuste de **Grosor**
 - Los trazos desaparecen mientras arrastras, y el cambio se guarda al soltar
 - Funciona con los trazos de todas las capas visibles
 
@@ -154,14 +154,14 @@ Atajo: `E`. Arrastra la goma de borrar (**Eraser**) sobre los trazos que quieras
 
 Para marcas más estructuradas, usa:
 
-- **Line** (`L`) para dibujar un segmento recto desde donde pulsas hasta donde sueltas
-- **Rectangle** (`R`) para dibujar el contorno de un rectángulo entre dos esquinas
+- **Línea** (`L`) para dibujar un segmento recto desde donde pulsas hasta donde sueltas
+- **Rectángulo** (`R`) para dibujar el contorno de un rectángulo entre dos esquinas
 
-Después de dibujar uno, Zditor vuelve a **Select** con la nueva forma seleccionada, para que puedas moverla enseguida. Para dibujar varias seguidas, activa **Keep tool active**.
+Después de dibujar uno, Zditor vuelve a **Seleccionar** con la nueva forma seleccionada, para que puedas moverla enseguida. Para dibujar varias seguidas, activa **Mantener la herramienta activa**.
 
 ### Lazo
 
-Atajo: `S`. Con el lazo (**Lasso**), dibuja un bucle alrededor de los trazos para seleccionarlos. Se selecciona cada trazo que tenga algún punto dentro del bucle. Después puedes usar la barra de herramientas de selección o arrastrar la selección, como se describe en [Selección y operaciones en lote](#selección-y-operaciones-en-lote).
+Atajo: `S`. Con el lazo, dibuja un bucle alrededor de los trazos para seleccionarlos. Se selecciona cada trazo que tenga algún punto dentro del bucle. Después puedes usar la barra de herramientas de selección o arrastrar la selección, como se describe en [Selección y operaciones en lote](#selección-y-operaciones-en-lote).
 
 <Tip>
   El lazo solo selecciona trazos. No selecciona resaltados de área ni el texto del PDF.
@@ -169,7 +169,7 @@ Atajo: `S`. Con el lazo (**Lasso**), dibuja un bucle alrededor de los trazos par
 
 ### Láser
 
-Atajo: `K`. El láser (**Laser**) es un puntero temporal para presentaciones, clases o pantallas compartidas:
+Atajo: `K`. El láser es un puntero temporal para presentaciones, clases o pantallas compartidas:
 
 - Un punto del color actual sustituye al cursor y deja una estela que se desvanece en menos de un segundo
 - No se guarda nada en los datos de anotación
@@ -177,11 +177,11 @@ Atajo: `K`. El láser (**Laser**) es un puntero temporal para presentaciones, cl
 
 ### Desplazar
 
-Atajo: `H`. Con la herramienta de desplazamiento (**Pan**), arrastra para mover las páginas en cualquier dirección en lugar de anotar. Es especialmente útil después de acercar el zoom.
+Atajo: `H`. Con la herramienta de desplazamiento (**Desplazar**), arrastra para mover las páginas en cualquier dirección en lugar de anotar. Es especialmente útil después de acercar el zoom.
 
 ### Mantener la herramienta activa
 
-Atajo: `Q`. Después de dibujar una línea, un rectángulo o un resaltado de área, Zditor suele volver a **Select**. Con **Keep tool active** activado, la herramienta sigue seleccionada. El lápiz, el resaltador, la goma de borrar, el lazo, el láser y la herramienta de desplazamiento permanecen siempre activos.
+Atajo: `Q`. Después de dibujar una línea, un rectángulo o un resaltado de área, Zditor suele volver a **Seleccionar**. Con **Mantener la herramienta activa** activado, la herramienta sigue seleccionada. El lápiz, el resaltador, la goma de borrar, el lazo, el láser y la herramienta de desplazamiento permanecen siempre activos.
 
 ### Atajos de teclado
 
@@ -197,13 +197,13 @@ Atajo: `Q`. Después de dibujar una línea, un rectángulo o un resaltado de ár
 | `R` | Rectángulo |
 | `S` | Lazo |
 | `K` | Láser |
-| `Q` | Activar o desactivar **Keep tool active** |
+| `Q` | Activar o desactivar **Mantener la herramienta activa** |
 | `Cmd/Ctrl + Z` | Deshacer |
 | `Shift + Cmd/Ctrl + Z` | Rehacer (en Windows y Linux también funciona `Ctrl + Y`) |
 | `Delete` o `Backspace` | Eliminar los trazos seleccionados |
 | `Cmd/Ctrl + F` | Buscar en el PDF |
 
-Las letras de las herramientas y las teclas de deshacer y rehacer funcionan una vez que has hecho clic en el visor de PDF, y nunca mientras escribes en un campo.
+Las letras de las herramientas y las teclas de deshacer y rehacer funcionan una vez que has hecho clic en el visor de PDF, y nunca mientras escribes en un campo. Todos estos atajos actúan solo sobre el PDF de la pestaña activa.
 
 ## Resaltados de área
 
@@ -213,7 +213,7 @@ Los resaltados de área son el tipo de anotación más estructurado del visor de
 
 <Steps>
   <Step title="Cambia a la herramienta de resaltado de área">
-    Elige **Area Highlight** en la barra de herramientas de anotación o pulsa `A`.
+    Elige **Resaltado de área** en la barra de herramientas de anotación o pulsa `A`.
   </Step>
 
   <Step title="Dibuja un rectángulo en el PDF">
@@ -225,17 +225,17 @@ Los resaltados de área son el tipo de anotación más estructurado del visor de
   </Step>
 
   <Step title="Confirma">
-    Haz clic en **Confirm** o pulsa `Cmd/Ctrl + Enter` para guardar el resaltado en la capa activa. **Cancel** o `Esc` lo descartan.
+    Haz clic en **Confirmar** o pulsa `Cmd/Ctrl + Enter` para guardar el resaltado en la capa activa. **Cancelar** o `Esc` lo descartan.
   </Step>
 </Steps>
 
-Tras confirmar, Zditor vuelve a **Select** con el nuevo resaltado seleccionado, salvo que **Keep tool active** esté activado. Un resaltado con comentario muestra un pequeño punto en su esquina superior derecha.
+Tras confirmar, Zditor vuelve a **Seleccionar** con el nuevo resaltado seleccionado, salvo que **Mantener la herramienta activa** esté activado. Un resaltado con comentario muestra un pequeño punto en su esquina superior derecha.
 
 ### Editar un resaltado de área
 
 #### Con la herramienta de selección
 
-Haz clic en un resaltado para ver su tarjeta, con su título y su comentario. Haz clic en **Edit Annotation** (el lápiz) o en el texto de la tarjeta para abrir el editor, o en **Delete Annotation** (la papelera) para eliminar el resaltado. También se abre la barra lateral de capas, con el resaltado marcado en su lista de anotaciones.
+Haz clic en un resaltado para ver su tarjeta, con su título y su comentario. Haz clic en **Editar anotación** (el lápiz) o en el texto de la tarjeta para abrir el editor, o en **Eliminar anotación** (la papelera) para eliminar el resaltado. También se abre la barra lateral de capas, con el resaltado marcado en su lista de anotaciones.
 
 #### Con la herramienta de resaltado de área
 
@@ -244,8 +244,8 @@ Haz clic en un resaltado existente para abrir directamente su editor.
 #### En el editor
 
 - Un color nuevo se aplica al instante
-- Después de cambiar el título o el comentario, haz clic en **Save** o pulsa `Cmd/Ctrl + Enter`
-- **Close** o `Esc` cierran el editor sin guardar el título ni el comentario
+- Después de cambiar el título o el comentario, haz clic en **Guardar** o pulsa `Cmd/Ctrl + Enter`
+- **Cerrar** o `Esc` cierran el editor sin guardar el título ni el comentario
 - La papelera elimina el resaltado
 
 ### Mover un resaltado de área y cambiar su tamaño
@@ -264,18 +264,18 @@ Así puedes ajustar el tamaño con precisión en lugar de eliminar el resaltado 
 
 Puedes quitar un resaltado:
 
-- Haciendo clic en **Delete Annotation** en su tarjeta
+- Haciendo clic en **Eliminar anotación** en su tarjeta
 - Haciendo clic en la papelera de su editor
-- Haciendo clic en **Delete Annotation** junto a él, en la lista de anotaciones de la barra lateral de capas
+- Haciendo clic en **Eliminar anotación** junto a él, en la lista de anotaciones de la barra lateral de capas
 - Haciendo clic con el botón derecho sobre él mientras la herramienta de resaltado de área está activa
 
 Al deshacer, el resaltado eliminado vuelve.
 
 ### Miniaturas de los resaltados
 
-Al guardar un resaltado de área, Zditor captura una imagen de la región y la guarda en la ubicación elegida en **Settings → Editor → PDF Editor → Highlight thumbnails**. La misma opción está disponible en **Settings → Integrations → Image hosting & uploads**. La ubicación puede ser una carpeta local o un almacenamiento compatible con S3, WebDAV o GitHub que hayas configurado.
+Al guardar un resaltado de área, Zditor captura una imagen de la región y la guarda en la ubicación elegida en **Ajustes → Editor → Editor de PDF → Miniaturas de resaltados**. La misma opción está disponible en **Ajustes → Integraciones → Imágenes y subidas**. La ubicación puede ser una carpeta local o un almacenamiento compatible con S3, WebDAV o GitHub que hayas configurado.
 
-Si a un resaltado le falta la miniatura, pasa el puntero sobre él en la lista de anotaciones de la barra lateral de capas y haz clic en **Regenerate missing thumbnails**.
+Si a un resaltado le falta la miniatura, pasa el puntero sobre él en la lista de anotaciones de la barra lateral de capas y haz clic en **Volver a generar las miniaturas que faltan**.
 
 ## Citar tarjetas PDF en Markdown
 
@@ -285,6 +285,8 @@ Cuando escribes `@` en un documento Markdown, Zditor abre una lista de referenci
 
 - Los archivos Markdown de tu espacio de trabajo
 - Los PDF que has anotado
+
+Cada archivo de la lista muestra la carpeta en la que está, y la lista busca archivos nuevos y renombrados cada vez que se abre.
 
 Al elegir un PDF con resaltados de área, Zditor abre un menú de segundo nivel con dos tipos de entradas:
 
@@ -323,13 +325,13 @@ Una tarjeta PDF muestra el título del resaltado, si lo tiene, y el nombre del a
 
 Haz clic en una tarjeta PDF para seleccionarla y abrir su barra de herramientas. La barra conecta lo que escribes con el PDF original:
 
-- **ASK AI**: abre la tarjeta en el agente, junto con la página, el título y el comentario del resaltado
+- **Preguntar a la IA**: abre la tarjeta en el agente, junto con la página, el título y el comentario del resaltado
 - **El nombre del archivo PDF**: abre el PDF, se desplaza hasta el resaltado y lo selecciona
-- **Open with Default App**, **Open Containing Folder** y **Copy File Path**: actúan sobre el archivo PDF (aplicación de escritorio)
+- **Abrir con la aplicación predeterminada**, **Mostrar en la carpeta** y **Copiar ruta del archivo**: actúan sobre el archivo PDF (aplicación de escritorio)
 - El número de página del resaltado
-- **Edit Title**: cambia el título que muestra esta tarjeta en la nota
-- **Refresh**: vuelve a cargar los detalles y la miniatura del resaltado
-- **More Options**: muestra la página, el título, el comentario y la miniatura del resaltado. Haz clic en la miniatura para verla a tamaño completo.
+- **Editar título**: cambia el título que muestra esta tarjeta en la nota
+- **Actualizar**: vuelve a cargar los detalles y la miniatura del resaltado
+- **Más opciones**: muestra la página, el título, el comentario y la miniatura del resaltado. Haz clic en la miniatura para verla a tamaño completo.
 
 Por tanto, una tarjeta PDF no es solo una referencia estática. Puedes escribir a partir de la nota resumida en Markdown y volver al PDF de origen siempre que necesites comprobar el contexto original.
 
@@ -345,23 +347,36 @@ Este patrón es útil para:
 
 ## Gestión de capas
 
-Las capas son una de las principales herramientas para organizar las anotaciones en PDF. Haz clic en **Layers** en la barra de título para abrirlas en la barra lateral. Todos los PDF empiezan con una capa **Default Layer**.
+Las capas son una de las principales herramientas para organizar las anotaciones en PDF. Haz clic en **Capas** en la barra de título para abrirlas en la barra lateral. Todos los PDF empiezan con una **Capa predeterminada**, cuyo nombre se muestra en el idioma de la aplicación hasta que lo cambias.
+
+### La lista de capas
+
+Cada capa tiene una fila, que muestra:
+
+- Una marca de verificación si es la capa activa
+- El nombre de la capa
+- Al final de la fila, cuántos elementos hay dibujados en la capa, contando trazos y resaltados de área. En una capa oculta aparece ahí, en su lugar, un ojo tachado, y su nombre se muestra atenuado.
+
+Cuando pasas el puntero sobre una fila, o llegas a ella con el teclado, el recuento deja paso a los botones de la fila: **Eliminar capa** (la papelera), **Renombrar capa** (el lápiz) y **Ocultar capa** o **Mostrar capa** (el ojo). **Eliminar capa** aparece un momento después que el puntero, así que un clic rápido en una fila solo elige la capa.
+
+La lista de capas tiene su propio desplazamiento. Cuando el PDF tiene resaltados de área, ocupa como máximo la mitad de la barra lateral y deja sitio para la lista **Anotaciones**, debajo.
 
 ### Acciones disponibles con las capas
 
 La barra lateral de capas permite:
 
-- Hacer clic en **Add Layer** (el signo más) para crear una capa, que pasa a ser la capa activa
+- Hacer clic en **Añadir capa** (el signo más) para crear una capa, que pasa a ser la capa activa
 - Hacer clic en una capa para activarla. Al hacer clic en una capa oculta, también vuelve a mostrarse.
-- Hacer doble clic en el nombre de una capa para renombrarla. `Enter` confirma y `Esc` cancela.
-- Pasar el puntero sobre una capa y hacer clic en el ojo para ocultarla o mostrarla
-- Pasar el puntero sobre una capa y hacer clic en la papelera para eliminarla. La última capa que queda no se puede eliminar.
+- Renombrar una capa haciendo doble clic en su nombre, haciendo clic en **Renombrar capa** o pulsando `F2` sobre un nombre que tenga el foco. `Enter` confirma, `Esc` cancela y hacer clic en otro sitio conserva el nombre nuevo.
+- Moverse entre los nombres de las capas con `↑` y `↓`
+- Hacer clic en el ojo para ocultar o mostrar una capa
+- Hacer clic en **Eliminar capa** para eliminar una capa. La última capa que queda no se puede eliminar, así que su fila no tiene botón de eliminar.
 
 <Warning>
   Al eliminar una capa, también se eliminan los trazos y los resaltados de área guardados en ella. Deshacer los recupera mientras el PDF siga abierto.
 </Warning>
 
-Debajo de las capas, la lista **Annotations** muestra todos los resaltados de área con su página, capa, título y comentario. Haz clic en uno para saltar a su página.
+Debajo de las capas, la lista **Anotaciones** muestra todos los resaltados de área con su página, capa, título y comentario. Haz clic en uno para saltar a su página. Pasa el puntero sobre un resaltado para mostrar **Volver a generar las miniaturas que faltan** (solo cuando le falta la miniatura) y **Eliminar anotación**.
 
 ### Qué significa la capa activa
 
@@ -370,9 +385,9 @@ La capa activa determina:
 - Dónde se crean los trazos nuevos
 - Dónde se crean los resaltados de área nuevos
 - Adónde van los trazos pegados
-- Qué trazos elimina **Clear Page**
+- Qué trazos elimina **Borrar anotaciones de la página**
 
-La goma de borrar, el lazo y la herramienta de selección funcionan en todas las capas visibles. Si ocultas la capa activa, la primera capa visible pasa a ser la activa.
+La goma de borrar, el lazo y la herramienta de selección funcionan en todas las capas visibles. Si ocultas la capa activa, la primera capa visible pasa a ser la activa. Si todas las capas están ocultas, al empezar a dibujar vuelve a mostrarse la capa activa.
 
 ### Visibilidad de las capas
 
@@ -394,11 +409,11 @@ Después de seleccionar trazos con la herramienta de selección o con el lazo, Z
 
 Acciones disponibles:
 
-- **Delete**
-- **Copy**
-- **Cut**
-- **Paste**, que aparece después de copiar o cortar. Añade los trazos copiados a esta página, ligeramente desplazados, en la capa activa.
-- **Move to Layer**, que aparece cuando el PDF tiene más de una capa
+- **Eliminar**
+- **Copiar**
+- **Cortar**
+- **Pegar**, que aparece después de copiar o cortar. Añade los trazos copiados a esta página, ligeramente desplazados, en la capa activa.
+- **Mover a la capa**, que aparece cuando el PDF tiene más de una capa
 
 También puedes arrastrar dentro de la selección para mover los trazos seleccionados en grupo.
 
@@ -417,32 +432,32 @@ para eliminarlos.
 
 ### Deshacer y rehacer
 
-**Undo** y **Redo** están en la barra de título. Recorren todos los cambios en las anotaciones del PDF, en todas las páginas y capas:
+**Deshacer** y **Rehacer** están en la barra de título. Recorren todos los cambios en las anotaciones del PDF, en todas las páginas y capas:
 
 - Dibujar, borrar, mover, pegar y eliminar trazos, y moverlos a otra capa
 - Crear, editar, mover, redimensionar y eliminar resaltados de área
 - Añadir, renombrar, ocultar, mostrar y eliminar capas
-- **Clear Page**
+- **Borrar anotaciones de la página**
 - Los cambios que hace el agente mientras el PDF está abierto
 
 El historial dura mientras el PDF siga abierto. Cuando vuelves a abrir el PDF, el historial empieza de cero.
 
 ### Borrar la página actual
 
-**Clear Page** (la papelera de la barra de título, o en **More** cuando la pestaña es estrecha) elimina todos los trazos de:
+**Borrar anotaciones de la página** (la papelera de la barra de título, o en **Más** cuando la pestaña es estrecha) elimina todos los trazos de:
 
 - La página actual, la que indica el número de página de abajo a la izquierda
 - La capa activa
 
 <Warning>
-  **Clear Page** solo afecta a los trazos. Los resaltados de área y los trazos de otras capas se mantienen. Deshacer recupera los trazos borrados.
+  **Borrar anotaciones de la página** solo afecta a los trazos. Los resaltados de área y los trazos de otras capas se mantienen. Deshacer recupera los trazos borrados.
 </Warning>
 
 ## Marcadores, búsqueda y navegación
 
 ### Marcadores del PDF
 
-Si el PDF incluye su propio esquema o marcadores, haz clic en **Bookmarks** en la barra de título para mostrarlos en la barra lateral.
+Si el PDF incluye su propio esquema o marcadores, haz clic en **Marcadores** en la barra de título para mostrarlos en la barra lateral.
 
 Puedes:
 
@@ -450,11 +465,11 @@ Puedes:
 - Hacer clic en un marcador para saltar a su página, que aparece junto a su título
 - Ver reflejada en la barra lateral la página actual: su marcador aparece resaltado
 
-Un PDF sin esquema muestra **No bookmarks**.
+Un PDF sin esquema muestra **Sin marcadores**.
 
 ### Buscar en el texto y en los comentarios de las anotaciones
 
-Haz clic en **Search** en la barra de título o pulsa `Cmd/Ctrl + F`. El campo de búsqueda ocupa el lugar de los botones de la barra de título, y los resultados se abren en la barra lateral.
+Haz clic en **Buscar** en la barra de título o pulsa `Cmd/Ctrl + F`. El campo de búsqueda ocupa el lugar de los botones de la barra de título, y los resultados se abren en la barra lateral.
 
 La búsqueda en PDF no se limita al texto del documento. También busca en los comentarios de los resaltados de área.
 
@@ -483,7 +498,7 @@ Hay dos tipos de resultados:
 
 El visor de PDF permite:
 
-- Usar **Zoom In** y **Zoom Out**, abajo a la izquierda
+- Usar **Ampliar** y **Reducir**, abajo a la izquierda
 - Hacer clic en el porcentaje de zoom para ajustar la página al ancho del visor
 - Pellizcar en el trackpad de un Mac
 - Mantener pulsado `Ctrl` y desplazarte
@@ -492,7 +507,7 @@ El visor de PDF permite:
 
 ### Imprimir
 
-**Print**, en la barra de título, imprime todas las páginas del PDF con las anotaciones de las capas visibles. Las capas ocultas no se imprimen.
+**Imprimir**, en la barra de título, imprime todas las páginas del PDF con las anotaciones de las capas visibles. Las capas ocultas no se imprimen.
 
 ### Modo oscuro
 
@@ -502,9 +517,49 @@ Cuando Zditor usa una apariencia oscura, las páginas del PDF se invierten para 
   La inversión solo se aplica a las páginas del PDF. Las anotaciones se dibujan en una capa aparte, por encima, y conservan sus colores.
 </Tip>
 
+## En iPhone, iPad y Android
+
+En iPhone, iPad y Android, los PDF usan el mismo archivo de anotaciones y las mismas herramientas, capas y resaltados de área que en la aplicación de escritorio. Los controles están en las barras de herramientas, los menús y las hojas del propio sistema.
+
+### Barra de herramientas
+
+En un teléfono, la barra de herramientas inferior tiene los controles de anotación en un extremo y los controles de página en el otro:
+
+| Control | Qué hace |
+| --- | --- |
+| **Herramientas** | Muestra la herramienta actual y abre un menú con **Desplazar**, **Seleccionar**, **Lazo**, **Láser**, **Lápiz**, **Resaltador**, **Resaltado de área**, **Goma de borrar**, **Línea** y **Rectángulo** |
+| **Modo lápiz** | Hace que solo un lápiz óptico pueda dibujar |
+| **Ajustes del pincel** | Abre la paleta de dibujo |
+| **Deshacer** | Deshace el último cambio |
+| El contador de páginas, como `3 / 12` | Abre **Ir a la página**: escribe un número de página y toca **Ir** |
+
+El menú **Más** de la cabecera contiene **Rehacer** (cuando hay algo que rehacer), **Zoom** con el porcentaje actual (**Ampliar**, **Reducir** y **Ajustar al ancho**), **Buscar…**, **Marcadores** (cuando el PDF tiene esquema), **Capas**, **Mantener la herramienta activa**, **Actualizar** (para volver a cargar el PDF) y **Borrar anotaciones de la página**.
+
+En iPad, **Herramientas**, **Modo lápiz**, **Ajustes del pincel**, **Deshacer**, el contador de páginas y **Ajustar al ancho** están en la cabecera, junto a **Más**.
+
+### Dibujo
+
+**Ajustes del pincel** abre la paleta de dibujo con el lápiz, el resaltador, la goma de borrar, el lazo, el color y el grosor, y cambia al lápiz si hay activa otra clase de herramienta. El menú de la paleta también tiene **Deshacer**, **Dibujar con el dedo**, **Ajustes avanzados del trazo** y **Ocultar herramientas de dibujo**.
+
+**Ajustes avanzados del trazo** abre un panel con **Modo lápiz**, **Color**, **Grosor**, los **Parámetros del trazo**, **Extremo inicial**, **Extremo final** y **Restablecer**. Los cambios se aplican a medida que los haces, así que puedes probar colores y grosores con el panel abierto.
+
+Con **Modo lápiz** activado, solo dibuja un lápiz óptico, como el Apple Pencil, y se ignoran los toques de la palma. **Dibujar con el dedo** es el interruptor opuesto: mientras está activado, **Modo lápiz** está desactivado y también dibujas con el dedo.
+
+### Capas, marcadores y búsqueda
+
+- **Capas** abre una hoja con una fila por capa. Como en el escritorio, una fila muestra una marca de verificación en la capa activa, el nombre y cuántos elementos hay dibujados en ella. Toca una fila para activar esa capa, o el ojo del final para ocultarla o mostrarla; una capa oculta aparece atenuada y con el ojo tachado. El menú de cada fila tiene **Ocultar capa** o **Mostrar capa**, **Renombrar capa** y **Eliminar capa**, y **Añadir capa** está en la parte superior de la hoja. Debajo de las capas, **Anotaciones** muestra los resaltados de área: toca uno para seleccionarlo e ir a su página, o usa su menú para **Volver a generar las miniaturas que faltan** y **Eliminar anotación**.
+- **Marcadores** muestra el esquema del PDF, con la entrada de la página actual resaltada. Toca una entrada para ir a su página.
+- **Buscar…** abre un campo de búsqueda con el número de resultados y botones para el resultado anterior y el siguiente, y muestra una lista de las coincidencias. En iPhone, el campo de búsqueda y las páginas quedan debajo de la cabecera.
+
+### Seleccionar anotaciones
+
+Con **Seleccionar**, toca un resaltado de área para mostrar una pequeña barra de herramientas con su título (o **Editar anotación**), **Eliminar anotación** y **Cerrar**. Toca el título para abrir el editor, cambia el título, el comentario o el color, y toca **Guardar**. Después de dibujar un resaltado de área nuevo, se abre el mismo editor con **Confirmar** y **Cancelar**.
+
+Los trazos seleccionados tienen una barra de herramientas con las mismas acciones que en el escritorio: **Eliminar**, **Copiar**, **Cortar**, **Pegar** y **Mover a la capa**.
+
 ## Trabajar con el agente
 
-El agente integrado, Native Agent, puede trabajar con cualquier PDF de tu espacio de trabajo, esté o no abierto en una pestaña. Puedes pedirle que:
+El agente integrado puede trabajar con cualquier PDF de tu espacio de trabajo, esté o no abierto en una pestaña. Puedes pedirle que:
 
 - Lea un PDF página a página, junto con su esquema y tus resaltados existentes
 - Encuentre un pasaje
@@ -515,12 +570,12 @@ El agente integrado, Native Agent, puede trabajar con cualquier PDF de tu espaci
 Qué esperar:
 
 - Las anotaciones nuevas van a una capa llamada **Agent**, salvo que le pidas que use una de tus capas, así que puedes ocultar o eliminar su trabajo de una sola vez
-- Si el PDF está abierto, los cambios del agente aparecen al instante, y **Undo** deshace cada lote de cambios de una sola vez
+- Si el PDF está abierto, los cambios del agente aparecen al instante, y **Deshacer** deshace cada lote de cambios de una sola vez
 - Por cada resaltado que crea, el agente obtiene un enlace de tarjeta PDF ya preparado, para poder citar el resaltado en una nota Markdown
-- Las miniaturas de los resaltados del agente se generan mientras el PDF está abierto. Para los resaltados que creó con el PDF cerrado, abre el PDF y usa **Regenerate missing thumbnails** en la lista de anotaciones.
-- Leer, buscar y examinar páginas no requiere aprobación. Añadir, cambiar o eliminar anotaciones depende del **Permission mode** del agente.
+- Las miniaturas de los resaltados del agente se generan mientras el PDF está abierto. Para los resaltados que creó con el PDF cerrado, abre el PDF y usa **Volver a generar las miniaturas que faltan** en la lista de anotaciones.
+- Leer, buscar y examinar páginas no requiere aprobación. Añadir, cambiar o eliminar anotaciones depende del **Modo de permisos** del agente.
 
-Para conectar el agente a un servicio de IA, abre **Settings → AI → Agents**.
+Para conectar el agente a un servicio de IA, abre **Ajustes → IA → LLM**.
 
 ## Notas sobre el rendimiento
 
@@ -530,6 +585,8 @@ La lista de páginas solo renderiza las páginas cercanas al área visible:
 - Las demás páginas se sustituyen por espacios reservados que conservan la altura de desplazamiento
 
 Así se reduce el coste de renderizado, sobre todo con PDF largos, niveles de zoom altos y pantallas de alta resolución.
+
+Cuando una pestaña de PDF está en segundo plano, Zditor libera sus páginas renderizadas para ahorrar memoria. Al volver a la pestaña, las páginas se vuelven a dibujar en la misma posición de lectura, las mismas anotaciones siguen seleccionadas y una búsqueda abierta sigue en el resultado que estabas viendo.
 
 La primera búsqueda en un PDF lee el texto de todas las páginas, así que puede tardar un momento en un documento largo. Las búsquedas posteriores en el mismo PDF reutilizan ese texto.
 
@@ -541,7 +598,7 @@ La primera búsqueda en un PDF lee el texto de todas las páginas, así que pued
   </Accordion>
 
   <Accordion title="¿Por qué faltan algunas anotaciones?" icon="question">
-    Comprueba primero si su capa está oculta en la barra lateral de capas. Una capa oculta conserva sus datos, y sus resaltados de área siguen apareciendo en la lista de anotaciones. Recuerda también que la capa activa solo decide adónde van las anotaciones nuevas; los datos de las demás capas siguen ahí.
+    Comprueba primero si su capa está oculta en la barra lateral de capas: la fila de una capa oculta muestra un ojo tachado. Una capa oculta conserva sus datos, y sus resaltados de área siguen apareciendo en la lista de anotaciones. Recuerda también que la capa activa solo decide adónde van las anotaciones nuevas; los datos de las demás capas siguen ahí.
   </Accordion>
 
   <Accordion title="¿Por qué la búsqueda no encuentra mis anotaciones manuscritas?" icon="question">
@@ -549,11 +606,11 @@ La primera búsqueda en un PDF lee el texto de todas las páginas, así que pued
   </Accordion>
 
   <Accordion title="¿Y si no se generó una miniatura?" icon="question">
-    Abre el PDF, abre la barra lateral de capas, pasa el puntero sobre el resaltado en la lista de anotaciones y haz clic en **Regenerate missing thumbnails**. Si sigue fallando, comprueba la ubicación de almacenamiento en **Settings → Editor → PDF Editor → Highlight thumbnails**.
+    Abre el PDF, abre la barra lateral de capas, pasa el puntero sobre el resaltado en la lista de anotaciones y haz clic en **Volver a generar las miniaturas que faltan**. Si sigue fallando, comprueba la ubicación de almacenamiento en **Ajustes → Editor → Editor de PDF → Miniaturas de resaltados**.
   </Accordion>
 
   <Accordion title="¿Qué ocurre al eliminar una capa?" icon="question">
-    Al eliminar una capa, se eliminan los trazos y los resaltados de área guardados en ella. Deshacer los recupera mientras el PDF siga abierto. Para conservar algunos trazos, muévelos antes a otra capa con **Move to Layer**; los resaltados de área no se pueden mover entre capas.
+    Al eliminar una capa, se eliminan los trazos y los resaltados de área guardados en ella. Deshacer los recupera mientras el PDF siga abierto. Para conservar algunos trazos, muévelos antes a otra capa con **Mover a la capa**; los resaltados de área no se pueden mover entre capas.
   </Accordion>
 
   <Accordion title="¿Puedo deshacer cambios después de cerrar el PDF?" icon="question">

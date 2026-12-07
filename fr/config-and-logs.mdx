@@ -20,12 +20,21 @@ Zditor conserve ses paramètres et ses autres données d’application dans un d
 | Windows | `%APPDATA%\com.zditor.ai` | `%LOCALAPPDATA%\com.zditor.ai\logs` |
 | Linux | `~/.local/share/com.zditor.ai` | `~/.local/share/com.zditor.ai/logs` |
 
-Le dossier de configuration contient vos paramètres, la configuration des modèles de l’agent, les compétences que vous ajoutez pour tous les espaces de travail, les conversations de l’agent et les informations des connexions enregistrées, y compris leurs mots de passe, clés et jetons.
+Le dossier de configuration contient :
 
-Le journal en cours s’appelle `zditor.log`. Lorsqu’il devient trop volumineux, Zditor en commence un nouveau et renomme l’ancien fichier en `zditor_` suivi de la date et de l’heure. Zditor supprime ces anciens fichiers journaux dès qu’ils ont plus de 30 jours.
+- vos paramètres
+- les fournisseurs LLM, de conversation vocale et de génération d’images de l’agent, y compris leurs clés d’API, ainsi que vos serveurs MCP
+- les compétences que vous ajoutez pour tous les espaces de travail
+- les conversations de l’agent et leurs pièces jointes
+- les instantanés de récupération et l’historique des documents
+- les copies locales des espaces de travail distants, ainsi que les polices que vous importez
+- votre connexion à Zditor
+- les informations des connexions enregistrées, y compris leurs mots de passe, clés et jetons
+
+Le journal en cours s’appelle `zditor.log`. Lorsqu’il atteint environ 40 Ko, Zditor en commence un nouveau et renomme l’ancien fichier en `zditor_` suivi de la date et de l’heure. Au démarrage, Zditor supprime les anciens fichiers journaux qui ont plus de 30 jours.
 
 <Tip>
-  Pour ouvrir rapidement le journal en cours, cliquez sur l’icône de Zditor dans la barre des menus (macOS) ou dans la zone de notification (Windows et Linux), puis choisissez **Open log file**.
+  Pour ouvrir rapidement le journal en cours, cliquez sur l’icône de Zditor dans la barre des menus (macOS) ou dans la zone de notification (Windows et Linux), puis choisissez **Ouvrir le fichier journal**.
 </Tip>
 
 ## Ouvrir rapidement les dossiers
@@ -60,13 +69,17 @@ Le journal en cours s’appelle `zditor.log`. Lorsqu’il devient trop volumineu
 
 ## Conseils de sauvegarde
 
-1. Quittez complètement Zditor avant de copier le dossier de configuration, pour éviter les conflits d’écriture. Fermer la fenêtre peut laisser Zditor tourner en arrière-plan ; choisissez **Quit zditor** dans le menu de son icône, dans la barre des menus ou la zone de notification.
+1. Quittez complètement Zditor avant de copier le dossier de configuration, pour éviter les conflits d’écriture. Fermer la dernière fenêtre laisse Zditor tourner en arrière-plan, sauf si **Quitter à la fermeture de la dernière fenêtre** est activé dans **Réglages → Personnel → Général** ; choisissez **Quitter zditor** dans le menu de son icône, dans la barre des menus ou la zone de notification.
 2. Les journaux servent surtout au dépannage et n’ont généralement pas besoin d’être sauvegardés intégralement sur le long terme.
 3. Sauvegardez le dossier de configuration avant une mise à jour ou une réinstallation.
-4. Gardez pour vous les copies du dossier de configuration, car il contient les identifiants de vos connexions enregistrées. Pour signaler un problème, envoyez les fichiers journaux plutôt que le dossier de configuration.
+4. Gardez pour vous les copies du dossier de configuration, car il contient vos conversations, vos clés d’API et les identifiants de vos connexions enregistrées. Pour signaler un problème, envoyez les fichiers journaux plutôt que le dossier de configuration.
 
 <Tip>
-  Pour voir l’espace occupé par les données d’application de Zditor et vider les caches, ouvrez **Settings → Personal → Storage & data** dans l’application de bureau.
+  Avec un abonnement Plus ou Pro, **Réglages → Personnel → Synchronisation** effectue des sauvegardes chiffrées de vos données, y compris les conversations de l’agent lorsque **Conversations de l’agent** est sélectionné.
+</Tip>
+
+<Tip>
+  Pour voir l’espace occupé par les données d’application de Zditor et vider les caches, ouvrez **Réglages → Personnel → Stockage et données** (**Stockage** sur iPhone, iPad et Android).
 </Tip>
 
 ## Questions fréquentes
@@ -88,6 +101,6 @@ echo $XDG_DATA_HOME
 
 Si la sortie est vide, Zditor utilise `~/.local/share`. Sous macOS et Windows, aucune variable d’environnement ne modifie ces chemins : utilisez ceux du tableau.
 
-### Pourquoi y a-t-il aussi un dossier dans ~/.config sous Linux ?
+### Pourquoi y a-t-il aussi des dossiers dans ~/.config et ~/.cache sous Linux ?
 
-Zditor enregistre la taille et la position de sa fenêtre dans `~/.config/com.zditor.ai` (ou sous `XDG_CONFIG_HOME` si vous avez défini cette variable). Tout le reste se trouve dans `~/.local/share/com.zditor.ai`.
+Zditor enregistre la taille et la position de sa fenêtre, et si elle est agrandie ou en plein écran, dans `~/.config/com.zditor.ai` (ou sous `XDG_CONFIG_HOME` si vous avez défini cette variable). Il conserve ses caches, comme votre photo de profil, dans `~/.cache/com.zditor.ai` (ou sous `XDG_CACHE_HOME`). Tout le reste se trouve dans `~/.local/share/com.zditor.ai`.

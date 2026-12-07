@@ -4,45 +4,56 @@ description: "Install Zditor, choose where your files live, and start writing."
 icon: "rocket"
 ---
 
-This page takes you from the download to your first note in a few minutes. You don't need an account to write; sign in only for Zditor AI and membership features.
+This page takes you from the download to your first note in a few minutes. You don't need an account to write. Signing in adds Zditor AI, membership, sync and shared pages.
 
 <Steps>
   <Step title="Install Zditor">
-    Download the version for your system from the [download page](https://zditor.com/download).
+    Download the version for your system from the [download page](https://zditor.com/download). For desktop systems, the page offers two builds: **Standard** uses the system web engine for a smaller download, and **CEF** includes Chromium for consistent rendering across systems.
 
     <Tabs>
       <Tab title="macOS">
-        Choose **Apple silicon** for Macs with an M-series chip and **Intel** for older Macs. Open the `.dmg` disk image, drag Zditor into your Applications folder, and open it from there.
+        Zditor needs macOS 13 or later. Choose **Apple Silicon** for Macs with an M-series chip and **Intel** for older Macs. Open the `.dmg` disk image, drag Zditor into your Applications folder, and open it from there.
       </Tab>
 
       <Tab title="Windows">
-        Run the `.exe` setup program. The `.msi` package is meant for managed installs.
+        Zditor runs on 64-bit Windows. Run the `.exe` setup program. The `.msi` package is meant for managed installs.
       </Tab>
 
       <Tab title="Linux">
-        Make the AppImage executable with `chmod +x` and run it, or install the `.deb` or `.rpm` package with your package manager.
+        Zditor runs on x86-64 Linux. Make the AppImage executable with `chmod +x` and run it, or install the `.deb` or `.rpm` package with your package manager.
+      </Tab>
+
+      <Tab title="iPhone and iPad">
+        Zditor needs iOS or iPadOS 16 or later. Install it from the App Store, or join the beta on TestFlight. Zditor is not listed on the App Store in some regions, including mainland China and France.
+      </Tab>
+
+      <Tab title="Android">
+        Zditor needs Android 7 or later on an ARM64 device. Click **Download APK**, then open the file on your phone or tablet to install it.
       </Tab>
     </Tabs>
   </Step>
 
   <Step title="Go through the setup">
-    The first time Zditor opens, a short setup walks you through four steps:
+    The first time Zditor opens, a short setup walks you through these steps:
 
-    - **Welcome**: click **Set up Zditor**.
-    - **Interface**: choose a comfortable **Interface size**.
-    - **Workspace**: choose where your work lives, as described in the next step.
-    - **Agent**: connect the AI service the built-in agent uses, or click **Skip and finish** to do it later.
+    1. On the welcome screen, click **Begin**.
+    2. Under **Choose your language**, pick one of the 16 built-in interface languages. It applies at once.
+    3. Under **Sign in to Zditor**, sign in to your Zditor account, or click **Continue without an account**.
+    4. On desktop, choose a comfortable **Interface size**.
+    5. Choose where your work lives, as described in the next step.
 
-    You can change all of this later. To see the setup again, click **Restart tour** in **Settings → Personal → General**.
+    You can change all of this later. The **Language** setting is in **Settings → Personal → General**. To see the setup again, click **Restart tour** on the same page.
   </Step>
 
   <Step title="Choose a workspace">
     A workspace is the folder Zditor works in. Its files appear in the sidebar, and Zditor keeps them in their original format.
 
-    - **Local folder**: click **Choose folder** and pick a folder on your computer.
-    - **S3**, **WebDAV**, or **SSH**: enter the connection details to work on files stored elsewhere.
+    - **Local folder**: click **Choose folder** and pick a folder on your computer. On iPhone, iPad and Android, you name your first workspace instead, and Zditor creates its folder at `Documents/Zditor/workspaces/<name>`.
+    - **S3**, **WebDAV**, or **SSH**: enter the connection details to work on files stored elsewhere. For SSH, click **Test connection** before you continue.
 
-    Later, the workspace menu at the top of the **Files** panel switches between workspaces, and an empty Agent tab offers **Open Workspace** and **New Workspace**. Remote connections, including Git repositories, are managed in **Settings → Integrations → Connections**. See [the file tree guide](/en/file-tree) for more.
+    On desktop, click **Finish setup** when you are done. On iPhone, iPad and Android, tap **Configure** to enter the workspace's details. **Skip and finish** closes the setup without a workspace, so you can choose one later.
+
+    Later, the workspace menu at the top of the **Files** panel switches between workspaces, and on desktop an empty Agent tab offers **Open Workspace** and **New Workspace**. Remote connections, including Git repositories, are managed in **Settings → Integrations → Connections**. See [the file tree guide](/en/file-tree) for more.
   </Step>
 
   <Step title="Write your first note">
@@ -52,12 +63,12 @@ This page takes you from the download to your first note in a few minutes. You d
   </Step>
 
   <Step title="Connect the agent (optional)">
-    The built-in agent needs an AI service. Open **Settings → AI → Agents** and set **AI service** to one of:
+    The built-in agent needs a model. Open **Settings → AI → LLM** and set up one of the entries under **Providers**:
 
-    - **Zditor**: sign in to your Zditor account. This needs Pro or free AI tokens on your account.
-    - **Custom provider**: choose the **API protocol** (OpenAI Responses or Claude Messages), enter the **Base URL** and **API key**, click **Fetch models**, enable a model, and click **Save**.
+    - **Zditor AI**: click **Edit**, then **Sign in** with your Zditor account. This needs Pro or free AI tokens on your account, and no API key.
+    - **Your own provider**: click **Add provider**. Enter a **Name**, choose the **API protocol** (**OpenAI Responses** or **Claude Messages (Anthropic)**), and enter the **Base URL** and **API key**. Then click **Fetch models** under **Model and generation**, open a model from the list, and turn on its **Enable** switch.
 
-    Then click **+** in the tab bar to open an Agent tab and send a message. See the [Agent Guide](/en/agent-guide) for the details.
+    These settings save automatically. Then click **+** in the tab bar to open an Agent tab and send a message. See the [Agent Guide](/en/agent-guide) for the details.
   </Step>
 </Steps>
 

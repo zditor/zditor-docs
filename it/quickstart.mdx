@@ -4,60 +4,71 @@ description: "Installa Zditor, scegli dove tenere i tuoi file e inizia a scriver
 icon: "rocket"
 ---
 
-Questa pagina ti accompagna dal download alla tua prima nota in pochi minuti. Per scrivere non serve un account: accedi solo per Zditor AI e per le funzioni dell’abbonamento.
+Questa pagina ti accompagna dal download alla tua prima nota in pochi minuti. Per scrivere non serve un account. Con l’accesso si aggiungono Zditor AI, l’abbonamento, la sincronizzazione e le pagine condivise.
 
 <Steps>
   <Step title="Installa Zditor">
-    Scarica la versione per il tuo sistema dalla [pagina di download](https://zditor.com/download).
+    Scarica la versione per il tuo sistema dalla [pagina di download](https://zditor.com/download). Per i sistemi desktop la pagina offre due build: **Standard** usa il motore web del sistema e ha un download più leggero, mentre **CEF** include Chromium per una visualizzazione uniforme su tutti i sistemi.
 
     <Tabs>
       <Tab title="macOS">
-        Scegli **Apple silicon** per i Mac con chip della serie M e **Intel** per i Mac meno recenti. Apri l’immagine disco `.dmg`, trascina Zditor nella cartella Applicazioni e aprilo da lì.
+        Zditor richiede macOS 13 o versioni successive. Scegli **Apple Silicon** per i Mac con chip della serie M e **Intel** per i Mac meno recenti. Apri l’immagine disco `.dmg`, trascina Zditor nella cartella Applicazioni e aprilo da lì.
       </Tab>
 
       <Tab title="Windows">
-        Esegui il programma di installazione `.exe`. Il pacchetto `.msi` è pensato per le installazioni gestite.
+        Zditor funziona su Windows a 64 bit. Esegui il programma di installazione `.exe`. Il pacchetto `.msi` è pensato per le installazioni gestite.
       </Tab>
 
       <Tab title="Linux">
-        Rendi eseguibile l’AppImage con `chmod +x` ed eseguila, oppure installa il pacchetto `.deb` o `.rpm` con il tuo gestore di pacchetti.
+        Zditor funziona su Linux x86-64. Rendi eseguibile l’AppImage con `chmod +x` ed eseguila, oppure installa il pacchetto `.deb` o `.rpm` con il tuo gestore di pacchetti.
+      </Tab>
+
+      <Tab title="iPhone e iPad">
+        Zditor richiede iOS o iPadOS 16 o versioni successive. Installalo dall’App Store oppure partecipa alla beta su TestFlight. In alcune regioni, tra cui la Cina continentale e la Francia, Zditor non è presente sull’App Store.
+      </Tab>
+
+      <Tab title="Android">
+        Zditor richiede Android 7 o versioni successive su un dispositivo ARM64. Fai clic su **Scarica APK**, poi apri il file sul telefono o sul tablet per installarlo.
       </Tab>
     </Tabs>
   </Step>
 
   <Step title="Completa la configurazione iniziale">
-    Al primo avvio di Zditor, una breve configurazione ti guida in quattro passaggi:
+    Al primo avvio di Zditor, una breve configurazione ti guida in questi passaggi:
 
-    - **Welcome**: fai clic su **Set up Zditor**.
-    - **Interface**: scegli in **Interface size** una dimensione comoda per l’interfaccia.
-    - **Workspace**: scegli dove tenere il tuo lavoro, come descritto nel passaggio successivo.
-    - **Agent**: collega il servizio IA usato dall’agente integrato, oppure fai clic su **Skip and finish** per farlo più tardi.
+    1. Nella schermata di benvenuto, fai clic su **Inizia**.
+    2. In **Scegli la tua lingua**, scegli una delle 16 lingue integrate dell’interfaccia. La scelta si applica subito.
+    3. In **Accedi a Zditor**, accedi al tuo account Zditor oppure fai clic su **Continua senza account**.
+    4. Su desktop, scegli in **Dimensione dell’interfaccia** una dimensione comoda.
+    5. Scegli dove tenere il tuo lavoro, come descritto nel passaggio successivo.
 
-    Puoi cambiare tutto in seguito. Per rivedere la configurazione iniziale, fai clic su **Restart tour** in **Settings → Personal → General**.
+    Puoi cambiare tutto in seguito. L’impostazione **Lingua** si trova in **Impostazioni → Personale → Generali**. Per rivedere la configurazione iniziale, fai clic su **Rivedi configurazione iniziale** nella stessa pagina.
   </Step>
 
   <Step title="Scegli uno spazio di lavoro">
     Uno spazio di lavoro è la cartella in cui lavora Zditor. I suoi file compaiono nella barra laterale e Zditor li conserva nel loro formato originale.
 
-    - **Local folder**: fai clic su **Choose folder** e scegli una cartella sul computer.
-    - **S3**, **WebDAV** o **SSH**: inserisci i dati di connessione per lavorare su file archiviati altrove.
+    - **Cartella locale**: fai clic su **Scegli cartella** e scegli una cartella sul computer. Su iPhone, iPad e Android, invece, dai un nome al tuo primo spazio di lavoro e Zditor ne crea la cartella in `Documents/Zditor/workspaces/<nome>`.
+    - **S3**, **WebDAV** o **SSH**: inserisci i dati di connessione per lavorare su file archiviati altrove. Per SSH, fai clic su **Verifica connessione** prima di continuare.
 
-    In seguito potrai passare da uno spazio di lavoro all’altro con il menu degli spazi di lavoro in cima al pannello **Files**, e una scheda Agent vuota offre **Open Workspace** e **New Workspace**. Le connessioni remote, compresi i repository Git, si gestiscono in **Settings → Integrations → Connections**. Per saperne di più, consulta [la guida all’albero dei file](/it/file-tree).
+    Su desktop, quando hai finito, fai clic su **Completa configurazione**. Su iPhone, iPad e Android, tocca **Configura** per inserire i dati dello spazio di lavoro. **Salta e completa** chiude la configurazione senza uno spazio di lavoro, così puoi sceglierne uno in seguito.
+
+    In seguito potrai passare da uno spazio di lavoro all’altro con il menu degli spazi di lavoro in cima al pannello **File**, e su desktop una scheda Agente vuota offre **Apri spazio di lavoro** e **Nuovo spazio di lavoro**. Le connessioni remote, compresi i repository Git, si gestiscono in **Impostazioni → Integrazioni → Connessioni**. Per saperne di più, consulta [la guida all’albero dei file](/it/file-tree).
   </Step>
 
   <Step title="Scrivi la tua prima nota">
-    Fai clic su **New File** in cima all’albero dei file, digita un nome e premi `Enter`. I nuovi file hanno l’estensione `.md`, a meno che tu non cambi quella predefinita.
+    Fai clic su **Nuovo file** in cima all’albero dei file, digita un nome e premi `Enter`. I nuovi file hanno l’estensione `.md`, a meno che tu non cambi quella predefinita.
 
     Poi inizia a scrivere. Il Markdown diventa formattazione mentre digiti: ad esempio, `## ` all’inizio di una riga crea un titolo. Digita `/` all’inizio di una riga per il menu dei comandi, `@` per collegare un altro file e `:` per le emoji. Zditor salva automaticamente le modifiche nel file.
   </Step>
 
   <Step title="Collega l’agente (facoltativo)">
-    L’agente integrato ha bisogno di un servizio IA. Apri **Settings → AI → Agents** e imposta **AI service** su una di queste opzioni:
+    L’agente integrato ha bisogno di un modello. Apri **Impostazioni → IA → LLM** e configura una delle voci in **Provider personalizzati**:
 
-    - **Zditor**: accedi al tuo account Zditor. Serve Pro oppure dei token IA gratuiti sul tuo account.
-    - **Custom provider**: scegli l’**API protocol** (OpenAI Responses o Claude Messages), inserisci **Base URL** e **API key**, fai clic su **Fetch models**, attiva un modello e fai clic su **Save**.
+    - **Zditor AI**: fai clic su **Modifica**, poi su **Accedi** con il tuo account Zditor. Serve Pro oppure dei token IA gratuiti sul tuo account, ma nessuna chiave API.
+    - **Il tuo provider**: fai clic su **Aggiungi provider**. Inserisci un **Nome**, scegli il **Protocollo API** (**OpenAI Responses** o **Claude Messages (Anthropic)**) e inserisci **URL di base** e **Chiave API**. Poi fai clic su **Recupera modelli** in **Modello e generazione**, apri un modello dall’elenco e attiva il suo interruttore **Abilita**.
 
-    Poi fai clic su **+** nella barra delle schede per aprire una scheda Agent e invia un messaggio. Per i dettagli, consulta la [guida all’agente](/it/agent-guide).
+    Queste impostazioni si salvano automaticamente. Poi fai clic su **+** nella barra delle schede per aprire una scheda Agente e invia un messaggio. Per i dettagli, consulta la [guida all’agente](/it/agent-guide).
   </Step>
 </Steps>
 

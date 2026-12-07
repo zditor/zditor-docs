@@ -36,7 +36,7 @@ Zditor supporta la sintassi standard di Markdown per le note a piè di pagina: p
     This paragraph has a footnote[^1], and it can have another one[^2].
     ```
 
-    Quando inserisci `[^1]`, Zditor lo converte in un numero di nota in apice.
+    Quando inserisci `[^1]`, Zditor lo converte in un richiamo di nota in apice, mostrato come `[1]`.
   </Accordion>
 
   <Accordion title="Regole di conversione automatica" icon="sparkles">
@@ -57,13 +57,13 @@ Una nuova nota parte vuota, a meno che la sua etichetta non sia già in uso. Puo
 
 <Steps>
   <Step title="Seleziona un richiamo">
-    Fai clic sul numero di una nota nel documento.
+    Fai clic su un richiamo di nota nel documento, ad esempio `[1]`.
   </Step>
   <Step title="Apri l’editor">
-    La barra degli strumenti mobile mostra l’etichetta, ad esempio `[^1]`, e il contenuto attuale, oppure **No corresponding footnote** se la nota è vuota. Fai clic su **Edit**.
+    La barra degli strumenti mobile mostra l’etichetta, ad esempio `[^1]`, e il contenuto attuale, oppure **Nessuna nota a piè di pagina corrispondente** se la nota è vuota. Fai clic su **Modifica**.
   </Step>
   <Step title="Salva o annulla">
-    Premi `Enter` o fai clic su **Save** per conservare il nuovo contenuto, oppure fai clic su **Cancel**.
+    Premi `Enter` o fai clic su **Salva** per conservare il nuovo contenuto, oppure fai clic su **Annulla**.
   </Step>
 </Steps>
 
@@ -91,7 +91,7 @@ Se fai clic sull’etichetta nella barra degli strumenti, passi alla voce corris
 
 ### Richiami nel testo
 
-Le note compaiono nel testo come richiami in apice. Passando il puntatore su un richiamo, il contenuto attuale della nota compare in un tooltip.
+Le note compaiono nel testo come richiami in apice tra parentesi quadre, ad esempio `[1]`, così i richiami adiacenti come `[1][2]` restano distinti. Passando il puntatore su un richiamo, il contenuto attuale della nota compare in un tooltip.
 
 ### Elenco in fondo
 

@@ -7,7 +7,7 @@ icon: "file-text"
 O Zditor tem um visualizador de PDF integrado para leitura e anotação. Você pode desenhar nas páginas, marcar regiões com destaques de área que têm título e comentário, separar conjuntos de anotações em camadas e citar destaques nas suas notas Markdown. As anotações ficam salvas em um arquivo separado, então o PDF em si nunca muda.
 
 <Frame>
-  <img src="/images/pdf-annotations.webp" alt="Um PDF no Zditor com destaques, a barra de ferramentas de anotação e a barra lateral Layers" style={{ borderRadius: '0.5rem' }} />
+  <img src="/images/pdf-annotations.webp" alt="Um PDF no Zditor com destaques, a barra de ferramentas de anotação e a barra lateral Camadas" style={{ borderRadius: '0.5rem' }} />
 </Frame>
 
 ## Visão geral
@@ -65,44 +65,44 @@ No app para desktop, o visualizador de PDF tem quatro áreas.
 
 A barra de título acima do PDF tem:
 
-- **Undo** e **Redo** à esquerda
-- **Print**, **Search**, **Bookmarks**, **Layers** e **Clear Page** à direita
+- **Desfazer** e **Refazer** à esquerda
+- **Imprimir**, **Buscar**, **Marcadores**, **Camadas** e **Limpar página** à direita
 
-Quando a aba é estreita, **Bookmarks**, **Layers** e **Clear Page** passam para um menu **More**. Durante a busca, o campo de busca ocupa o lugar desses botões.
+Quando a aba é estreita, **Marcadores**, **Camadas** e **Limpar página** passam para um menu **Mais**. Durante a busca, o campo de busca ocupa o lugar desses botões.
 
 ### Barra de ferramentas de anotação
 
 Uma barra de ferramentas arredondada flutua sobre o topo das páginas. Da esquerda para a direita, ela tem:
 
-- **Keep tool active**
+- **Manter ferramenta ativa**
 - As ferramentas de anotação
 - Seis cores
-- O controle deslizante **Width**
-- **Stroke Parameters**
+- O controle deslizante **Largura**
+- **Parâmetros do traço**
 
-Quando a aba é estreita demais para tudo isso, o controle de largura e depois as cores passam para o botão de parâmetros de traço, que então mostra a cor atual e se chama **Brush settings**. Se ainda assim não couber, as ferramentas passam para um menu **More**, começando pelas menos usadas, como **Laser** e **Line**. O menu mostra a letra de atalho de cada ferramenta.
+Quando a aba é estreita demais para tudo isso, o controle de largura e depois as cores passam para o botão de parâmetros do traço, que então mostra a cor atual e se chama **Ajustes do pincel**. Se ainda assim não couber, as ferramentas passam para um menu **Mais**, começando pelas menos usadas, como **Laser** e **Linha**. O menu mostra a letra de atalho de cada ferramenta.
 
 ### Controles de zoom e de página
 
-O canto inferior esquerdo tem **Zoom Out**, a porcentagem de zoom, **Zoom In** e o número da página atual.
+O canto inferior esquerdo tem **Reduzir**, a porcentagem de zoom, **Ampliar** e o número da página atual.
 
 ### Barra lateral esquerda
 
-**Bookmarks**, **Layers** e **Search** abrem uma barra lateral à esquerda das páginas. Ela mostra um destes conteúdos:
+**Marcadores**, **Camadas** e **Buscar** abrem uma barra lateral à esquerda das páginas. Ela mostra um destes conteúdos:
 
 - Os marcadores do PDF
 - As camadas, com a lista de destaques de área
 - Os resultados da busca
 
-Clique de novo em **Bookmarks** ou **Layers** para fechá-la.
+Clique de novo em **Marcadores** ou **Camadas** para fechá-la.
 
 ## Ferramentas de anotação
 
 Escolha uma ferramenta na barra de ferramentas de anotação ou pressione a letra dela.
 
-### Seleção
+### Selecionar
 
-Atalho: `V`. A ferramenta de seleção (**Select**) seleciona e move anotações em vez de desenhar. Um PDF abre com essa ferramenta ativa.
+Atalho: `V`. A ferramenta **Selecionar** seleciona e move anotações em vez de desenhar. Um PDF abre com essa ferramenta ativa.
 
 Com a ferramenta de seleção, você pode:
 
@@ -114,24 +114,24 @@ Clicar em um espaço vazio limpa a seleção.
 
 ### Caneta
 
-Atalho: `P`. A caneta (**Pen**) serve para desenhar à mão livre, incluindo anotações manuscritas, círculos, setas e traçados livres. Escolha uma das seis cores e ajuste a largura em **Width**.
+Atalho: `P`. A caneta serve para desenhar à mão livre, incluindo anotações manuscritas, círculos, setas e traçados livres. Escolha uma das seis cores e ajuste a **Largura**.
 
-**Stroke Parameters** define a forma de cada traço:
+**Parâmetros do traço** define a forma de cada traço:
 
-- **Pressure sensitivity**: varia a largura conforme a pressão da caneta. Não tem efeito com mouse.
-- **Smoothing**: suaviza o contorno de cada traço
-- **Stabilization**: faz a linha seguir a caneta com um leve atraso, para que traços rápidos saiam mais firmes
-- **Taper Start** e **Taper End**: afinam o traço até uma ponta no início ou no fim
-- **Cap Start** e **Cap End**: arredondam o início ou o fim de um traço sem afinamento
-- **Reset**: restaura os parâmetros de traço padrão
+- **Sensibilidade à pressão**: varia a largura conforme a pressão da caneta. Não tem efeito com mouse.
+- **Suavização**: suaviza o contorno de cada traço
+- **Estabilização**: faz a linha seguir a caneta com um leve atraso, para que traços rápidos saiam mais firmes
+- **Afinamento inicial** e **Afinamento final**: afinam o traço até uma ponta no início ou no fim
+- **Ponta inicial** e **Ponta final**: arredondam o início ou o fim de um traço sem afinamento
+- **Redefinir**: restaura os parâmetros de traço padrão
 
 <Tip>
-  A largura e os parâmetros de traço valem para traços novos; os traços existentes mantêm as configurações com que foram desenhados. O Zditor lembra suas escolhas como padrões de desenho, que você também pode definir em **Settings → Editor → PDF Editor**.
+  A largura e os parâmetros do traço valem para traços novos; os traços existentes mantêm as configurações com que foram desenhados. O Zditor lembra suas escolhas como padrões de desenho, que você também pode definir em **Ajustes → Editor → Editor de PDF**.
 </Tip>
 
 ### Marca-texto
 
-Atalho: `M`. O marca-texto (**Highlighter**) também é à mão livre, mas se comporta de forma diferente da caneta:
+Atalho: `M`. O marca-texto também é à mão livre, mas se comporta de forma diferente da caneta:
 
 - É semitransparente, então o texto por baixo continua legível
 - Mistura-se à página como uma caneta fluorescente
@@ -139,29 +139,29 @@ Atalho: `M`. O marca-texto (**Highlighter**) também é à mão livre, mas se co
 
 ### Borracha
 
-Atalho: `E`. Passe a borracha (**Eraser**) sobre os traços que você quer remover.
+Atalho: `E`. Passe a borracha sobre os traços que você quer remover.
 
 - Ela remove por inteiro todos os traços que o trajeto dela toca, incluindo linhas e retângulos
-- O tamanho dela segue a configuração **Width**
+- O tamanho dela segue a configuração **Largura**
 - Os traços somem enquanto você arrasta, e a alteração é salva quando você solta
 - Ela age sobre os traços de todas as camadas visíveis
 
 <Warning>
-  A borracha não remove destaques de área. Exclua-os pelo cartão, pelo editor deles ou pela lista Annotations na barra lateral Layers.
+  A borracha não remove destaques de área. Exclua-os pelo cartão, pelo editor deles ou pela lista Anotações na barra lateral Camadas.
 </Warning>
 
 ### Linha e retângulo
 
 Para marcações mais estruturadas, use:
 
-- **Line** (`L`), para desenhar um segmento reto do ponto em que você pressiona até o ponto em que solta
-- **Rectangle** (`R`), para desenhar o contorno de um retângulo entre dois cantos
+- **Linha** (`L`), para desenhar um segmento reto do ponto em que você pressiona até o ponto em que solta
+- **Retângulo** (`R`), para desenhar o contorno de um retângulo entre dois cantos
 
-Depois que você desenha uma forma, o Zditor volta para **Select** com a nova forma selecionada, para que você possa movê-la na hora. Para desenhar várias seguidas, ative **Keep tool active**.
+Depois que você desenha uma forma, o Zditor volta para **Selecionar** com a nova forma selecionada, para que você possa movê-la na hora. Para desenhar várias seguidas, ative **Manter ferramenta ativa**.
 
 ### Laço
 
-Atalho: `S`. Com o laço (**Lasso**), desenhe uma curva fechada em volta dos traços para selecioná-los. Todo traço com algum ponto dentro da curva é selecionado. Depois, você pode usar a barra de ferramentas de seleção ou arrastar a seleção, como descrito em [Seleção e operações em lote](#seleção-e-operações-em-lote).
+Atalho: `S`. Desenhe uma curva fechada em volta dos traços para selecioná-los. Todo traço com algum ponto dentro da curva é selecionado. Depois, você pode usar a barra de ferramentas de seleção ou arrastar a seleção, como descrito em [Seleção e operações em lote](#seleção-e-operações-em-lote).
 
 <Tip>
   O laço seleciona apenas traços. Ele não seleciona destaques de área nem o texto do PDF.
@@ -175,20 +175,20 @@ Atalho: `K`. O laser é um ponteiro temporário para apresentações, aulas ou c
 - Nada é salvo nos dados de anotação
 - Trocar de ferramenta apaga o rastro na hora
 
-### Deslocamento
+### Deslocar
 
-Atalho: `H`. Com a ferramenta de deslocamento (**Pan**), arraste para rolar as páginas em qualquer direção em vez de anotar. Isso é especialmente útil depois de aumentar o zoom.
+Atalho: `H`. Arraste para rolar as páginas em qualquer direção em vez de anotar. Isso é especialmente útil depois de aumentar o zoom.
 
-### Manter a ferramenta ativa
+### Manter ferramenta ativa
 
-Atalho: `Q`. Depois que você desenha uma linha, um retângulo ou um destaque de área, o Zditor normalmente volta para **Select**. Com **Keep tool active** ativado, a ferramenta continua selecionada. A caneta, o marca-texto, a borracha, o laço, o laser e a ferramenta de deslocamento sempre continuam ativos.
+Atalho: `Q`. Depois que você desenha uma linha, um retângulo ou um destaque de área, o Zditor normalmente volta para **Selecionar**. Com **Manter ferramenta ativa** ligado, a ferramenta continua selecionada. A caneta, o marca-texto, a borracha, o laço, o laser e a ferramenta de deslocamento sempre continuam ativos.
 
 ### Atalhos de teclado
 
 | Tecla | Ação |
 | --- | --- |
-| `V` | Seleção |
-| `H` | Deslocamento |
+| `V` | Selecionar |
+| `H` | Deslocar |
 | `P` | Caneta |
 | `M` | Marca-texto |
 | `A` | Destaque de área |
@@ -197,13 +197,13 @@ Atalho: `Q`. Depois que você desenha uma linha, um retângulo ou um destaque de
 | `R` | Retângulo |
 | `S` | Laço |
 | `K` | Laser |
-| `Q` | Ativar ou desativar **Keep tool active** |
+| `Q` | Ativar ou desativar **Manter ferramenta ativa** |
 | `Cmd/Ctrl + Z` | Desfazer |
 | `Shift + Cmd/Ctrl + Z` | Refazer (`Ctrl + Y` também funciona no Windows e no Linux) |
 | `Delete` ou `Backspace` | Excluir os traços selecionados |
 | `Cmd/Ctrl + F` | Buscar no PDF |
 
-As letras das ferramentas e as teclas de desfazer e refazer funcionam depois que você clica no visualizador de PDF, e nunca enquanto você digita em um campo.
+As letras das ferramentas e as teclas de desfazer e refazer funcionam depois que você clica no visualizador de PDF, e nunca enquanto você digita em um campo. Todos esses atalhos agem apenas no PDF da aba ativa.
 
 ## Destaques de área
 
@@ -213,7 +213,7 @@ Os destaques de área são o tipo de anotação mais estruturado do visualizador
 
 <Steps>
   <Step title="Mude para a ferramenta de destaque de área">
-    Escolha **Area Highlight** na barra de ferramentas de anotação ou pressione `A`.
+    Escolha **Destaque de área** na barra de ferramentas de anotação ou pressione `A`.
   </Step>
 
   <Step title="Arraste um retângulo no PDF">
@@ -225,17 +225,17 @@ Os destaques de área são o tipo de anotação mais estruturado do visualizador
   </Step>
 
   <Step title="Confirme">
-    Clique em **Confirm** ou pressione `Cmd/Ctrl + Enter` para salvar o destaque na camada ativa. **Cancel** ou `Esc` o descarta.
+    Clique em **Confirmar** ou pressione `Cmd/Ctrl + Enter` para salvar o destaque na camada ativa. **Cancelar** ou `Esc` o descarta.
   </Step>
 </Steps>
 
-Depois da confirmação, o Zditor volta para **Select** com o novo destaque selecionado, a menos que **Keep tool active** esteja ativado. Um destaque com comentário mostra um pequeno ponto no canto superior direito.
+Depois da confirmação, o Zditor volta para **Selecionar** com o novo destaque selecionado, a menos que **Manter ferramenta ativa** esteja ligado. Um destaque com comentário mostra um pequeno ponto no canto superior direito.
 
 ### Editar um destaque de área
 
 #### Com a ferramenta de seleção
 
-Clique em um destaque para mostrar o cartão dele, com título e comentário. Clique em **Edit Annotation** (o lápis) ou no texto do cartão para abrir o editor, ou em **Delete Annotation** (a lixeira) para excluir o destaque. A barra lateral Layers também abre, com o destaque marcado na lista Annotations.
+Clique em um destaque para mostrar o cartão dele, com título e comentário. Clique em **Editar anotação** (o lápis) ou no texto do cartão para abrir o editor, ou em **Apagar anotação** (a lixeira) para excluir o destaque. A barra lateral Camadas também abre, com o destaque marcado na lista Anotações.
 
 #### Com a ferramenta de destaque de área
 
@@ -244,8 +244,8 @@ Clique em um destaque existente para abrir o editor dele diretamente.
 #### No editor
 
 - Uma nova cor é aplicada na hora
-- Depois de alterar o título ou o comentário, clique em **Save** ou pressione `Cmd/Ctrl + Enter`
-- **Close** ou `Esc` sai sem salvar o título e o comentário
+- Depois de alterar o título ou o comentário, clique em **Salvar** ou pressione `Cmd/Ctrl + Enter`
+- **Fechar** ou `Esc` sai sem salvar o título e o comentário
 - A lixeira exclui o destaque
 
 ### Mover e redimensionar um destaque de área
@@ -264,18 +264,18 @@ Isso permite redimensionar com precisão, em vez de excluir e desenhar de novo.
 
 Você pode remover um destaque:
 
-- Clicando em **Delete Annotation** no cartão dele
+- Clicando em **Apagar anotação** no cartão dele
 - Clicando na lixeira no editor dele
-- Clicando em **Delete Annotation** ao lado dele na lista Annotations da barra lateral Layers
+- Clicando em **Apagar anotação** ao lado dele na lista Anotações da barra lateral Camadas
 - Clicando nele com o botão direito enquanto a ferramenta de destaque de área estiver ativa
 
 Desfazer traz de volta um destaque excluído.
 
 ### Miniaturas dos destaques
 
-Quando você salva um destaque de área, o Zditor captura uma imagem da região e a salva no local escolhido em **Settings → Editor → PDF Editor → Highlight thumbnails**. A mesma opção está disponível em **Settings → Integrations → Image hosting & uploads**. O local pode ser uma pasta local ou um armazenamento compatível com S3, WebDAV ou GitHub que você tenha configurado.
+Quando você salva um destaque de área, o Zditor captura uma imagem da região e a salva no local escolhido em **Ajustes → Editor → Editor de PDF → Miniaturas dos destaques**. A mesma opção está disponível em **Ajustes → Integrações → Hospedagem e envio de imagens**. O local pode ser uma pasta local ou um armazenamento compatível com S3, WebDAV ou GitHub que você tenha configurado.
 
-Se um destaque estiver sem miniatura, passe o ponteiro sobre ele na lista Annotations da barra lateral Layers e clique em **Regenerate missing thumbnails**.
+Se um destaque estiver sem miniatura, passe o ponteiro sobre ele na lista Anotações da barra lateral Camadas e clique em **Regenerar miniaturas ausentes**.
 
 ## Citar cartões de PDF no Markdown
 
@@ -285,6 +285,8 @@ Quando você digita `@` em um documento Markdown, o Zditor abre uma lista de ref
 
 - Os arquivos Markdown do seu espaço de trabalho
 - Os PDFs que você anotou
+
+Cada arquivo da lista mostra a pasta em que está, e a lista procura arquivos novos e renomeados toda vez que é aberta.
 
 Quando você escolhe um PDF que tem destaques de área, o Zditor abre um menu de segundo nível com dois tipos de entrada:
 
@@ -323,13 +325,13 @@ Um cartão de PDF mostra o título do destaque, se houver, e o nome do arquivo P
 
 Clique em um cartão de PDF para selecioná-lo e abrir a barra de ferramentas dele. A barra liga o que você escreve ao PDF original:
 
-- **ASK AI**: abre o cartão no agente, junto com a página, o título e o comentário do destaque
+- **Perguntar à IA**: abre o cartão no agente, junto com a página, o título e o comentário do destaque
 - **O nome do arquivo PDF**: abre o PDF, rola até o destaque e o seleciona
-- **Open with Default App**, **Open Containing Folder** e **Copy File Path**: agem sobre o arquivo PDF (app para desktop)
+- **Abrir com o app padrão**, **Abrir pasta do arquivo** e **Copiar caminho do arquivo**: agem sobre o arquivo PDF (app para desktop)
 - O número da página do destaque
-- **Edit Title**: altera o título que este cartão mostra na nota
-- **Refresh**: recarrega os detalhes e a miniatura do destaque
-- **More Options**: mostra a página, o título, o comentário e a miniatura do destaque. Clique na miniatura para vê-la em tamanho real.
+- **Editar título**: altera o título que este cartão mostra na nota
+- **Atualizar**: recarrega os detalhes e a miniatura do destaque
+- **Mais opções**: mostra a página, o título, o comentário e a miniatura do destaque. Clique na miniatura para vê-la em tamanho real.
 
 Ou seja, um cartão de PDF não é só uma referência estática. Você pode escrever a partir da nota resumida em Markdown e voltar ao PDF de origem sempre que precisar conferir o contexto original.
 
@@ -345,23 +347,36 @@ Esse padrão é útil para:
 
 ## Gerenciamento de camadas
 
-As camadas são um dos principais recursos de organização das anotações em PDF. Clique em **Layers** na barra de título para abri-las na barra lateral. Todo PDF começa com uma **Default Layer**.
+As camadas são um dos principais recursos de organização das anotações em PDF. Clique em **Camadas** na barra de título para abri-las na barra lateral. Todo PDF começa com uma **Camada padrão**, que aparece no idioma do app até você renomeá-la.
+
+### A lista de camadas
+
+Cada camada ocupa uma linha, que mostra:
+
+- Uma marca de seleção, se for a camada ativa
+- O nome da camada
+- No fim da linha, quantos itens estão desenhados na camada, contando traços e destaques de área. Uma camada oculta mostra ali um olho riscado, e o nome dela fica esmaecido.
+
+Quando você passa o ponteiro sobre uma linha, ou chega a ela pelo teclado, a contagem dá lugar aos botões da linha: **Apagar camada** (a lixeira), **Renomear camada** (o lápis) e **Ocultar camada** ou **Mostrar camada** (o olho). **Apagar camada** aparece um instante depois do ponteiro, para que um clique rápido em uma linha apenas escolha a camada.
+
+A lista de camadas tem rolagem própria. Quando o PDF tem destaques de área, ela ocupa no máximo metade da barra lateral, deixando espaço para a lista **Anotações** abaixo.
 
 ### Ações com camadas
 
 Na barra lateral de camadas, você pode:
 
-- Clicar em **Add Layer** (o sinal de mais) para criar uma camada, que se torna a camada ativa
+- Clicar em **Adicionar camada** (o sinal de mais) para criar uma camada, que se torna a camada ativa
 - Clicar em uma camada para torná-la ativa. Clicar em uma camada oculta também a mostra de novo.
-- Dar um clique duplo no nome de uma camada para renomeá-la. `Enter` confirma e `Esc` cancela.
-- Passar o ponteiro sobre uma camada e clicar no olho para ocultá-la ou mostrá-la
-- Passar o ponteiro sobre uma camada e clicar na lixeira para excluí-la. A última camada restante não pode ser excluída.
+- Renomear uma camada com um clique duplo no nome dela, clicando em **Renomear camada** ou pressionando `F2` com o nome em foco. `Enter` confirma, `Esc` cancela, e clicar em outro lugar mantém o novo nome.
+- Passar de um nome de camada para outro com `↑` e `↓`
+- Clicar no olho para ocultar ou mostrar uma camada
+- Clicar em **Apagar camada** para excluir uma camada. A última camada restante não pode ser excluída, então a linha dela não tem o botão de excluir.
 
 <Warning>
   Excluir uma camada também exclui os traços e os destaques de área guardados nela. Desfazer os traz de volta enquanto o PDF estiver aberto.
 </Warning>
 
-Abaixo das camadas, a lista **Annotations** mostra todos os destaques de área com página, camada, título e comentário. Clique em um deles para ir à página dele.
+Abaixo das camadas, a lista **Anotações** mostra todos os destaques de área com página, camada, título e comentário. Clique em um deles para ir à página dele. Passe o ponteiro sobre um destaque para mostrar **Regenerar miniaturas ausentes** (só quando falta a miniatura dele) e **Apagar anotação**.
 
 ### O que a camada ativa determina
 
@@ -370,9 +385,9 @@ A camada ativa determina:
 - Onde os novos traços são criados
 - Onde os novos destaques de área são criados
 - Para onde vão os traços colados
-- Quais traços **Clear Page** remove
+- Quais traços **Limpar página** remove
 
-A borracha, o laço e a ferramenta de seleção agem em todas as camadas visíveis. Se você ocultar a camada ativa, a primeira camada visível se torna a ativa.
+A borracha, o laço e a ferramenta de seleção agem em todas as camadas visíveis. Se você ocultar a camada ativa, a primeira camada visível se torna a ativa. Se todas as camadas estiverem ocultas, começar a desenhar volta a mostrar a camada ativa.
 
 ### Visibilidade das camadas
 
@@ -380,7 +395,7 @@ Cada camada pode ser ocultada ou exibida de forma independente. Quando uma camad
 
 - Os traços e os destaques de área dela somem das páginas
 - Eles ficam de fora da impressão
-- Os dados continuam existindo, e a lista Annotations continua mostrando os destaques da camada
+- Os dados continuam existindo, e a lista Anotações continua mostrando os destaques da camada
 
 Isso é útil para:
 
@@ -394,11 +409,11 @@ Depois que você seleciona traços com a ferramenta de seleção ou com o laço,
 
 As ações disponíveis incluem:
 
-- **Delete**
-- **Copy**
-- **Cut**
-- **Paste**, que aparece depois que você copia ou recorta. Adiciona os traços copiados a esta página, levemente deslocados, na camada ativa.
-- **Move to Layer**, que aparece quando o PDF tem mais de uma camada
+- **Apagar**
+- **Copiar**
+- **Recortar**
+- **Colar**, que aparece depois que você copia ou recorta. Adiciona os traços copiados a esta página, levemente deslocados, na camada ativa.
+- **Mover para camada**, que aparece quando o PDF tem mais de uma camada
 
 Você também pode arrastar dentro da seleção para mover os traços selecionados em grupo.
 
@@ -417,32 +432,32 @@ para removê-los.
 
 ### Desfazer e refazer
 
-**Undo** e **Redo** ficam na barra de título. Eles percorrem todas as alterações nas anotações do PDF, em todas as páginas e camadas:
+**Desfazer** e **Refazer** ficam na barra de título. Eles percorrem todas as alterações nas anotações do PDF, em todas as páginas e camadas:
 
 - Desenhar, apagar, mover, colar e excluir traços, e movê-los para outra camada
 - Criar, editar, mover, redimensionar e excluir destaques de área
 - Adicionar, renomear, ocultar, mostrar e excluir camadas
-- **Clear Page**
+- **Limpar página**
 - Alterações que o agente faz enquanto o PDF está aberto
 
 O histórico dura enquanto o PDF ficar aberto. Quando você abre o PDF de novo, o histórico começa do zero.
 
 ### Limpar a página atual
 
-**Clear Page** (a lixeira na barra de título, ou em **More** quando a aba é estreita) remove todos os traços que estão:
+**Limpar página** (a lixeira na barra de título, ou em **Mais** quando a aba é estreita) remove todos os traços que estão:
 
 - Na página atual, a indicada pelo número de página no canto inferior esquerdo
 - Na camada ativa
 
 <Warning>
-  **Clear Page** afeta apenas traços. Os destaques de área e os traços de outras camadas permanecem. Desfazer traz de volta os traços apagados.
+  **Limpar página** afeta apenas traços. Os destaques de área e os traços de outras camadas permanecem. Desfazer traz de volta os traços apagados.
 </Warning>
 
 ## Marcadores, busca e navegação
 
 ### Marcadores do PDF
 
-Se o PDF tiver estrutura ou marcadores próprios, clique em **Bookmarks** na barra de título para mostrá-los na barra lateral.
+Se o PDF tiver estrutura ou marcadores próprios, clique em **Marcadores** na barra de título para mostrá-los na barra lateral.
 
 Você pode:
 
@@ -450,11 +465,11 @@ Você pode:
 - Clicar em um marcador para ir à página dele, mostrada ao lado do título
 - Ver a página atual refletida na barra lateral: o marcador dela fica destacado
 
-Um PDF sem estrutura mostra **No bookmarks**.
+Um PDF sem estrutura mostra **Nenhum marcador**.
 
 ### Buscar texto e comentários de anotações
 
-Clique em **Search** na barra de título ou pressione `Cmd/Ctrl + F`. O campo de busca ocupa o lugar dos botões da barra de título, e os resultados abrem na barra lateral.
+Clique em **Buscar** na barra de título ou pressione `Cmd/Ctrl + F`. O campo de busca ocupa o lugar dos botões da barra de título, e os resultados abrem na barra lateral.
 
 A busca no PDF não se limita ao texto do corpo do PDF. Ela também procura nos comentários dos destaques de área.
 
@@ -483,7 +498,7 @@ Há dois tipos de resultado:
 
 O visualizador de PDF permite:
 
-- Usar **Zoom In** e **Zoom Out** no canto inferior esquerdo
+- Usar **Ampliar** e **Reduzir** no canto inferior esquerdo
 - Clicar na porcentagem de zoom para ajustar a página à largura do visualizador
 - Fazer o gesto de pinça no trackpad do Mac
 - Manter `Ctrl` pressionado e rolar
@@ -492,7 +507,7 @@ O visualizador de PDF permite:
 
 ### Impressão
 
-**Print**, na barra de título, imprime todas as páginas do PDF com as anotações das camadas visíveis. As camadas ocultas não são impressas.
+**Imprimir**, na barra de título, imprime todas as páginas do PDF com as anotações das camadas visíveis. As camadas ocultas não são impressas.
 
 ### Modo escuro
 
@@ -501,6 +516,46 @@ Quando o Zditor usa a aparência escura, as páginas do PDF são invertidas para
 <Tip>
   A inversão vale apenas para as páginas do PDF. As anotações são desenhadas em uma camada separada acima delas e mantêm as cores.
 </Tip>
+
+## No iPhone, no iPad e no Android
+
+No iPhone, no iPad e no Android, os PDFs usam o mesmo arquivo de anotações, as mesmas ferramentas, as mesmas camadas e os mesmos destaques de área do app para desktop. Os controles ficam nas barras de ferramentas, nos menus e nos painéis do próprio sistema.
+
+### Barra de ferramentas
+
+No celular, a barra de ferramentas inferior tem os controles de anotação em uma ponta e os controles de página na outra:
+
+| Controle | O que faz |
+| --- | --- |
+| **Ferramentas** | Mostra a ferramenta atual e abre um menu com **Deslocar**, **Selecionar**, **Laço**, **Laser**, **Caneta**, **Marca-texto**, **Destaque de área**, **Borracha**, **Linha** e **Retângulo** |
+| **Modo caneta** | Permite que só uma caneta stylus desenhe |
+| **Ajustes do pincel** | Abre a paleta de desenho |
+| **Desfazer** | Desfaz a última alteração |
+| O número da página, como `3 / 12` | Abre **Ir para a página**: digite um número de página e toque em **Ir** |
+
+O menu **Mais**, no cabeçalho, reúne **Refazer** (quando há algo para refazer), **Zoom** com a porcentagem atual (**Ampliar**, **Reduzir** e **Ajustar à largura**), **Buscar…**, **Marcadores** (quando o PDF tem estrutura), **Camadas**, **Manter ferramenta ativa**, **Atualizar** (para carregar o PDF de novo) e **Limpar página**.
+
+No iPad, **Ferramentas**, **Modo caneta**, **Ajustes do pincel**, **Desfazer**, o número da página e **Ajustar à largura** ficam no cabeçalho, ao lado de **Mais**.
+
+### Desenho
+
+**Ajustes do pincel** abre a paleta de desenho, com caneta, marca-texto, borracha, laço, cor e largura, e muda para a caneta se outro tipo de ferramenta estiver ativo. O menu da paleta também tem **Desfazer**, **Desenhar com o dedo**, **Ajustes avançados do traço** e **Ocultar ferramentas de desenho**.
+
+**Ajustes avançados do traço** abre um painel com **Modo caneta**, **Cor**, **Largura**, os **Parâmetros do traço**, **Ponta inicial**, **Ponta final** e **Redefinir**. As alterações valem assim que você as faz, então você pode testar cores e larguras com o painel aberto.
+
+Com **Modo caneta** ativado, só uma caneta stylus, como o Apple Pencil, desenha, e os toques da palma da mão são ignorados. **Desenhar com o dedo** é a opção oposta: enquanto ela está ativada, **Modo caneta** fica desativado e o seu dedo também desenha.
+
+### Camadas, marcadores e busca
+
+- **Camadas** abre um painel com uma linha por camada. Como no desktop, a linha mostra uma marca de seleção na camada ativa, o nome e quantos itens estão desenhados nela. Toque em uma linha para tornar essa camada ativa, ou no olho no fim dela para ocultar ou mostrar a camada; uma camada oculta fica esmaecida, com o olho riscado. O menu de cada linha tem **Ocultar camada** ou **Mostrar camada**, **Renomear camada** e **Apagar camada**, e **Adicionar camada** fica no topo do painel. Abaixo das camadas, **Anotações** lista os destaques de área: toque em um para selecioná-lo e ir à página dele, ou use o menu dele para **Regenerar miniaturas ausentes** e **Apagar anotação**.
+- **Marcadores** lista a estrutura do PDF, com a entrada da página atual destacada. Toque em uma entrada para ir à página dela.
+- **Buscar…** abre um campo de busca com o número de resultados e botões para o resultado anterior e o próximo, e lista as correspondências. No iPhone, o campo de busca e as páginas ficam abaixo do cabeçalho.
+
+### Selecionar anotações
+
+Com **Selecionar**, toque em um destaque de área para mostrar uma pequena barra de ferramentas com o título dele (ou **Editar anotação**), **Apagar anotação** e **Fechar**. Toque no título para abrir o editor, altere o título, o comentário ou a cor e toque em **Salvar**. Depois que você desenha um novo destaque de área, o mesmo editor abre com **Confirmar** e **Cancelar**.
+
+Os traços selecionados ganham uma barra de ferramentas com as mesmas ações do desktop: **Apagar**, **Copiar**, **Recortar**, **Colar** e **Mover para camada**.
 
 ## Trabalhar com o agente
 
@@ -515,12 +570,12 @@ O Native Agent integrado pode trabalhar com qualquer PDF do seu espaço de traba
 O que esperar:
 
 - As novas anotações vão para uma camada chamada **Agent**, a menos que o agente seja instruído a usar uma das suas camadas; assim, você pode ocultar ou excluir o trabalho dele de uma só vez
-- Se o PDF estiver aberto, as alterações do agente aparecem na hora, e **Undo** desfaz cada lote de alterações de uma vez
+- Se o PDF estiver aberto, as alterações do agente aparecem na hora, e **Desfazer** desfaz cada lote de alterações de uma vez
 - Para cada destaque que cria, o agente recebe um link de cartão de PDF pronto, para poder citar o destaque em uma nota Markdown
-- As miniaturas dos destaques do agente são geradas enquanto o PDF está aberto. Para os destaques que ele fez com o PDF fechado, abra o PDF e use **Regenerate missing thumbnails** na lista Annotations.
-- Ler, buscar e examinar páginas não exigem aprovação. Adicionar, alterar ou excluir anotações segue o **Permission mode** do agente.
+- As miniaturas dos destaques do agente são geradas enquanto o PDF está aberto. Para os destaques que ele fez com o PDF fechado, abra o PDF e use **Regenerar miniaturas ausentes** na lista Anotações.
+- Ler, buscar e examinar páginas não exigem aprovação. Adicionar, alterar ou excluir anotações segue o **Modo de permissões** do agente.
 
-Para conectar o agente a um serviço de IA, abra **Settings → AI → Agents**.
+Para conectar o agente a um serviço de IA, abra **Ajustes → IA → LLM**.
 
 ## Notas de desempenho
 
@@ -530,6 +585,8 @@ A lista de páginas só renderiza as páginas próximas da área visível:
 - As outras páginas são substituídas por espaços reservados que preservam a altura de rolagem
 
 Isso reduz o custo de renderização, principalmente em PDFs longos, níveis de zoom maiores e monitores de alta resolução.
+
+Quando uma aba de PDF fica em segundo plano, o Zditor libera as páginas renderizadas dela para economizar memória. Quando você volta à aba, as páginas são desenhadas de novo na mesma posição de leitura, as mesmas anotações continuam selecionadas e uma busca aberta continua no resultado que você estava vendo.
 
 A primeira busca em um PDF lê o texto de todas as páginas, então pode demorar um pouco em um documento longo. As buscas seguintes no mesmo PDF reaproveitam esse texto.
 
@@ -541,7 +598,7 @@ A primeira busca em um PDF lê o texto de todas as páginas, então pode demorar
   </Accordion>
 
   <Accordion title="Por que algumas anotações sumiram?" icon="question">
-    Primeiro, verifique se a camada delas está oculta na barra lateral Layers. Uma camada oculta mantém os dados, e os destaques de área dela continuam aparecendo na lista Annotations. Lembre também que a camada ativa só determina para onde vão as novas anotações; os dados das outras camadas continuam lá.
+    Primeiro, verifique se a camada delas está oculta na barra lateral Camadas: a linha de uma camada oculta mostra um olho riscado. Uma camada oculta mantém os dados, e os destaques de área dela continuam aparecendo na lista Anotações. Lembre também que a camada ativa só determina para onde vão as novas anotações; os dados das outras camadas continuam lá.
   </Accordion>
 
   <Accordion title="Por que a busca não encontra minhas anotações à mão?" icon="question">
@@ -549,11 +606,11 @@ A primeira busca em um PDF lê o texto de todas as páginas, então pode demorar
   </Accordion>
 
   <Accordion title="E se uma miniatura não foi gerada?" icon="question">
-    Abra o PDF, abra a barra lateral Layers, passe o ponteiro sobre o destaque na lista Annotations e clique em **Regenerate missing thumbnails**. Se continuar falhando, verifique o local de armazenamento em **Settings → Editor → PDF Editor → Highlight thumbnails**.
+    Abra o PDF, abra a barra lateral Camadas, passe o ponteiro sobre o destaque na lista Anotações e clique em **Regenerar miniaturas ausentes**. Se continuar falhando, verifique o local de armazenamento em **Ajustes → Editor → Editor de PDF → Miniaturas dos destaques**.
   </Accordion>
 
   <Accordion title="O que acontece quando excluo uma camada?" icon="question">
-    Excluir uma camada remove os traços e os destaques de área guardados nela. Desfazer os traz de volta enquanto o PDF estiver aberto. Para manter alguns traços, mova-os antes para outra camada com **Move to Layer**; os destaques de área não podem ser movidos entre camadas.
+    Excluir uma camada remove os traços e os destaques de área guardados nela. Desfazer os traz de volta enquanto o PDF estiver aberto. Para manter alguns traços, mova-os antes para outra camada com **Mover para camada**; os destaques de área não podem ser movidos entre camadas.
   </Accordion>
 
   <Accordion title="Posso desfazer alterações depois de fechar o PDF?" icon="question">

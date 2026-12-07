@@ -8,20 +8,20 @@ L’albero dei file nella barra laterale è una delle parti centrali di Zditor. 
 
 ## Panoramica dell’interfaccia
 
-L’albero dei file è il pannello **Files** della barra laterale. Per mostrarlo, fai clic sull’icona della cartella in cima alla barra di navigazione a sinistra. Senza filtri attivi, mostra tutti i file e le cartelle dello spazio di lavoro, compresi quelli il cui nome inizia con un punto.
+L’albero dei file è il pannello **File** della barra laterale. Per mostrarlo, fai clic sull’icona della cartella in cima alla barra di navigazione a sinistra. Senza filtri attivi, mostra tutti i file e le cartelle dello spazio di lavoro, compresi quelli il cui nome inizia con un punto.
 
 ### Barra degli strumenti superiore
 
 In cima all’albero dei file compare il nome dello spazio di lavoro corrente. Fai clic su di esso per cambiare spazio di lavoro (vedi [Gestione degli spazi di lavoro](#gestione-degli-spazi-di-lavoro)). Accanto ci sono tre pulsanti:
 
-- **New File** crea un file nella radice dello spazio di lavoro
-- **New Folder** crea una cartella nella radice dello spazio di lavoro
-- **More** apre un menu con:
-  - **Filter**, per mostrare solo determinati tipi di file
-  - **Refresh**, per ripetere la scansione dello spazio di lavoro
-  - **Collapse**, per chiudere tutte le cartelle espanse
-  - **Clear clipboard**, per annullare una copia o un taglio in sospeso (compare solo mentre qualcosa è copiato o tagliato)
-  - **Open Folder**, per aprire lo spazio di lavoro nel gestore di file del sistema
+- **Nuovo file** crea un file nella radice dello spazio di lavoro
+- **Nuova cartella** crea una cartella nella radice dello spazio di lavoro
+- **Altro** apre un menu con:
+  - **Filtra**, per mostrare solo determinati tipi di file
+  - **Aggiorna**, per ripetere la scansione dello spazio di lavoro
+  - **Contrai**, per chiudere tutte le cartelle espanse
+  - **Cancella appunti**, per annullare una copia o un taglio in sospeso (compare solo mentre qualcosa è copiato o tagliato)
+  - **Apri cartella**, per aprire lo spazio di lavoro nel gestore di file del sistema
 
 Una sottile barra di avanzamento compare sotto la barra degli strumenti mentre l’albero carica, aggiorna o importa file.
 
@@ -46,7 +46,7 @@ La barra in fondo al pannello ha tre parti:
   </Accordion>
 
   <Accordion title="Menu contestuali" icon="bars">
-    - Fai clic con il pulsante destro su un file per azioni come **Open in Right Split**, **Rename** e **Copy**
+    - Fai clic con il pulsante destro su un file per azioni come **Apri nel riquadro destro**, **Rinomina** e **Copia**
     - Fai clic con il pulsante destro su una cartella per creare elementi al suo interno o incollarvi qualcosa
     - Fai clic con il pulsante destro nell’area vuota sotto l’elenco per aprire il menu della radice dello spazio di lavoro
   </Accordion>
@@ -56,12 +56,16 @@ La barra in fondo al pannello ha tre parti:
 
 Fai clic su un file o una cartella per selezionarlo. L’elemento selezionato viene evidenziato.
 
+### File che non si possono visualizzare in anteprima
+
+Quando apri un file che Zditor non può visualizzare in anteprima, la sua scheda mostra il nome del file, il percorso e **Anteprima non disponibile**. In uno spazio di lavoro locale su macOS, Windows o Linux, la scheda ha anche un pulsante **Apri con l’app di default** e un pulsante **Mostra nella cartella**. Su macOS, un’applicazione (`.app`) ha invece un pulsante **Apri applicazione**, che la avvia.
+
 ### Rinominare
 
 <AccordionGroup>
   <Accordion title="Come rinominare" icon="pen">
-    1. Fai clic con il pulsante destro su un file o una cartella e scegli **Rename**
-    2. Oppure passa il puntatore sull’elemento, fai clic sul suo pulsante **…** e scegli **Rename**
+    1. Fai clic con il pulsante destro su un file o una cartella e scegli **Rinomina**
+    2. Oppure passa il puntatore sull’elemento, fai clic sul suo pulsante **…** e scegli **Rinomina**
     3. Premi `Enter` per confermare o `Esc` per annullare. Anche un clic altrove conferma il nuovo nome.
   </Accordion>
 </AccordionGroup>
@@ -76,7 +80,7 @@ Fai clic su un file o una cartella per selezionarlo. L’elemento selezionato vi
 
 <AccordionGroup>
   <Accordion icon="plus" title="Metodo 1: barra degli strumenti superiore">
-    Fai clic su **New File** o **New Folder** nella barra degli strumenti per creare l’elemento nella radice dello spazio di lavoro.
+    Fai clic su **Nuovo file** o **Nuova cartella** nella barra degli strumenti per creare l’elemento nella radice dello spazio di lavoro.
   </Accordion>
 
   <Accordion icon="folder-plus" title="Metodo 2: pulsanti al passaggio del puntatore">
@@ -87,7 +91,7 @@ Fai clic su un file o una cartella per selezionarlo. L’elemento selezionato vi
   </Accordion>
 
   <Accordion icon="computer-mouse" title="Metodo 3: menu del pulsante destro">
-    Fai clic con il pulsante destro sulla cartella di destinazione, o sull’area vuota sotto l’elenco per la radice dello spazio di lavoro, e scegli **New File** o **New Folder**.
+    Fai clic con il pulsante destro sulla cartella di destinazione, o sull’area vuota sotto l’elenco per la radice dello spazio di lavoro, e scegli **Nuovo file** o **Nuova cartella**.
   </Accordion>
 </AccordionGroup>
 
@@ -97,12 +101,12 @@ Quando crei un file, Zditor mostra un campo per il nome seguito da un campo per 
 - Digita alla fine del nome un’estensione del tuo elenco, ad esempio `notes.txt`, per passare a quella
 - Premi `→` alla fine del nome per spostarti nel campo dell’estensione
 
-Puoi cambiare l’estensione predefinita e l’elenco delle estensioni in **Settings → Personal → General → File types**.
+Puoi cambiare l’estensione predefinita e l’elenco delle estensioni in **Impostazioni → Personale → Generali → Tipi di file**.
 
 ### Eliminare file e cartelle
 
 1. Fai clic con il pulsante destro sul file o sulla cartella
-2. Scegli **Delete**
+2. Scegli **Elimina**
 
 Se il file, o qualcosa all’interno della cartella, è aperto in una scheda, Zditor ti chiede prima se chiudere quelle schede ed eliminare. Altrimenti l’elemento viene eliminato subito.
 
@@ -114,18 +118,18 @@ Se il file, o qualcosa all’interno della cartella, è aperto in una scheda, Zd
 
 <AccordionGroup>
   <Accordion icon="copy" title="Copiare">
-    1. Fai clic con il pulsante destro su un file o una cartella e scegli **Copy**
-    2. L’elemento riceve un contorno giallo e l’etichetta **Copy**
+    1. Fai clic con il pulsante destro su un file o una cartella e scegli **Copia**
+    2. L’elemento riceve un contorno dorato e l’etichetta **Copia**
   </Accordion>
 
   <Accordion icon="scissors" title="Tagliare">
-    1. Fai clic con il pulsante destro su un file o una cartella e scegli **Cut**
-    2. L’elemento riceve un contorno verde acqua e l’etichetta **Cut**
+    1. Fai clic con il pulsante destro su un file o una cartella e scegli **Taglia**
+    2. L’elemento riceve un contorno verde acqua e l’etichetta **Taglia**
   </Accordion>
 
   <Accordion icon="paste" title="Incollare">
     1. Fai clic con il pulsante destro sulla cartella di destinazione, o sull’area vuota sotto l’elenco per la radice dello spazio di lavoro
-    2. Scegli **Paste**
+    2. Scegli **Incolla**
     3. L’elemento viene copiato o spostato in quella posizione
   </Accordion>
 </AccordionGroup>
@@ -138,22 +142,22 @@ Se il file, o qualcosa all’interno della cartella, è aperto in una scheda, Zd
 
 ### Filtri per tipo di file
 
-Apri **More → Filter** nella barra degli strumenti superiore per mostrare solo determinati tipi di file:
+Apri **Altro → Filtra** nella barra degli strumenti superiore per mostrare solo determinati tipi di file:
 
 | Filtro | Mostra |
 | --- | --- |
-| **All** | Tutti i file e le cartelle |
+| **Tutti** | Tutti i file e le cartelle |
 | **Markdown** | `.md`, `.mdx`, `.markdown` |
-| **Documents** | `.pdf`, `.doc`, `.docx`, `.txt`, `.csv`, `.xls`, `.xlsx`, `.ppt`, `.pptx` |
-| **Assets** | Immagini, video e file audio |
-| **Code** | File sorgente, web e di configurazione, come `.ts`, `.js`, `.py`, `.json`, `.yaml`, `.html` e `.css` |
+| **Documenti** | `.pdf`, `.doc`, `.docx`, `.txt`, `.csv`, `.xls`, `.xlsx`, `.ppt`, `.pptx` |
+| **Risorse** | Immagini, video e file audio |
+| **Codice** | File sorgente, web e di configurazione, come `.ts`, `.js`, `.py`, `.json`, `.yaml`, `.html` e `.css` |
 | **Excalidraw** | File di lavagna (`.excalidraw`) |
-| **Hidden** | File e cartelle il cui nome inizia con un punto |
-| **Other** | File che non rientrano in nessuna delle categorie precedenti |
+| **Nascosti** | File e cartelle il cui nome inizia con un punto |
+| **Altro** | File che non rientrano in nessuna delle categorie precedenti |
 
-Puoi attivare più filtri contemporaneamente. Scegliendo **All** disattivi gli altri. Mentre un filtro è attivo, la voce **Filter** indica quanti tipi sono selezionati e il pulsante **More** mostra un punto.
+Puoi attivare più filtri contemporaneamente. Scegliendo **Tutti** disattivi gli altri. Mentre un filtro è attivo, la voce **Filtra** indica quanti tipi sono selezionati e il pulsante **Altro** mostra un punto.
 
-Le cartelle restano sempre nell’elenco, così puoi raggiungere i file corrispondenti al loro interno. Gli elementi il cui nome inizia con un punto sono nascosti ogni volta che un filtro è attivo, a meno che **Hidden** non sia tra i filtri selezionati.
+Le cartelle restano sempre nell’elenco, così puoi raggiungere i file corrispondenti al loro interno. Gli elementi il cui nome inizia con un punto sono nascosti ogni volta che un filtro è attivo, a meno che **Nascosti** non sia tra i filtri selezionati.
 
 ### Opzioni di ordinamento
 
@@ -161,17 +165,17 @@ Fai clic sul pulsante **⋮** nella barra inferiore. I pulsanti di ordinamento s
 
 #### Criterio di ordinamento
 
-- **Sort alphabetically** ordina per nome
-- **Sort by creation time** ordina in base a quando è stato creato ciascun file
-- **Sort by modification time** ordina in base all’ultima modifica di ciascun file
+- **Ordina alfabeticamente** ordina per nome
+- **Ordina per data di creazione** ordina in base a quando è stato creato ciascun file
+- **Ordina per data di modifica** ordina in base all’ultima modifica di ciascun file
 
 #### Direzione dell’ordinamento
 
-- Il pulsante freccia alterna **Sort ascending** e **Sort descending**
+- Il pulsante freccia alterna **Ordina in ordine crescente** e **Ordina in ordine decrescente**
 
 #### Raggruppamento delle cartelle
 
-- **Group by folder** mantiene le cartelle sopra i file
+- **Raggruppa per cartella** mantiene le cartelle sopra i file
 
 Per impostazione predefinita l’albero è ordinato alfabeticamente in ordine crescente, con le cartelle raggruppate in cima. Gli elementi il cui nome inizia con un punto sono elencati prima degli altri.
 
@@ -207,61 +211,61 @@ File e cartelle offrono menu contestuali completi. Puoi aprire lo stesso menu an
 
 | Voce | Cosa fa |
 | --- | --- |
-| **Open** | Apre il file nel riquadro sinistro |
-| **Open in Right Split** | Apre il file nel riquadro destro |
-| **Rename** | Rinomina il file |
-| **Copy** | Copia il file negli appunti |
-| **Cut** | Taglia il file negli appunti |
-| **Paste** | Non disponibile sui file; incolla invece in una cartella o nella radice dello spazio di lavoro |
-| **Open in Folder** | Mostra il file nel gestore di file del sistema |
-| **Copy File Path** | Copia negli appunti il percorso completo del file |
-| **Save As** | Salva una copia del file in una posizione a tua scelta su questo computer |
-| **Delete** | Elimina il file |
+| **Apri** | Apre il file nel riquadro sinistro |
+| **Apri nel riquadro destro** | Apre il file nel riquadro destro |
+| **Rinomina** | Rinomina il file |
+| **Copia** | Copia il file negli appunti |
+| **Taglia** | Taglia il file negli appunti |
+| **Incolla** | Non disponibile sui file; incolla invece in una cartella o nella radice dello spazio di lavoro |
+| **Mostra nella cartella** | Mostra il file nel gestore di file del sistema |
+| **Copia percorso del file** | Copia negli appunti il percorso completo del file |
+| **Salva col nome** | Salva una copia del file in una posizione a tua scelta su questo computer |
+| **Elimina** | Elimina il file |
 
 ### Menu contestuale delle cartelle
 
-I menu delle cartelle hanno **Rename**, **Copy**, **Cut**, **Paste**, **Open in Folder**, **Copy File Path** e **Delete**, oltre a:
+I menu delle cartelle hanno **Rinomina**, **Copia**, **Taglia**, **Incolla**, **Mostra nella cartella**, **Copia percorso del file** ed **Elimina**, oltre a:
 
 | Voce | Cosa fa |
 | --- | --- |
-| **New File** | Crea un file in quella cartella |
-| **New Folder** | Crea una sottocartella |
+| **Nuovo file** | Crea un file in quella cartella |
+| **Nuova cartella** | Crea una sottocartella |
 
 ### Menu contestuale della radice
 
 Fai clic con il pulsante destro nell’area vuota dell’albero dei file per aprire il menu della radice dello spazio di lavoro:
 
-- **New File** e **New Folder** per creare elementi nella radice
-- **Paste** per incollare nella radice l’elemento copiato o tagliato
-- **Refresh** per ripetere la scansione dello spazio di lavoro
-- **Collapse All** per chiudere le cartelle espanse
-- **Open in Folder** per aprire lo spazio di lavoro nel gestore di file del sistema
-- **Copy File Path** per copiare il percorso dello spazio di lavoro
+- **Nuovo file** e **Nuova cartella** per creare elementi nella radice
+- **Incolla** per incollare nella radice l’elemento copiato o tagliato
+- **Aggiorna** per ripetere la scansione dello spazio di lavoro
+- **Contrai tutto** per chiudere le cartelle espanse
+- **Mostra nella cartella** per aprire lo spazio di lavoro nel gestore di file del sistema
+- **Copia percorso del file** per copiare il percorso dello spazio di lavoro
 
 ## Gestione degli spazi di lavoro
 
-Uno spazio di lavoro è la cartella i cui file sono mostrati nell’albero. In una scheda vuota puoi anche scegliere **Open Workspace** per aprire una cartella esistente, oppure **New Workspace** per creare una cartella vuota e aprirla.
+Uno spazio di lavoro è la cartella i cui file sono mostrati nell’albero. In una scheda Agente su desktop, anche il menu **Crea** (il pulsante **+** in cima alla scheda) offre **Apri spazio di lavoro**, per aprire una cartella esistente, e **Nuovo spazio di lavoro**, per creare una cartella vuota e aprirla.
 
 ### Cambiare spazio di lavoro
 
 1. Fai clic sul nome dello spazio di lavoro in cima all’albero dei file
-2. Scegli uno spazio di lavoro dal menu, oppure scegli **Open Directory** per selezionare una cartella con il selettore di cartelle del sistema
+2. Scegli uno spazio di lavoro dal menu, oppure scegli **Apri cartella** per selezionare una cartella con il selettore di cartelle del sistema
 3. Zditor carica il nuovo spazio di lavoro
 
-Se ci sono schede Agent aperte, Zditor ti chiede di confermare il cambio, perché le loro connessioni allo spazio di lavoro corrente vengono chiuse. Le schede e la cronologia delle sessioni vengono conservate e si ricollegano quando torni a quello spazio di lavoro.
+Se ci sono schede Agente aperte, Zditor ti chiede di confermare il cambio, perché le loro connessioni allo spazio di lavoro corrente vengono chiuse e le eventuali attività dell’agente in corso vengono interrotte. Le schede e la cronologia delle sessioni vengono conservate e si ricollegano quando torni a quello spazio di lavoro.
 
 <Tip>
-  Ogni spazio di lavoro può avere una finestra propria. Per aprirlo in una nuova finestra, scegli **Open Folder in New Window…** oppure fai clic su uno spazio di lavoro nel menu tenendo premuto `Cmd` (`Ctrl` su Windows e Linux). Se uno spazio di lavoro è già aperto in un’altra finestra, sceglierlo porta quella finestra in primo piano.
+  Su desktop, ogni spazio di lavoro può avere una finestra propria. Mentre uno spazio di lavoro è aperto, il menu degli spazi di lavoro offre anche **Apri cartella in una nuova finestra…**, che apre in una nuova finestra la cartella che scegli. Se scegli uno spazio di lavoro già aperto in un’altra finestra, Zditor te lo segnala e offre **Vai alla finestra**.
 </Tip>
 
 ### Spazi di lavoro remoti
 
-Gli spazi di lavoro non devono per forza trovarsi su questo computer. Aggiungi una connessione in **Settings → Integrations → Connections**:
+Gli spazi di lavoro non devono per forza trovarsi su questo computer. Aggiungi una connessione in **Impostazioni → Integrazioni → Connessioni**:
 
 - Gli archivi **S3**, i server **WebDAV** e le cartelle sugli host **SSH** compaiono come gruppi separati nel menu degli spazi di lavoro e nel pannello **⋮**.
-- Una connessione **Git** mantiene un clone locale del repository e lo apre come qualsiasi altra cartella.
+- Una connessione **Git** mantiene un clone locale del repository e lo apre come qualsiasi altra cartella. Lo stesso vale per un repository che cloni da un account **GitHub** con **Clona e apri**.
 
-Negli spazi di lavoro S3, WebDAV e SSH, **Open in Folder** non è disponibile e l’albero non si aggiorna da solo quando i file cambiano sul server. Usa **Refresh** per vedere i file più recenti.
+Negli spazi di lavoro S3, WebDAV e SSH, **Mostra nella cartella** non è disponibile e l’albero non si aggiorna da solo quando i file cambiano sul server. Usa **Aggiorna** per vedere i file più recenti.
 
 ### Cartelle recenti
 
@@ -277,7 +281,7 @@ Il menu degli spazi di lavoro elenca le cartelle locali recenti. Le elenca anche
   </Accordion>
 </AccordionGroup>
 
-L’elenco conserva fino a cinque cartelle, e quelle fissate vi restano sempre. All’avvio Zditor riapre l’ultimo spazio di lavoro usato; per avviarlo senza, disattiva **Reopen previous workspace** in **Settings → Personal → General**.
+L’elenco conserva fino a cinque cartelle, e quelle fissate vi restano sempre. All’avvio Zditor riapre l’ultimo spazio di lavoro usato; per avviarlo senza, disattiva **Riapri l’ultimo spazio di lavoro** in **Impostazioni → Personale → Generali**.
 
 ### Aggiornamento automatico
 
@@ -290,7 +294,7 @@ In uno spazio di lavoro locale, l’albero dei file tiene sotto controllo la rad
 
 <CardGroup cols={2}>
   <Card title="Affiancati" icon="bolt">
-    Usa **Open in Right Split** per leggere un file mentre ne modifichi un altro.
+    Usa **Apri nel riquadro destro** per leggere un file mentre ne modifichi un altro.
   </Card>
 
   <Card title="Sposta con taglia e incolla" icon="layer-group">
@@ -298,7 +302,7 @@ In uno spazio di lavoro locale, l’albero dei file tiene sotto controllo la rad
   </Card>
 
   <Card title="Copia i percorsi" icon="clipboard">
-    Usa **Copy File Path** quando devi condividere o citare altrove il percorso di un file.
+    Usa **Copia percorso del file** quando devi condividere o citare altrove il percorso di un file.
   </Card>
 </CardGroup>
 
@@ -306,7 +310,7 @@ In uno spazio di lavoro locale, l’albero dei file tiene sotto controllo la rad
 
 <AccordionGroup>
   <Accordion title="Perché alcuni file non compaiono nell’albero?" icon="question">
-    Controlla se è attivo un filtro per tipo di file: in quel caso il pulsante **More** mostra un punto. Reimposta **More → Filter** su **All**. Finché è attivo un altro filtro, i file e le cartelle il cui nome inizia con un punto restano nascosti, a meno che tu non selezioni anche **Hidden**.
+    Controlla se è attivo un filtro per tipo di file: in quel caso il pulsante **Altro** mostra un punto. Reimposta **Altro → Filtra** su **Tutti**. Finché è attivo un altro filtro, i file e le cartelle il cui nome inizia con un punto restano nascosti, a meno che tu non selezioni anche **Nascosti**.
   </Accordion>
 
   <Accordion title="Perché il trascinamento non funziona?" icon="question">
@@ -314,14 +318,14 @@ In uno spazio di lavoro locale, l’albero dei file tiene sotto controllo la rad
   </Accordion>
 
   <Accordion title="Come trovo rapidamente i file modificati di recente?" icon="question">
-    Nel pannello **⋮**, scegli **Sort by modification time** e imposta la direzione decrescente.
+    Nel pannello **⋮**, scegli **Ordina per data di modifica** e imposta la direzione decrescente.
   </Accordion>
 
   <Accordion title="Posso aprire più file contemporaneamente?" icon="question">
-    Sì. Ogni file si apre in una scheda propria quando fai clic su di esso. Usa **Open in Right Split** per vedere due file affiancati.
+    Sì. Ogni file si apre in una scheda propria quando fai clic su di esso. Usa **Apri nel riquadro destro** per vedere due file affiancati. Quando torni a una scheda Markdown o di codice, la posizione di scorrimento, la selezione, la cronologia degli annullamenti e le modifiche non salvate sono come le avevi lasciate.
   </Accordion>
 
-  <Accordion title="Perché Open in Folder non è disponibile?" icon="question">
+  <Accordion title="Perché Mostra nella cartella non è disponibile?" icon="question">
     Gli spazi di lavoro S3, WebDAV e SSH non si trovano su questo computer, quindi non c’è una cartella locale da mostrare nel gestore di file del sistema.
   </Accordion>
 </AccordionGroup>

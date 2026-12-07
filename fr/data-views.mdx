@@ -1,0 +1,108 @@
+---
+title: "Vues de données"
+description: "Parcourez et modifiez les enregistrements d’une classe SuperTag sous forme de tableau, de galerie ou de diagramme de Gantt."
+icon: "table-cells"
+---
+
+Une vue de données affiche tous les enregistrements d’une classe [SuperTag](/fr/supertag) dans un seul onglet. Les enregistrements sont les fichiers Markdown dont la propriété `class` porte le nom de la classe, et les colonnes sont les champs listés dans le fichier de schéma de la classe. Ce que vous modifiez dans une vue de données est écrit dans le [frontmatter](/fr/frontmatter) des enregistrements.
+
+## Ouvrir une vue de données
+
+- Dans la barre latérale **Calendrier**, ouvrez l’onglet **Objets** et cliquez sur une classe.
+- Dans un document, cliquez sur une référence SuperTag, puis sur le nom de la classe dans la barre d’outils qui apparaît.
+
+L’onglet porte le nom de la classe et s’ouvre dans la vue **Tableau**.
+
+## Vues
+
+Changez de vue avec les boutons situés en haut de l’onglet :
+
+| Vue | Affiche |
+| --- | --- |
+| **Tableau** | Une ligne par enregistrement et une colonne par champ |
+| **Galerie** | Une carte par enregistrement, avec son image de couverture et ses champs d’en-tête ; une fois regroupée, un tableau kanban avec une colonne par groupe |
+| **Gantt** | Chaque enregistrement sur une chronologie, de sa date de début à sa date de fin |
+
+Il n’existe pas de vue kanban distincte : regroupez la **Galerie** pour obtenir un [tableau kanban](#tableau-kanban).
+
+## Rechercher, trier, filtrer et regrouper
+
+La barre d’outils comporte ces outils, qui s’appliquent à toutes les vues :
+
+- **Rechercher** : cliquez sur la loupe, ou appuyez sur `Cmd + F` (`Ctrl + F` sous Windows et Linux). Un enregistrement correspond lorsque l’une de ses valeurs de propriété contient le texte, sans tenir compte de la casse. `Escape` ferme la recherche et l’efface.
+- **Trier** : choisissez un champ sous **Trier par**, puis **Croissant** ou **Décroissant**. Ajoutez d’autres règles pour trier successivement selon plusieurs champs.
+- **Filtrer** : choisissez un champ, un opérateur (**contient**, **est**, **commence par**, **est vide**, **n’est pas vide**, `>` ou `<`) et une valeur. Un enregistrement doit correspondre à tous les filtres.
+- **Regrouper** : choisissez un champ sous **Regrouper par** pour regrouper les enregistrements selon sa valeur. Les champs d’image ne peuvent pas être utilisés. **Désélectionner** supprime le regroupement.
+- Le bouton d’actualisation met à jour l’index de vos notes dans Zditor, pour que les enregistrements nouveaux ou renommés apparaissent.
+- **Plus d’actions** (⋯) : affichez ou masquez des colonnes sous **Visibilité des colonnes**, ou toutes à la fois avec **Tout afficher** et **Tout masquer**, et cliquez sur **Exporter en CSV** pour enregistrer les enregistrements dans un fichier CSV.
+
+Zditor mémorise les règles de tri, les filtres, le regroupement, la visibilité des colonnes et l’ordre des colonnes de chaque classe.
+
+## Tableau
+
+Chaque ligne est un enregistrement. La colonne **Chemin du fichier** indique le fichier de l’enregistrement ; cliquez dessus pour ouvrir le fichier. Les autres colonnes sont les champs de la classe.
+
+- **Modifier une valeur** : cliquez sur une cellule. Les cellules de texte et de nombre se modifient sur place : appuyez sur `Enter` ou cliquez ailleurs pour enregistrer, ou appuyez sur `Escape` pour annuler. Les autres types de champs ouvrent une commande adaptée, comme une liste d’options, un sélecteur de date, un curseur de progression ou le sélecteur d’image.
+- **Organiser les colonnes** : faites glisser le bord d’un en-tête de colonne pour redimensionner la colonne, ou faites glisser sa poignée pour la déplacer.
+- **Sélectionner des lignes** : survolez un numéro de ligne pour le transformer en case à cocher, ou utilisez la case à cocher de la ligne d’en-tête pour sélectionner toutes les lignes. La barre sous le tableau indique alors le nombre de lignes sélectionnées, avec **Exporter** pour les enregistrer au format CSV et **Supprimer** pour les supprimer. Sans sélection, elle indique le nombre d’enregistrements.
+- **Actions sur une ligne** : le bouton ⋯ en fin de ligne (**Plus d’actions**) propose **Ouvrir le fichier** et **Supprimer la ligne**.
+
+Lorsque les enregistrements sont regroupés, chaque groupe a un en-tête qui indique son nombre d’enregistrements. Cliquez sur l’en-tête pour replier ou déplier le groupe.
+
+### Modifier un champ
+
+Cliquez sur un en-tête de colonne pour ouvrir **Modifier le champ**. Cette boîte de dialogue modifie la définition du champ dans le fichier de schéma de la classe :
+
+- **Nom affiché** (obligatoire)
+- **Type**, avec une icône pour chaque type de champ
+- **Description du champ**
+- **Options**, séparées par des virgules, obligatoires pour les champs à choix unique et à choix multiple
+
+La clé du champ s’affiche en haut et ne peut pas être modifiée ici, et les valeurs stockées dans les enregistrements restent inchangées. Cliquez sur **Confirmer** pour enregistrer. Si l’enregistrement échoue, la boîte de dialogue conserve ce que vous avez saisi pour que vous puissiez réessayer.
+
+## Galerie
+
+Chaque carte affiche l’image de couverture d’un enregistrement, s’il en a une, avec sa zone de titre et sa ligne d’informations disposées comme dans l’en-tête du document (voir [Frontmatter](/fr/frontmatter#en-tête-du-document)). La propriété `warm` de l’enregistrement détermine la tonalité de la carte.
+
+- La dernière carte, **Nouvel enregistrement**, ajoute un enregistrement.
+- Survolez une carte pour afficher sa barre d’outils : **Changer la couverture**, **Changer de tonalité**, **Ouvrir** et **Supprimer le fichier**.
+
+### Tableau kanban
+
+Lorsque les enregistrements sont regroupés, la galerie devient un tableau kanban avec une colonne par groupe, qui affiche le nom du groupe et son nombre de cartes. Pour les champs à choix unique et à choix multiple, les colonnes suivent l’ordre des options du champ et incluent les options qu’aucun enregistrement n’utilise encore. Cliquez sur **+** en haut d’une colonne, ou sur **Nouveau** en bas, pour ajouter un enregistrement qui a déjà la valeur de cette colonne.
+
+## Gantt
+
+Le diagramme de Gantt place chaque enregistrement sur une chronologie. Choisissez les champs qu’il utilise dans sa barre d’outils :
+
+- **Début** : le champ de date où commence une barre. Si la classe n’a qu’un seul champ de date, il s’appelle **Chronologie**.
+- **Fin** : le champ de date où se termine une barre, proposé lorsque la classe a au moins deux champs de date.
+- **Progression** : un champ de progression qui remplit chaque barre, ou **Aucun**.
+
+Les champs de date et de date et heure peuvent être utilisés. Au départ, Zditor utilise le premier et le deuxième champ de date et le premier champ de progression. Un enregistrement qui commence et se termine le même jour, ou qui n’a pas de date de fin, s’affiche comme un jalon. Un enregistrement sans date de début n’affiche que son nom.
+
+Utilisez **Zoom arrière** et **Zoom avant**, ou maintenez `Ctrl` en faisant défiler, pour changer l’échelle ; en vue éloignée, la chronologie est graduée en semaines au lieu de jours. **Aujourd’hui** fait défiler jusqu’à la date du jour. La date du jour est marquée sur la chronologie, de même que les week-ends tant qu’elle affiche des jours. Cliquez sur un nom dans la colonne **Nom de la tâche** pour ouvrir l’enregistrement.
+
+## Ajouter et supprimer des enregistrements
+
+<Note>
+  **Nouvel enregistrement** et **Nouveau** créent un fichier nommé `untitled_<timestamp>.md` dans le dossier racine de l’espace de travail, avec la classe et les champs du fichier de schéma. Renommez-le ou déplacez-le comme n’importe quel autre fichier. Pour créer un enregistrement nommé dans le dossier du document actuel, utilisez **Créer une ligne** dans le menu `#` ; voir [SuperTag](/fr/supertag).
+</Note>
+
+<Warning>
+  Supprimer un enregistrement avec **Supprimer**, **Supprimer la ligne** ou **Supprimer le fichier** supprime son fichier Markdown de l’espace de travail. Zditor ne vous demande pas de confirmation.
+</Warning>
+
+## iPhone et iPad
+
+Sur iPhone et iPad, les vues de données utilisent des commandes natives. Le sélecteur de vue, **Rechercher** et **Plus** partagent une même barre d’outils, où la vue sélectionnée s’affiche dans la couleur de votre thème. Sur iPhone, elle flotte en bas de l’écran et les enregistrements défilent en dessous ; sur iPad, elle se trouve sur la ligne du haut, avec les actions de la page. **Plus** contient **Trier**, **Filtrer**, **Regrouper**, **Colonnes** (avec **Tout afficher** et **Tout masquer**), **Ordre des colonnes**, **Actualiser** et **Exporter en CSV**.
+
+Le bouton en haut de la page dépend de la vue :
+
+- **Tableau** : touchez **Modifier** pour sélectionner des lignes. Une colonne de sélection apparaît à gauche, et la barre du bas propose **Tout sélectionner** (maintenez le doigt dessus pour **Exporter**) et **Supprimer**. Touchez **OK** lorsque vous avez terminé. Hors sélection, touchez une cellule pour modifier sa valeur, un en-tête de colonne pour modifier le champ, ou le bouton ⋯ d’une ligne pour **Ouvrir le fichier** et **Supprimer la ligne**.
+- **Galerie** : touchez **Nouvel enregistrement** (+) pour ajouter un enregistrement ; lorsque la galerie est regroupée, choisissez d’abord le groupe. Les couvertures stockées dans votre espace de travail se chargent en arrière-plan. Touchez le bouton ⋯ d’une carte pour **Ouvrir le fichier**, **Changer la couverture** et les autres images de l’enregistrement, **Changer de tonalité** et **Supprimer la ligne**.
+- **Gantt** : touchez **Plus** pour choisir les champs **Début**, **Fin** et **Progression**, aller à **Aujourd’hui**, ou utiliser **Zoom arrière** et **Zoom avant**.
+
+## Android
+
+Sur Android, une barre en bas de la vue de données contient le champ de recherche et des boutons pour la vue, **Trier**, **Filtrer**, **Regrouper** et **Plus d’actions**, qui ouvrent des menus natifs. **Plus d’actions** propose **Colonnes**, **Ordre des colonnes**, **Actualiser** et **Exporter en CSV**. Chaque carte de la galerie et chaque ligne du tableau ont un bouton ⋯ : les lignes proposent **Ouvrir le fichier** et **Supprimer la ligne**, et les cartes proposent aussi **Changer la couverture** et **Changer de tonalité**.

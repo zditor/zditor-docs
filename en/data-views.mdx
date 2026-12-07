@@ -1,0 +1,108 @@
+---
+title: "Data Views"
+description: "Browse and edit the records of a SuperTag class as a table, a gallery, or a Gantt chart."
+icon: "table-cells"
+---
+
+A data view shows all records of a [SuperTag](/en/supertag) class in one tab. The records are the Markdown files whose `class` property has the class's name, and the columns are the fields listed in the class's schema file. What you change in a data view is written to the records' [frontmatter](/en/frontmatter).
+
+## Open a data view
+
+- In the **Calendar** sidebar, open the **Objects** tab and click a class.
+- In a document, click a SuperTag reference, then click the class name in the toolbar that appears.
+
+The tab is named after the class and opens in the **Table** view.
+
+## Views
+
+Switch views with the buttons at the top of the tab:
+
+| View | Shows |
+| --- | --- |
+| **Table** | One row per record and one column per field |
+| **Gallery** | One card per record, with its cover image and header fields; grouped, a board with one column per group |
+| **Gantt** | Each record on a timeline, from its start date to its end date |
+
+There is no separate Kanban view: group the **Gallery** to get a [board](#board).
+
+## Search, sort, filter, and group
+
+The toolbar has these tools, which apply to every view:
+
+- **Search**: click the magnifying glass, or press `Cmd + F` (`Ctrl + F` on Windows and Linux). A record matches when any of its property values contains the text, ignoring case. `Escape` closes the search and clears it.
+- **Sort**: choose a field under **Sort By**, then **Asc** or **Desc**. Add more rules to sort by several fields in turn.
+- **Filter**: choose a field, an operator (**contains**, **is**, **starts with**, **is empty**, **is not empty**, `>`, or `<`), and a value. A record has to match every filter.
+- **Group**: choose a field under **Group By** to group the records by its value. Image fields cannot be used. **Clear Selected** removes the grouping.
+- The refresh button updates Zditor's index of your notes, so new and renamed records show up.
+- **More Actions** (⋯): show or hide columns under **Column Visibility**, or all at once with **Show All** and **Hide All**, and click **Export CSV** to save the records as a CSV file.
+
+Zditor remembers the sort rules, filters, grouping, column visibility, and column order of each class.
+
+## Table
+
+Each row is a record. The **File Path** column shows the record's file; click it to open the file. The other columns are the class's fields.
+
+- **Edit a value**: click a cell. Text and number cells are edited in place: press `Enter` or click elsewhere to save, or press `Escape` to cancel. Other field types open a control that suits them, such as a list of options, a date picker, a progress slider, or the image picker.
+- **Arrange columns**: drag the edge of a column header to resize the column, or drag its handle to move it.
+- **Select rows**: hover over a row number to turn it into a checkbox, or use the checkbox in the header row to select every row. The bar under the table then shows the number of selected rows, with **Export** to save them as CSV and **Delete** to delete them. With nothing selected, it shows the number of records.
+- **Row actions**: the ⋯ button at the end of a row (**More Actions**) has **Open File** and **Delete Row**.
+
+When the records are grouped, each group has a header with its number of records. Click the header to collapse or expand the group.
+
+### Edit a field
+
+Click a column header to open **Edit Field**. It changes how the field is defined in the class's schema file:
+
+- **Display name** (required)
+- **Type**, with an icon for each field type
+- **Field description**
+- **Options**, separated by commas, which select and multi-select fields require
+
+The field's key is shown at the top and cannot be changed here, and the values stored in the records stay as they are. Click **Confirm** to save. If saving fails, the dialog keeps what you entered so you can try again.
+
+## Gallery
+
+Each card shows a record's cover image, if it has one, with its title area and information row laid out as in the document header (see [Frontmatter](/en/frontmatter#document-header)). The record's `warm` property sets the card's tone.
+
+- The last card, **New Record**, adds a record.
+- Hover over a card to show its toolbar: **Change Cover**, **Toggle Tone**, **Open**, and **Delete file**.
+
+### Board
+
+When the records are grouped, the gallery becomes a board with one column per group, showing the group's name and number of cards. For select and multi-select fields, the columns follow the order of the field's options and include options that no record uses yet. Click **+** at the top of a column, or **New** at its bottom, to add a record that already has that column's value.
+
+## Gantt
+
+The Gantt chart places each record on a timeline. Choose the fields it uses in its toolbar:
+
+- **Start**: the date field where a bar begins. If the class has only one date field, this is called **Timeline**.
+- **End**: the date field where a bar ends, offered when the class has two or more date fields.
+- **Progress**: a progress field that fills each bar, or **None**.
+
+Date and date-and-time fields can be used. At first, Zditor uses the first and second date fields and the first progress field. A record that starts and ends on the same day, or has no end date, is shown as a milestone. A record without a start date shows only its name.
+
+Use **Zoom Out** and **Zoom In**, or hold `Ctrl` and scroll, to change the scale; zoomed out, the timeline is marked in weeks instead of days. **Today** scrolls to the current date. Today is marked on the timeline, and so are weekends while it shows days. Click a name in the **Task Name** column to open the record.
+
+## Add and delete records
+
+<Note>
+  **New Record** and **New** create a file named `untitled_<timestamp>.md` in the root folder of the workspace, with the class and the fields from the schema file. Rename or move it like any other file. To create a named record in the current document's folder, use **Create Row** in the `#` menu; see [SuperTag](/en/supertag).
+</Note>
+
+<Warning>
+  Deleting a record with **Delete**, **Delete Row**, or **Delete file** deletes its Markdown file from the workspace. Zditor does not ask you to confirm.
+</Warning>
+
+## iPhone and iPad
+
+On iPhone and iPad, data views use native controls. The view switcher, **Search**, and **More** share one toolbar, where the selected view is shown in your theme color. On iPhone it floats at the bottom of the screen and the records scroll underneath it; on iPad it sits in the top row with the page's actions. **More** holds **Sort**, **Filter**, **Group**, **Columns** (with **Show All** and **Hide All**), **Column order**, **Refresh**, and **Export CSV**.
+
+The button at the top of the page depends on the view:
+
+- **Table**: tap **Edit** to select rows. A selection column appears on the left, and the bar at the bottom has **Select All** (touch and hold it for **Export**) and **Delete**. Tap **Done** when you are finished. Outside selection, tap a cell to edit its value, a column header to edit the field, or a row's ⋯ for **Open File** and **Delete Row**.
+- **Gallery**: tap **New Record** (+) to add a record; when the gallery is grouped, choose the group first. Covers stored in your workspace load in the background. Tap a card's ⋯ for **Open File**, **Change Cover** and the record's other images, **Toggle Tone**, and **Delete Row**.
+- **Gantt**: tap **More** to choose the **Start**, **End**, and **Progress** fields, jump to **Today**, or **Zoom Out** and **Zoom In**.
+
+## Android
+
+On Android, a bar at the bottom of the data view holds the search field and buttons for the view, **Sort**, **Filter**, **Group**, and **More Actions**, which open native menus. **More Actions** has **Columns**, **Column order**, **Refresh**, and **Export CSV**. Each gallery card and table row has a ⋯ button: rows offer **Open File** and **Delete Row**, and cards also offer **Change Cover** and **Toggle Tone**.

@@ -50,10 +50,10 @@ El archivo soltado se inserta como un **nodo de adjunto** que enlaza al archivo 
 
 Para mostrar el archivo como imagen, vídeo, reproductor de audio o lienzo:
 
-1. Haz clic en el adjunto, abre su menú **More** y elige **Convert to Link**.
-2. Haz clic en el nuevo enlace y usa el botón correspondiente de la barra de herramientas del enlace: **Convert to image**, **Convert to video**, **Convert to audio** o **Convert to canvas**. Solo aparecen los botones que corresponden al tipo de archivo.
+1. Haz clic en el adjunto, abre su menú **Más** y elige **Convertir en enlace**.
+2. Haz clic en el nuevo enlace y usa el botón correspondiente de la barra de herramientas del enlace: **Convertir en imagen**, **Convertir en vídeo**, **Convertir en audio** o **Convertir en lienzo**. Solo aparecen los botones que corresponden al tipo de archivo.
 
-En un archivo de lienzo (`.excalidraw`), el menú **More** del adjunto también ofrece directamente **Convert to Canvas**.
+En un archivo de lienzo (`.excalidraw`), el menú **Más** del adjunto también ofrece directamente **Convertir en lienzo**.
 
 Es útil cuando quieres insertar primero y decidir después cómo se presenta.
 
@@ -69,7 +69,7 @@ Zditor los inserta según su tipo:
 - Archivos de lienzo (`.excalidraw`) -> nodos de lienzo
 - Otros archivos -> nodos de adjunto
 
-Zditor guarda una copia de cada archivo soltado en el lugar definido en **Settings → Integrations → Image hosting & uploads**. Es la forma más rápida de llevar recursos locales a tus notas o documentos.
+Zditor guarda una copia de cada archivo soltado en el lugar definido en **Ajustes → Integraciones → Imágenes y subidas**. Es la forma más rápida de llevar recursos locales a tus notas o documentos.
 
 #### 4. Arrastrar nodos entre documentos Markdown
 
@@ -132,11 +132,15 @@ Una lista se mueve entera. Para mover un solo elemento de la lista, usa `Alt-Arr
 Puedes empezar a arrastrar desde dos sitios:
 
 - **Margen izquierdo**: el controlador que aparece al pasar el puntero, en cualquier bloque de nivel superior
-- **Barra de herramientas**: el botón **Drag** de la barra de herramientas de una imagen, vídeo, archivo de audio, adjunto, lienzo, contenido incrustado, bloque de código, tabla, bloque HTML o fórmula seleccionados
+- **Barra de herramientas**: el botón **Arrastrar** de la barra de herramientas de una imagen, vídeo, archivo de audio, adjunto, lienzo, contenido incrustado, bloque de código, tabla, bloque HTML o fórmula seleccionados
 
 <Tip>
   El valor principal de arrastrar y soltar es la edición estructural. Es mucho más rápido que cortar y pegar cuando reorganizas notas largas, borradores o esquemas.
 </Tip>
+
+### Mover una pestaña al otro panel
+
+En el escritorio, la barra de título de cada panel del editor tiene un botón **Arrastrar pestaña** junto a **Cerrar pestaña**. Arrástralo a la mitad izquierda o derecha del área del editor para mover a ese lado la pestaña actual del panel.
 
 ### Más información
 
@@ -189,7 +193,7 @@ Los atajos son especialmente útiles cuando:
 - No quieres perder el ritmo apartando las manos del teclado
 - Repites la misma operación muchas veces
 
-Para ver la lista completa y cambiar las asignaciones en **Settings → Personal → Keyboard shortcuts**, consulta [Atajos de teclado](/es/keyboard-shortcuts).
+Para ver la lista completa y cambiar las asignaciones en **Ajustes → Personal → Atajos de teclado**, consulta [Atajos de teclado](/es/keyboard-shortcuts).
 
 ## Menús de activación
 
@@ -201,12 +205,12 @@ En un documento Markdown, escribe `/` al principio de una línea o después de u
 
 El menú contiene:
 
-- **Heading 1** a **Heading 3**, y **Heading 4-6**
-- **List**: lista de tareas, lista con viñetas y lista numerada
-- **Media**: imagen, vídeo, audio, lienzo y archivo adjunto, cada uno elegido con un selector de archivos
-- **MetaInfo**: un bloque de frontmatter al principio del documento
-- **Code Block**: tabla, HTML, cita, bloque de código, fórmula en bloque, separador, salto de página y un diagrama Mermaid
-- **Info**: avisos de tipo información, nota, advertencia, consejo y error
+- **Título 1** a **Título 3**, y **Título 4-6**
+- **Lista**: lista de tareas, lista con viñetas y lista numerada
+- **Multimedia**: imagen, vídeo, audio, lienzo y archivo adjunto, cada uno elegido con un selector de archivos
+- **Metainformación**: un bloque de frontmatter al principio del documento
+- **Bloque de código**: tabla, HTML, cita, bloque de código, fórmula en bloque, separador, salto de página y un diagrama Mermaid
+- **Información**: avisos de tipo información, nota, advertencia, consejo y error
 - **Templates**: aparece cuando tienes documentos con `template: true` en su frontmatter. Al elegir una plantilla, el contenido del documento actual se sustituye por ella.
 
 Esto te ayuda a:
@@ -221,11 +225,13 @@ En el cuadro de mensaje del agente, `/` muestra en cambio los comandos de la con
 
 Además de `/`, el editor ofrece otros menús de activación habituales:
 
-- `@`: enlaza a un archivo Markdown o PDF del espacio de trabajo. En un PDF con resaltados, también puedes elegir un resaltado para insertarlo como tarjeta PDF.
-- `#`: inserta o crea elementos de SuperTag
+- `@`: enlaza a un archivo Markdown o PDF del espacio de trabajo. Los archivos que están en subcarpetas muestran su carpeta. En un PDF con resaltados, también puedes elegir un resaltado para insertarlo como tarjeta PDF.
+- `#`: inserta o crea elementos de SuperTag. Después de un espacio, `#` abre el menú al instante. Al principio de una línea, el menú se abre cuando escribes un nombre de etiqueta después del `#`, así que `##` o `###` seguidos de un espacio siguen creando un título. Si eliges **Crear tabla** o **Crear fila**, con `Enter` o con un clic, se abre un campo para el nuevo nombre.
 - `:`: abre el selector de emojis; sigue escribiendo para filtrar los emojis por nombre
 
-Cada menú se puede desactivar en **Settings → Editor → Markdown Editor**, con las opciones **Command menu (/)**, **Link menu (@)**, **Object menu (#)** y **Emoji menu (:)**.
+Cada vez que se abre el menú `/`, `@` o `#`, Zditor busca en el espacio de trabajo archivos nuevos y renombrados, así que los archivos que acabas de añadir aparecen en el menú.
+
+Cada menú se puede desactivar en **Ajustes → Editor → Editor de Markdown**, con las opciones **Menú de comandos (/)**, **Menú de enlaces (@)**, **Menú de objetos (#)** y **Menú de emojis (:)**.
 
 <Tip>
   Si repites a menudo las mismas acciones en el editor, los menús de activación suelen ser más rápidos y fiables que volver a escribir la misma sintaxis cada vez.
@@ -259,7 +265,7 @@ Así, a menudo no necesitas recordar toda la sintaxis de antemano. Un patrón ha
 1. Seleccionar primero el contenido
 2. Usar la barra de herramientas para aplicar o ajustar la acción
 
-Para ocultar estas barras, desactiva **Selection toolbar** en **Settings → Editor → Markdown Editor**.
+Para ocultar estas barras, desactiva **Barra de herramientas de selección** en **Ajustes → Editor → Editor de Markdown**.
 
 ### Comportamiento de las barras de herramientas
 
@@ -277,7 +283,7 @@ Para ocultar estas barras, desactiva **Selection toolbar** en **Settings → Edi
   </Accordion>
 
   <Accordion title="Pueden pasar la selección al agente" icon="sparkles">
-    Muchas barras incluyen un botón **ASK AI**, que abre el agente junto al documento con tu selección adjunta. Las indicaciones que añadas en **Settings → AI → AI Toolbar Prompts** aparecen como botones adicionales en las barras.
+    Muchas barras incluyen un botón **Preguntar a la IA**, que abre el agente junto al documento con tu selección adjunta. Las indicaciones que añadas en **Ajustes → IA → Indicaciones de IA** aparecen como botones adicionales en las barras.
   </Accordion>
 </AccordionGroup>
 

@@ -50,31 +50,31 @@ The agent already works with your files, PDFs and canvases, runs commands and op
 
 Each server in the list has a switch. When a server is off, it shows as **Disabled**, and conversations don't connect to it or load its tools. The server's form has the same switch under **Status**.
 
-Changes apply from the agent's next turn, also in conversations that are already open. To change a server, click **Edit**. **Discard** drops unsaved changes, and **Delete** followed by **Confirm delete** removes the server.
+Changes apply from the agent's next turn, also in conversations that are already open. To change a server, click **Edit**. On the desktop, **Discard** drops unsaved changes, and **Delete** followed by **Confirm delete** removes the server.
 
 ## Use MCP tools in a conversation
 
 You don't choose servers for each conversation: every enabled server is available in every Agent conversation. The agent looks up a server's tools when a task needs them, and naming the server or the tool in your request helps it choose.
 
 - In **Always ask** mode, each MCP tool call needs your approval. Reading the resources a server offers doesn't.
-- A server can ask you for information while it works. The conversation then shows a form from that server: fill it in and click **Submit**, or click **Decline**. If the server asks you to visit a web page, **Open and continue** opens it.
+- When a conversation starts its servers, **Status**, below the message box, shows whether each one is starting, ready or failed, with the error if it failed.
 
-## On iPhone and iPad
+## On iPhone, iPad and Android
 
-Zditor can't start programs on iPhone and iPad, so use **HTTP** or **SSE** servers there.
+Stdio servers aren't available on these devices, so use **HTTP** or **SSE** servers there. A server opens in a form with **Test connection** and **Save**. Enter environment variables and request headers under **Variables and headers**, one `NAME=VALUE` pair per line.
 
 ## The former built-in Zditor MCP service
 
 <Note>
-  Earlier versions of Zditor came with a built-in MCP service that offered tools such as `open_file`, `list_supertag_classes`, `list_agent_sessions` and `generate_image`. It's no longer part of Zditor. The agent has its own tools for working with Zditor instead: it can read your workspace and open tabs, open files, switch and close tabs, change settings, and work with PDFs and canvases. The SuperTag, session-history and image tools have no built-in replacement. A server named `zditor` left from an earlier setup is removed automatically, and the name is reserved.
+  Earlier versions of Zditor came with a built-in MCP service that offered tools such as `open_file`, `list_supertag_classes`, `list_agent_sessions` and `generate_image`. It's no longer part of Zditor. The agent has its own tools for working with Zditor instead: it can read your workspace and open tabs, open files, switch and close tabs, change settings, and work with PDFs and canvases. It can also list your other chats and send them messages, and generate images once image generation is set up in **Settings → AI → Image generation**. The SuperTag tools have no built-in replacement. A server named `zditor` left from an earlier setup is removed automatically, and the name is reserved.
 </Note>
 
 ## Permissions and safety
 
 - Enable only the servers a task needs, and turn off the ones you aren't using.
 - Keep **Always ask** for servers whose tools can change things.
-- Put tokens and keys in **Environment variables** or **Request headers**, not in your messages. The form hides their values until you show them.
-- Server settings, including those values, are saved on this device. If you back up **Connections and credentials** in **Settings → Personal → Sync**, they're included in the encrypted backup.
+- Put tokens and keys in **Environment variables** or **Request headers**, not in your messages. The form hides their values until you show them. When the agent reads your MCP settings, it sees the names of these variables and headers but not their values, and not a server's command or arguments.
+- Server settings, including those values, are saved on this device. If you back up **Connections and credentials** in **Settings → Personal → Sync** (available with Plus or Pro), they're included in the encrypted backup.
 - Prefer tokens with a limited scope, and rotate them regularly.
 
 ## FAQ
@@ -82,6 +82,8 @@ Zditor can't start programs on iPhone and iPad, so use **HTTP** or **SSE** serve
 <AccordionGroup>
   <Accordion title="Test connection fails for a Stdio server" icon="terminal">
     Zditor doesn't show the server's own error output, so run the same command in a terminal to see what goes wrong. If the program isn't found, enter its full path in **Command**. Apps opened from the Dock or Finder may not see the same `PATH` as your terminal: if the server needs other programs, such as Node.js for `npx`, add a `PATH` environment variable set to the output of `echo $PATH` in your terminal.
+
+    In a conversation, a Stdio server starts in the conversation's workspace folder. **Test connection** starts it in the current workspace folder, or in your home folder if no workspace is open, and gives up after 45 seconds.
   </Accordion>
 
   <Accordion title="Test connection fails for an HTTP or SSE server" icon="globe">
@@ -93,6 +95,10 @@ Zditor can't start programs on iPhone and iPad, so use **HTTP** or **SSE** serve
   </Accordion>
 
   <Accordion title="Replies got slower after adding servers" icon="hourglass-half">
-    Zditor starts every enabled server before the agent's first turn in a conversation, and again after you change the server list, so a slow server delays the reply. Turn off the servers you don't need.
+    Each conversation starts its own copy of every enabled server before the agent's first turn, and again after you change the server list, so a slow server delays the reply. If getting the tools ready takes longer than 60 seconds, the turn fails with “tool preparation timed out after 60 seconds”. Turn off the servers you don't need.
+  </Accordion>
+
+  <Accordion title="A server failed to start in a conversation" icon="rotate">
+    **Status**, below the message box, shows the error. A server that failed to start isn't tried again in that conversation until you change the MCP settings, for example by turning the server off and on again.
   </Accordion>
 </AccordionGroup>

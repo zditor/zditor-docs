@@ -18,81 +18,87 @@ El agente ya trabaja con tus archivos, PDF y lienzos, ejecuta comandos y maneja 
 
 <Steps>
   <Step title="Abre los ajustes de MCP">
-    Abre **Settings → AI → MCP Servers** y haz clic en **Add server**.
+    Abre **Ajustes → IA → Servidores MCP** y haz clic en **Añadir servidor**.
   </Step>
 
   <Step title="Ponle nombre al servidor">
-    Introduce un **Server name**. Identifica al servidor en las listas, en las actualizaciones de estado y en las llamadas a herramientas, y debe ser único. El nombre `zditor` está reservado.
+    Introduce un **Nombre del servidor**. Identifica al servidor en las listas, en las actualizaciones de estado y en las llamadas a herramientas, y debe ser único. El nombre `zditor` está reservado.
   </Step>
 
   <Step title="Elige cómo conectarte">
-    En **Transport**, elige **Stdio** para que Zditor inicie el servidor como un programa en tu equipo, o **HTTP** o **SSE** para conectarte a un servidor en una dirección web. Después, rellena los campos de ese transporte, que se describen en la tabla siguiente.
+    En **Transporte**, elige **Stdio** para que Zditor inicie el servidor como un programa en tu equipo, o **HTTP** o **SSE** para conectarte a un servidor en una dirección web. Después, rellena los campos de ese transporte, que se describen en la tabla siguiente.
   </Step>
 
   <Step title="Prueba y guarda">
-    Haz clic en **Test connection**. Si funciona, Zditor indica cuántas herramientas ha encontrado. Después, haz clic en **Save**.
+    Haz clic en **Probar conexión**. Si funciona, Zditor indica cuántas herramientas ha encontrado. Después, haz clic en **Guardar**.
   </Step>
 </Steps>
 
 | Campo | Transporte | Qué introducir |
 | :--- | :--- | :--- |
-| **Command** | Stdio | El programa que inicia el servidor, como `npx` o la ruta completa de un ejecutable. Obligatorio. |
-| **Arguments** | Stdio | Argumentos de línea de comandos para el programa. Pon entre comillas los valores que contengan espacios. |
-| **Environment variables** | Stdio | Nombres y valores que se definen para el proceso del servidor, como un token de API. |
-| **Endpoint URL** | HTTP, SSE | La dirección `http://` o `https://` completa del servidor. Obligatorio. |
-| **Request headers** | HTTP, SSE | Nombres y valores que se envían con cada solicitud, normalmente `Authorization` con un token de tipo Bearer. |
+| **Comando** | Stdio | El programa que inicia el servidor, como `npx` o la ruta completa de un ejecutable. Obligatorio. |
+| **Argumentos** | Stdio | Argumentos de línea de comandos para el programa. Pon entre comillas los valores que contengan espacios. |
+| **Variables de entorno** | Stdio | Nombres y valores que se definen para el proceso del servidor, como un token de API. |
+| **URL del endpoint** | HTTP, SSE | La dirección `http://` o `https://` completa del servidor. Obligatorio. |
+| **Encabezados de la solicitud** | HTTP, SSE | Nombres y valores que se envían con cada solicitud, normalmente `Authorization` con un token de tipo Bearer. |
 
 <Tip>
-  También puedes pedir al agente que añada, cambie o elimine un servidor MCP por ti. Cambiar los ajustes requiere tu aprobación en el modo **Always ask**.
+  También puedes pedir al agente que añada, cambie o elimine un servidor MCP por ti. Cambiar los ajustes requiere tu aprobación en el modo **Preguntar siempre**.
 </Tip>
 
 ## Activar y desactivar servidores
 
-Cada servidor de la lista tiene un interruptor. Cuando un servidor está desactivado, aparece como **Disabled**, y las conversaciones no se conectan a él ni cargan sus herramientas. El formulario del servidor tiene el mismo interruptor en **Status**.
+Cada servidor de la lista tiene un interruptor. Cuando un servidor está desactivado, aparece como **Desactivado**, y las conversaciones no se conectan a él ni cargan sus herramientas. El formulario del servidor tiene el mismo interruptor en **Estado**.
 
-Los cambios se aplican a partir del siguiente turno del agente, también en las conversaciones que ya están abiertas. Para cambiar un servidor, haz clic en **Edit**. **Discard** descarta los cambios sin guardar, y **Delete** seguido de **Confirm delete** elimina el servidor.
+Los cambios se aplican a partir del siguiente turno del agente, también en las conversaciones que ya están abiertas. Para cambiar un servidor, haz clic en **Editar**. En el escritorio, **Descartar** descarta los cambios sin guardar, y **Eliminar** seguido de **Confirmar eliminación** elimina el servidor.
 
 ## Usar herramientas MCP en una conversación
 
 No eliges servidores para cada conversación: todos los servidores activados están disponibles en todas las conversaciones de agente. El agente consulta las herramientas de un servidor cuando una tarea las necesita, y nombrar el servidor o la herramienta en tu solicitud le ayuda a elegir.
 
-- En el modo **Always ask**, cada llamada a una herramienta MCP necesita tu aprobación. Leer los recursos que ofrece un servidor no la necesita.
-- Un servidor puede pedirte información mientras trabaja. La conversación muestra entonces un formulario de ese servidor: rellénalo y haz clic en **Submit**, o haz clic en **Decline**. Si el servidor te pide que visites una página web, **Open and continue** la abre.
+- En el modo **Preguntar siempre**, cada llamada a una herramienta MCP necesita tu aprobación. Leer los recursos que ofrece un servidor no la necesita.
+- Cuando una conversación inicia sus servidores, **Estado**, debajo del cuadro de mensaje, muestra si cada uno se está iniciando, está listo o ha fallado, y en ese caso, el error.
 
-## En iPhone y iPad
+## En iPhone, iPad y Android
 
-Zditor no puede iniciar programas en iPhone ni en iPad, así que usa allí servidores **HTTP** o **SSE**.
+Los servidores Stdio no están disponibles en estos dispositivos, así que usa allí servidores **HTTP** o **SSE**. Cada servidor se abre en un formulario con **Probar conexión** y **Guardar**. Introduce las variables de entorno y los encabezados de la solicitud en **Variables y encabezados**, un par `NAME=VALUE` por línea.
 
 ## El antiguo servicio MCP integrado de Zditor
 
 <Note>
-  Las versiones anteriores de Zditor incluían un servicio MCP integrado que ofrecía herramientas como `open_file`, `list_supertag_classes`, `list_agent_sessions` y `generate_image`. Ya no forma parte de Zditor. En su lugar, el agente tiene sus propias herramientas para trabajar con Zditor: puede leer tu espacio de trabajo y las pestañas abiertas, abrir archivos, cambiar de pestaña y cerrarlas, cambiar ajustes y trabajar con PDF y lienzos. Las herramientas de SuperTag, de historial de sesiones y de imágenes no tienen sustituto integrado. Un servidor llamado `zditor` que quede de una configuración anterior se elimina automáticamente, y el nombre está reservado.
+  Las versiones anteriores de Zditor incluían un servicio MCP integrado que ofrecía herramientas como `open_file`, `list_supertag_classes`, `list_agent_sessions` y `generate_image`. Ya no forma parte de Zditor. En su lugar, el agente tiene sus propias herramientas para trabajar con Zditor: puede leer tu espacio de trabajo y las pestañas abiertas, abrir archivos, cambiar de pestaña y cerrarlas, cambiar ajustes y trabajar con PDF y lienzos. También puede listar tus otros chats y enviarles mensajes, y generar imágenes una vez configurada la generación de imágenes en **Ajustes → IA → Generación de imágenes**. Las herramientas de SuperTag no tienen sustituto integrado. Un servidor llamado `zditor` que quede de una configuración anterior se elimina automáticamente, y el nombre está reservado.
 </Note>
 
 ## Permisos y seguridad
 
 - Activa solo los servidores que necesite una tarea y desactiva los que no estés usando.
-- Mantén **Always ask** para los servidores cuyas herramientas pueden cambiar cosas.
-- Pon los tokens y las claves en **Environment variables** o **Request headers**, no en tus mensajes. El formulario oculta sus valores hasta que los muestras.
-- Los ajustes de los servidores, incluidos esos valores, se guardan en este dispositivo. Si haces una copia de seguridad de **Connections and credentials** en **Settings → Personal → Sync**, se incluyen en la copia de seguridad cifrada.
+- Mantén **Preguntar siempre** para los servidores cuyas herramientas pueden cambiar cosas.
+- Pon los tokens y las claves en **Variables de entorno** o **Encabezados de la solicitud**, no en tus mensajes. El formulario oculta sus valores hasta que los muestras. Cuando el agente lee tus ajustes de MCP, ve los nombres de estas variables y encabezados, pero no sus valores, ni tampoco el comando o los argumentos de un servidor.
+- Los ajustes de los servidores, incluidos esos valores, se guardan en este dispositivo. Si haces una copia de seguridad de **Conexiones y credenciales** en **Ajustes → Personal → Sincronización** (disponible con Plus o Pro), se incluyen en la copia de seguridad cifrada.
 - Usa preferiblemente tokens con un alcance limitado y renuévalos con regularidad.
 
 ## Preguntas frecuentes
 
 <AccordionGroup>
-  <Accordion title="Test connection falla con un servidor Stdio" icon="terminal">
-    Zditor no muestra la salida de errores del propio servidor, así que ejecuta el mismo comando en una ventana de terminal para ver qué falla. Si no se encuentra el programa, introduce su ruta completa en **Command**. Puede que las aplicaciones abiertas desde el Dock o el Finder no vean el mismo `PATH` que tu terminal: si el servidor necesita otros programas, como Node.js para `npx`, añade una variable de entorno `PATH` con el resultado de `echo $PATH` en tu terminal.
+  <Accordion title="«Probar conexión» falla con un servidor Stdio" icon="terminal">
+    Zditor no muestra la salida de errores del propio servidor, así que ejecuta el mismo comando en una ventana de terminal para ver qué falla. Si no se encuentra el programa, introduce su ruta completa en **Comando**. Puede que las aplicaciones abiertas desde el Dock o el Finder no vean el mismo `PATH` que tu terminal: si el servidor necesita otros programas, como Node.js para `npx`, añade una variable de entorno `PATH` con el resultado de `echo $PATH` en tu terminal.
+
+    En una conversación, un servidor Stdio se inicia en la carpeta del espacio de trabajo de la conversación. **Probar conexión** lo inicia en la carpeta del espacio de trabajo actual, o en tu carpeta personal si no hay ningún espacio de trabajo abierto, y deja de intentarlo a los 45 segundos.
   </Accordion>
 
-  <Accordion title="Test connection falla con un servidor HTTP o SSE" icon="globe">
-    Revisa la **Endpoint URL** y los **Request headers**, por ejemplo si hay un token caducado. Zditor envía todas las solicitudes a la URL del endpoint como HTTP POST y acepta respuestas JSON o de tipo event-stream, así que un servidor que solo admita el antiguo transporte SSE, con una dirección aparte para su flujo de eventos, puede no conectarse. Usa la dirección Streamable HTTP del servidor, si la tiene.
+  <Accordion title="«Probar conexión» falla con un servidor HTTP o SSE" icon="globe">
+    Revisa la **URL del endpoint** y los **Encabezados de la solicitud**, por ejemplo si hay un token caducado. Zditor envía todas las solicitudes a la URL del endpoint como HTTP POST y acepta respuestas JSON o de tipo event-stream, así que un servidor que solo admita el antiguo transporte SSE, con una dirección aparte para su flujo de eventos, puede no conectarse. Usa la dirección Streamable HTTP del servidor, si la tiene.
   </Accordion>
 
   <Accordion title="El servidor está conectado, pero el agente no lo usa" icon="question">
-    Comprueba que su interruptor está activado y que **Test connection** encuentra herramientas. Después, nombra el servidor o la herramienta en tu solicitud: el agente consulta las herramientas MCP cuando decide que una tarea las necesita.
+    Comprueba que su interruptor está activado y que **Probar conexión** encuentra herramientas. Después, nombra el servidor o la herramienta en tu solicitud: el agente consulta las herramientas MCP cuando decide que una tarea las necesita.
   </Accordion>
 
   <Accordion title="Las respuestas son más lentas desde que añadí servidores" icon="hourglass-half">
-    Zditor inicia todos los servidores activados antes del primer turno del agente en una conversación, y de nuevo cuando cambias la lista de servidores, así que un servidor lento retrasa la respuesta. Desactiva los servidores que no necesites.
+    Cada conversación inicia su propia copia de todos los servidores activados antes del primer turno del agente, y de nuevo cuando cambias la lista de servidores, así que un servidor lento retrasa la respuesta. Si preparar las herramientas tarda más de 60 segundos, el turno falla con «tool preparation timed out after 60 seconds». Desactiva los servidores que no necesites.
+  </Accordion>
+
+  <Accordion title="Un servidor no se pudo iniciar en una conversación" icon="rotate">
+    **Estado**, debajo del cuadro de mensaje, muestra el error. Un servidor que no se pudo iniciar no se vuelve a intentar en esa conversación hasta que cambies los ajustes de MCP, por ejemplo desactivando el servidor y volviendo a activarlo.
   </Accordion>
 </AccordionGroup>

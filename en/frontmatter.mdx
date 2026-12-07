@@ -105,17 +105,22 @@ Document content starts here...
 
 ## Visual editor
 
-Zditor provides a table-style Frontmatter editor so you do not need to hand-author YAML for every change. To open it, click **Edit properties** (the tag icon) in the title bar of a Markdown document in rich text or split view. The document must be editable.
+Zditor provides a table-style Frontmatter editor, the **Document properties** dialog, so you do not need to hand-author YAML for every change. The document must be editable. To open it:
+
+- On desktop, click **Edit properties** (the tag icon) in the title bar of a Markdown document in rich text or split view. The cover toolbar has the same button.
+- On iPhone, iPad and Android, tap **⋯** at the top of the note and choose **Properties**. The properties open in a full-screen form: each property shows its value and a **Property settings** switch for its key, type, display name, description and options. Tap **Apply** to save.
 
 ### Properties table
 
-The **Properties** tab of **Document properties** lists the fields in a table with these columns:
+**Document properties** lists all properties in one table with these columns:
 
-- **Property** for the field's display name, with its key underneath when they differ
-- **Type** for the field kind
-- **Value** for the current value, edited with a control that suits the type
+- **Property** for the field's display name; hover over it to see the key
+- **Value** for the current value, edited with a control that suits the type, such as a switch, a progress slider, a date picker, or a list where you type an item and press `Enter`
+- **Type** for the field kind; choose another type from its menu to change it
 
-The gear button at the end of a row opens the property settings:
+The header settings `row`, `col`, `warm`, `warmDark`, and `display` come first in the table when the document has them.
+
+The gear button at the end of a row opens the **Property settings** panel:
 
 - **Property key** for the field name; click **Update key** to rename it
 - **Display name** for the label shown in the editor
@@ -123,7 +128,7 @@ The gear button at the end of a row opens the property settings:
 - **Options** for `select` and `multiselect` values
 - **Delete property** to remove the field
 
-Above the table you can search the properties, click **Export CSV**, and click **Layout fields** to also show the header settings `row`, `col`, `warm`, `warmDark`, and `display`, which are hidden by default.
+Above the table you can search the properties, click **Export CSV**, and click **Add property** (+). To remove several properties at once, click **Edit properties** (the pencil), tick the properties or **Select all**, click **Delete selected**, and then click **Done**.
 
 If you change a field's type and its value cannot be converted, Zditor asks whether to **Keep value** or **Reset value and change type**.
 
@@ -133,7 +138,7 @@ Changes are saved only when you click **Apply**, or press `Cmd + Enter` (`Ctrl +
 
 <AccordionGroup>
   <Accordion title="Add a custom field" icon="plus" defaultOpen>
-    Click **Add property**, enter a **Property key**, pick a **Type**, and optionally a **Display name** and **Field description**. Then click **Add property** in the panel.
+    Click **Add property**, enter a **Property key**, pick a **Type**, and optionally a **Display name**, a **Field description**, and **Options** for `select` and `multiselect` fields. Then click **Add property** in the panel.
   </Accordion>
 
   <Accordion title="Add predefined fields" icon="ellipsis">
@@ -158,16 +163,16 @@ Changes are saved only when you click **Apply**, or press `Cmd + Enter` (`Ctrl +
   </Accordion>
 </AccordionGroup>
 
-### Header layout
+### Document header
 
-The **Header layout** tab decides how the properties appear above the document:
+Zditor shows the properties as a header above the document. These properties, which you add with the presets of the same name, control the header:
 
-- **Cover image**: the image behind the header. Without one, the header uses a plain text layout.
-- **Title area**: the properties shown as **Eyebrow**, **Title**, and **Description**. They are saved in `col`.
-- **Information row**: the properties shown in a row below the title, in the order you set. Drag them or use the arrow buttons to reorder them, and use **Add to information row…** to add more. They are saved in `row`.
-- **Show property summary** and **Warm tone** switches, saved in `display` and `warm`.
+- **Title area** (`col`): open its settings with the gear button and choose the properties shown as **Eyebrow**, **Title**, and **Description**, or **None**.
+- **Information row** (`row`): its settings list the properties shown in a row below the title, in order. Drag them or use the arrow buttons to reorder them, remove one with its × button, and use **Add to information row…** to add more.
+- **Show property summary** (`display`) and **Warm tone** (`warm`): switches in the **Value** column.
+- **Cover** (`cover`): the image behind the header, described below. Without one, the header uses a plain text layout.
 
-Until you set them, the title area shows `subject`, `title`, and `description`, and the information row shows `avatar`, `author`, `updated`, `created`, and `tags` when they have values. Up to four other properties with values appear as a summary under the header.
+Until you set them, the title area shows `subject`, `title`, and `description`, and the information row shows `avatar`, `author`, `updated`, `created`, and `tags` when they have values. When you add **Title area** or **Information row**, it starts with this layout. Up to four other properties with values appear as a summary under the header, followed by a count of any others.
 
 ## Cover image
 
@@ -175,13 +180,13 @@ Use the `cover` field to add a document cover image.
 
 <Steps>
   <Step title="Add the cover field">
-    Open **Document properties**, go to **Header layout**, and click **Choose image** under **Cover image**. You can also type a path or URL into the field. Zditor stores it in a `cover` field of type `asset`.
+    In **Document properties**, click **Add property**, choose **Cover** under **Property preset**, and click **Add property** in the panel. Zditor adds a `cover` field of type `asset`.
   </Step>
   <Step title="Choose an image">
-    The image picker has three tabs: **Upload** to add an image from your computer, **Library** to search images in the workspace, and **Link** to paste an image URL and click **Apply**.
+    In the **Value** column, click the image thumbnail (**Choose image**) to open the image picker, or type a path or URL into the field beside it. The image picker has three tabs: **Upload** to add an image from your device, **Library** to search images in the workspace, and **Link** to paste an image URL and click **Apply**. Then click **Apply** in **Document properties** to save the change.
   </Step>
   <Step title="Adjust the theme">
-    Hover over the cover to show its toolbar, then click **Toggle Tone** to switch between a warm and a cool tone. The warm tone uses dark text for light images; the cool tone uses white text for dark images. The same toolbar has **Change Cover**, **Edit properties**, **Copy Meta Information**, **Refresh**, and **Delete Meta Information**.
+    The cover has a toolbar in its top-right corner. Click **Toggle Tone** to switch between a warm and a cool tone. The warm tone uses dark text for light images; the cool tone uses white text for dark images. The same toolbar has **Change Cover**, **Edit properties**, **Copy Meta Information**, **Refresh**, and **Delete Meta Information**, and the arrow at its end collapses or expands it. On iPhone, iPad and Android, tap the cover to show these actions in the toolbar.
   </Step>
 </Steps>
 

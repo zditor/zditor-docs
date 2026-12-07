@@ -1,0 +1,148 @@
+---
+title: "Computer Use"
+description: "Laissez l’agent de Zditor piloter d’autres applications sous macOS et Windows, et lire les onglets de navigateur que vous partagez avec lui."
+icon: "computer-mouse"
+---
+
+Avec Computer Use, l’agent de Zditor peut travailler dans d’autres applications de votre ordinateur : il observe leurs fenêtres, et y clique, saisit du texte et fait défiler. Il peut aussi lire un onglet de navigateur que vous choisissez de partager. Computer Use fonctionne dans l’application de bureau Zditor sous macOS et Windows, dans un espace de travail local.
+
+<Warning>
+  Dans les autres applications, l’agent agit avec vos comptes et vos données. Lisez chaque demande d’approbation avant de l’autoriser, et conservez le mode d’autorisation **Toujours demander**, sauf si vous faites confiance à la tâche.
+</Warning>
+
+## Activer ou désactiver
+
+Computer Use est un plugin, activé par défaut. Pour le désactiver, ouvrez **Réglages → Intégrations → Plugins** et, sous **Extensions de l’agent**, désactivez **Computer Use**.
+
+Le désactiver retire les outils informatiques de l’agent de toutes les conversations, met fin à une étape en cours sur l’ordinateur et met fin à tous les partages d’onglets. Après l’avoir réactivé, partagez de nouveau vos onglets.
+
+## Avant de commencer
+
+<Tabs>
+<Tab title="macOS">
+  Zditor a besoin de deux autorisations macOS. macOS vous les demande la première fois que l’agent en a besoin :
+
+  - **Accessibilité**, pour lire les fenêtres des autres applications et les piloter.
+  - **Enregistrement de l’écran**, pour faire des captures d’écran.
+
+  Vous pouvez les accorder ou les retirer à tout moment dans **Réglages Système → Confidentialité et sécurité**. Si l’une d’elles manque, l’étape dans la conversation affiche **macOS bloque l’utilisation de l’ordinateur :** avec un bouton, comme **Ouvrir Accessibilité**, qui ouvre la page correspondante des Réglages Système. Après avoir modifié l’autorisation Enregistrement de l’écran, redémarrez Zditor si macOS vous le demande.
+</Tab>
+
+<Tab title="Windows">
+  Windows ne nécessite aucune autorisation supplémentaire. Pour naviguer sur le Web, l’agent utilise Microsoft Edge, ou Google Chrome si Edge n’est pas installé.
+</Tab>
+</Tabs>
+
+## Ce que l’agent peut faire
+
+Décrivez la tâche dans votre demande, et nommez l’application si c’est important. L’agent décide lui-même quand une tâche nécessite une autre application.
+
+- **Observer** : lister les applications et les fenêtres ouvertes, lire l’interface d’une application et faire des captures d’écran.
+- **Agir** : ouvrir une application ou la mettre au premier plan, cliquer, faire glisser, saisir du texte, appuyer sur des touches et des raccourcis, et faire défiler.
+- **Lire les onglets partagés** : lire le texte d’un onglet de navigateur que vous partagez et capturer ce qu’il affiche. Voir [Partager un onglet de navigateur](#partager-un-onglet-de-navigateur).
+
+Un curseur et une mise en évidence indiquent où l’agent travaille.
+
+<Tabs>
+<Tab title="macOS">
+  L’agent travaille en arrière-plan : les clics, les frappes de touches et les défilements vont directement à l’application, sans la mettre au premier plan ni déplacer votre pointeur, si bien que vous pouvez continuer à utiliser votre Mac. L’agent n’agit que sur les commandes des fenêtres qu’il vient d’observer, et les observe de nouveau lorsque quelque chose a changé. Il peut remplir directement les champs de texte pris en charge.
+</Tab>
+
+<Tab title="Windows">
+  L’agent lit les applications et actionne leurs commandes en arrière-plan. Certaines saisies ne vont qu’à la fenêtre au premier plan ; pour celles-ci, l’application doit être au premier plan : les raccourcis clavier, la saisie de texte lorsqu’aucun champ n’est ciblé, le défilement ou le clic à un point de l’écran, les glisser-déposer, et les clics droits, du milieu ou doubles.
+
+  L’agent ne lit pas les champs de mot de passe et n’y saisit rien : saisissez vous-même vos mots de passe. Sur le Web, il travaille dans sa propre fenêtre Edge ou Chrome, avec un profil distinct et ses propres connexions, et ne touche pas à vos fenêtres de navigateur.
+</Tab>
+</Tabs>
+
+## Suivre dans la conversation
+
+Chaque étape que l’agent effectue dans une autre application apparaît dans la conversation sous forme de carte distincte. La carte indique ce que fait l’agent, comme **Lire l’interface**, **Cliquer dans l’interface** ou **Saisir du texte**, et dans quelle application il travaille. Dépliez une carte pour voir les détails. La capture d’écran la plus récente apparaît sous forme de miniature.
+
+## Approbations
+
+En mode d’autorisation **Toujours demander**, l’agent demande avant d’ouvrir une application ou de la mettre au premier plan, de cliquer, de faire glisser, de saisir du texte, d’appuyer sur des touches, de faire défiler, ou de charger ou d’exécuter quelque chose dans une page web. L’observation ne nécessite pas d’approbation : lister les applications et les fenêtres, lire l’interface d’une application, faire des captures d’écran et lire un onglet partagé.
+
+La demande décrit l’action, comme la commande sur laquelle l’agent veut cliquer, et propose trois choix :
+
+- **Autoriser une fois** exécute cette étape.
+- **Accès complet pour cette conversation** l’exécute et fait passer la conversation en **Accès complet** : plus aucune étape n’y est demandée, ni dans les autres applications ni ailleurs.
+- **Refuser** ne l’exécute pas, et l’agent est informé de votre refus.
+
+Les demandes des sous-agents proposent plutôt **Toujours autoriser**, qui autorise le même type d’étape pour le reste de la conversation. Avec **Vérification par l’IA**, une requête distincte à votre modèle vérifie chaque étape ; avec **Accès complet**, les étapes s’exécutent sans demande. Voir [Autorisations et approbations](/fr/agent-guide#autorisations-et-approbations).
+
+## Partager un onglet de navigateur
+
+Vous pouvez laisser l’agent lire une page ouverte dans votre navigateur. Le partage porte sur un seul onglet. Grâce à lui, l’agent peut lire le titre, l’adresse et le texte visible de la page et capturer ce qu’elle affiche, mais il ne peut ni naviguer ni exécuter de scripts dans l’onglet. Le texte exclut les champs de formulaire, les zones modifiables, le contenu masqué et les cadres. Le partage nécessite que Computer Use soit activé.
+
+| Navigateur | Système | Ce qu’il vous faut |
+| :--- | :--- | :--- |
+| Chrome | macOS, Windows | L’extension **Zditor Shared Tab**, sur la [page de téléchargement](https://zditor.com/download#chrome-extension) |
+| Edge | Windows | La même extension |
+| Safari | macOS | L’extension Safari **Zditor Shared Tab**, incluse avec Zditor |
+
+<Tabs>
+<Tab title="Chrome et Edge">
+  <Steps>
+    <Step title="Installer l’extension">
+      Sur la [page de téléchargement](https://zditor.com/download#chrome-extension), sous **Zditor Shared Tab**, cliquez sur **Télécharger le ZIP**. Décompressez-le et conservez le dossier à un emplacement définitif. Ouvrez `chrome://extensions` ou `edge://extensions`, activez le **Mode développeur**, cliquez sur **Charger l’extension non empaquetée** et choisissez le dossier qui contient `manifest.json`.
+    </Step>
+
+    <Step title="Partager un onglet">
+      Ouvrez la page et cliquez sur le bouton **Zditor Shared Tab** dans la barre d’outils du navigateur. Le bouton affiche **ON** tant que l’onglet est partagé.
+    </Step>
+
+    <Step title="Interroger l’agent">
+      Dans Zditor, posez votre question sur la page à l’agent.
+    </Step>
+  </Steps>
+
+  Pour capturer un onglet partagé, l’agent a besoin qu’il soit l’onglet sélectionné de sa fenêtre ; le navigateur lui-même peut rester en arrière-plan.
+</Tab>
+
+<Tab title="Safari">
+  <Steps>
+    <Step title="Activer l’extension">
+      Dans Safari, ouvrez **Réglages → Extensions** et activez **Zditor Shared Tab**. Si Safari vous le demande, autorisez-la à accéder au site web.
+    </Step>
+
+    <Step title="Partager un onglet">
+      Ouvrez la page et cliquez sur le bouton **Zditor Shared Tab** dans la barre d’outils. Le bouton affiche **ON** tant que l’onglet est partagé.
+    </Step>
+
+    <Step title="Interroger l’agent">
+      Dans Zditor, posez votre question sur la page à l’agent.
+    </Step>
+  </Steps>
+</Tab>
+</Tabs>
+
+Si vous demandez à l’agent de partager un onglet précis, il peut cliquer lui-même sur le bouton de l’extension ; ce clic nécessite votre approbation en mode **Toujours demander**.
+
+Le partage prend fin lorsque vous cliquez de nouveau sur le bouton, fermez l’onglet ou désactivez Computer Use. Dans Chrome et Edge, il prend aussi fin lorsque l’onglet passe à un autre site web ou est déplacé dans une autre fenêtre, et dans Safari lorsque la page change. Les fenêtres de navigation privée et les pages qui ne sont pas des sites web ne peuvent pas être partagées.
+
+## Arrêter l’agent
+
+- Cliquez sur **Arrêter le tour en cours** sous la zone de saisie, ou appuyez sur Esc lorsque Zditor est au premier plan. Cela annule aussi une étape en attente d’approbation ou en cours.
+- Choisissez **Refuser** dans une demande d’approbation.
+- Désactivez **Computer Use** dans **Réglages → Intégrations → Plugins**. Cela met fin à l’étape en cours et à tous les partages d’onglets.
+
+## Où Computer Use n’est pas disponible
+
+Computer Use n’est pas disponible sous Linux, sur iPhone, iPad ou Android, ni dans les espaces de travail distants (SSH, S3 ou WebDAV). Dans ces cas, l’agent travaille plutôt sur les fichiers via Zditor. Consultez le [guide de l’agent](/fr/agent-guide).
+
+## Dépannage
+
+<AccordionGroup>
+  <Accordion title="L’agent indique qu’il ne peut pas utiliser d’autres applications" icon="plug">
+    Vérifiez que **Computer Use** est activé dans **Réglages → Intégrations → Plugins** et que l’espace de travail est un dossier local. Sur un Mac, vérifiez que Zditor dispose des autorisations **Accessibilité** et **Enregistrement de l’écran** dans **Réglages Système → Confidentialité et sécurité**.
+  </Accordion>
+
+  <Accordion title="« macOS bloque l’utilisation de l’ordinateur : »" icon="lock">
+    Une autorisation macOS manque. Cliquez sur le bouton de l’étape pour ouvrir la page correspondante des Réglages Système, autorisez-y Zditor, puis demandez à l’agent de réessayer. Après avoir modifié l’autorisation Enregistrement de l’écran, redémarrez Zditor si macOS vous le demande.
+  </Accordion>
+
+  <Accordion title="L’agent ne parvient pas à lire un onglet que j’ai partagé" icon="globe">
+    Vérifiez que le bouton de la barre d’outils du navigateur affiche **ON**. Le partage prend fin lorsque l’onglet passe à un autre site web (dans Safari, lorsque la page change), est déplacé dans une autre fenêtre ou est fermé, ainsi que lorsque Computer Use est désactivé. Cliquez de nouveau sur le bouton pour partager à nouveau l’onglet.
+  </Accordion>
+</AccordionGroup>

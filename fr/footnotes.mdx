@@ -36,7 +36,7 @@ Zditor prend en charge la syntaxe standard des notes de bas de page Markdown : 
     This paragraph has a footnote[^1], and it can have another one[^2].
     ```
 
-    Dès que vous saisissez `[^1]`, Zditor le convertit en numéro de note en exposant.
+    Dès que vous saisissez `[^1]`, Zditor le convertit en appel de note en exposant, affiché sous la forme `[1]`.
   </Accordion>
 
   <Accordion title="Règles de conversion automatique" icon="sparkles">
@@ -57,13 +57,13 @@ Une nouvelle note de bas de page commence avec un contenu vide, sauf si son éti
 
 <Steps>
   <Step title="Sélectionner un appel">
-    Cliquez sur un numéro de note dans le document.
+    Cliquez sur un appel de note, comme `[1]`, dans le document.
   </Step>
   <Step title="Ouvrir l’éditeur">
-    La barre d’outils flottante affiche l’étiquette, comme `[^1]`, et le contenu actuel, ou **No corresponding footnote** lorsqu’il est vide. Cliquez sur **Edit**.
+    La barre d’outils flottante affiche l’étiquette, comme `[^1]`, et le contenu actuel, ou **Aucune note de bas de page correspondante** lorsqu’il est vide. Cliquez sur **Modifier**.
   </Step>
   <Step title="Enregistrer ou annuler">
-    Appuyez sur `Enter` ou cliquez sur **Save** pour conserver le nouveau contenu, ou cliquez sur **Cancel**.
+    Appuyez sur `Enter` ou cliquez sur **Enregistrer** pour conserver le nouveau contenu, ou cliquez sur **Annuler**.
   </Step>
 </Steps>
 
@@ -91,7 +91,7 @@ Cliquer sur l’étiquette dans la barre d’outils mène à l’entrée corresp
 
 ### Appels dans le texte
 
-Les notes de bas de page apparaissent sous forme d’appels en exposant dans le corps du texte. Survoler un appel affiche le contenu actuel de la note dans une infobulle.
+Les notes de bas de page apparaissent dans le corps du texte sous forme d’appels en exposant entre crochets, comme `[1]`, si bien que des appels adjacents comme `[1][2]` restent distincts. Survoler un appel affiche le contenu actuel de la note dans une infobulle.
 
 ### Liste en bas du document
 

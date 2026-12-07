@@ -4,25 +4,25 @@ description: "Set up Zditor's built-in agent, give it tasks, and decide what it 
 icon: "robot"
 ---
 
-Zditor has a built-in agent. It works with the files in your workspace: it reads and edits notes, annotates PDFs, builds canvases, runs commands, and can operate Zditor itself. You choose the AI service behind it, either Zditor AI through your Zditor account or a provider of your own, and you decide what it may do without asking.
+Zditor has a built-in agent. It works with the files in your workspace: it reads and edits notes, annotates PDFs, builds canvases, runs commands, and can operate Zditor itself. You choose the models behind it, from Zditor AI through your Zditor account or from providers of your own, and you decide what it may do without asking.
 
 <Frame>
-  <img src="/images/agent.webp" alt="An Agent conversation in Zditor waiting for approval to edit a file, with Allow once, Always allow and Reject, and the Always ask permission mode below the message box" style={{ borderRadius: '0.5rem' }} />
+  <img src="/images/agent.webp" alt="An Agent conversation in Zditor waiting for approval to edit a file, with Allow once, Full access for this chat and Reject, and the Always ask permission mode below the message box" style={{ borderRadius: '0.5rem' }} />
 </Frame>
 
 <Warning>
-  The agent can change files, run commands and, on a Mac, operate other apps. Read each request before you approve it, and keep the **Always ask** permission mode unless you trust the task.
+  The agent can change files, run commands and, on macOS and Windows, operate other apps. Read each request before you approve it, and keep the **Always ask** permission mode unless you trust the task.
 </Warning>
 
 ## What the agent can do
 
 <CardGroup cols={2}>
   <Card title="Work with your files" icon="folder-open">
-    Read, search, create and edit the files in your workspace, and look at images.
+    Read, search, create and edit files in your workspace, create folders, rename, move or delete files and folders, and look at images.
   </Card>
 
-  <Card title="Run commands" icon="terminal">
-    Run commands in a terminal, and use Git through Zditor's built-in Git, so Git doesn't need to be installed.
+  <Card title="Run commands and use Git" icon="terminal">
+    Run commands in a terminal, use Git through Zditor's built-in Git, so Git doesn't need to be installed, and clone repositories from your connected GitHub accounts.
   </Card>
 
   <Card title="Annotate PDFs" icon="file-pdf">
@@ -34,15 +34,23 @@ Zditor has a built-in agent. It works with the files in your workspace: it reads
   </Card>
 
   <Card title="Operate Zditor" icon="window-restore">
-    See your workspace and open tabs, open files, switch or close tabs, and change settings and connections.
+    See your workspace and open tabs, open files, switch or close tabs, edit open documents, change settings and connections, and manage encrypted backups.
   </Card>
 
   <Card title="Use the web" icon="globe">
     Call web services and download files. Requests to local or private network addresses are refused.
   </Card>
 
-  <Card title="Use your Mac" icon="computer-mouse">
-    Look at other apps and click, type and scroll in them. See Computer use on a Mac below.
+  <Card title="Create images" icon="image">
+    Generate and edit images with the service set up in **Settings → AI → Image generation**, whatever model the chat uses.
+  </Card>
+
+  <Card title="Work with other chats" icon="comments">
+    Send a message to another of your chats, or start a new chat with a task.
+  </Card>
+
+  <Card title="Use other apps" icon="computer-mouse">
+    On macOS and Windows, look at other apps and click, type and scroll in them, and read a browser tab you share. See [Computer Use](/en/computer-use).
   </Card>
 
   <Card title="Add tools and skills" icon="plug">
@@ -50,33 +58,32 @@ Zditor has a built-in agent. It works with the files in your workspace: it reads
   </Card>
 </CardGroup>
 
-It can also hand parts of a large task to sub-agents that work in parallel, ask you a question when it needs a decision, and open what it makes, such as an HTML page, an image or a video, in a Zditor tab.
+It can also hand parts of a large task to sub-agents that work in parallel, ask you a question when it needs a decision, and open what it makes, such as an HTML page, an image or a video, in a Zditor tab. A task keeps running when you switch to another tab.
 
 <Note>
-  On iPhone and iPad, and in remote workspaces (SSH, S3, WebDAV or Git), the agent reads and writes files through Zditor but can't run terminal commands or operate other apps. In remote workspaces it can't use Git either.
+  On iPhone, iPad and Android, and in remote workspaces (SSH, S3 or WebDAV), the agent reads and writes files through Zditor but can't run terminal commands or operate other apps. In remote workspaces it can't use Git either.
 </Note>
 
-## Set up an AI service
+## Set up a model
 
-The agent needs an AI service before it can do anything. Open **Settings → AI → Agents** and, under **Provider**, set **AI service** to **Zditor** or **Custom provider**.
+The agent needs a model before it can do anything. Open **Settings → AI → LLM**. Under **Providers**, **Zditor AI** is always listed, and **Add provider** adds a service of your own; you can add several. Settings are saved as you change them.
 
 <Tabs>
 <Tab title="Zditor AI">
-  Zditor AI needs no API key. It's available when you're signed in to your Zditor account and have either Pro, which includes a monthly AI usage allowance, or free AI tokens on your account. Free tokens are used with Claude Haiku 5.5.
+  Zditor AI needs no API key. It's available when you're signed in to your Zditor account and have either Pro, which includes a monthly AI usage allowance, or free tokens, which work with the models in the **Free trial** tier.
 
-  1. Open **Settings → AI → Agents**.
+  1. Open **Settings → AI → LLM**, then open **Zditor AI** under **Providers**.
   2. If you aren't signed in, click **Sign in** and finish signing in in your browser.
-  3. Set **AI service** to **Zditor**.
 
-  Zditor loads the available models and their settings each time it starts; **Update** under **Service configuration** loads them right away. Your usage is shown under **AI usage** in **Settings → Personal → Account**.
+  The models come from Zditor and are labeled by tier: **Free trial**, **Pro standard** or **Pro advanced**. **Update model list** loads the latest list. Your usage is shown under **AI usage** in **Settings → Personal → Account**.
 </Tab>
 
-<Tab title="Custom provider">
+<Tab title="Your own provider">
   Connect a service that supports the OpenAI Responses API or the Claude Messages (Anthropic) API, including one that runs on your own computer.
 
   <Steps>
-    <Step title="Choose the protocol">
-      Set **AI service** to **Custom provider**, then choose the **API protocol** your service supports: **OpenAI Responses** or **Claude Messages (Anthropic)**.
+    <Step title="Add the provider">
+      Click **Add provider**. Enter a **Name**: the model menu shows it with this provider's models. Then choose the **API protocol** your service supports: **OpenAI Responses** or **Claude Messages (Anthropic)**.
     </Step>
 
     <Step title="Enter the address and key">
@@ -84,17 +91,17 @@ The agent needs an AI service before it can do anything. Open **Settings → AI 
     </Step>
 
     <Step title="Add models">
-      Under **Model and generation**, click **Fetch models**. The provider's models appear as **Not enabled**: open each one you want to use and turn on its **Enable** switch. To add a model the provider doesn't list, type its ID in **Add model** and press Enter. A model added this way is enabled.
+      Under **Model and generation**, click **Fetch models**. The provider's models appear as **Not enabled**: open each one you want to use and turn on its **Enable** switch. Fetching again removes models the provider no longer lists, but keeps the ones you added yourself. To add a model the provider doesn't list, type its ID in **Add model** and press Enter.
     </Step>
 
     <Step title="Check the token limits">
-      Each enabled model needs **Context window tokens** and **Maximum output tokens**. If the provider reports them, Zditor fills them in (**Server-reported**). Otherwise, choose **Enter manually** and use the numbers from the provider's documentation.
-    </Step>
-
-    <Step title="Save">
-      Click **Save**. **Test connection** checks the address and key by fetching the model list.
+      A model can be enabled only when it has **Context window tokens** and **Maximum output tokens**. If the provider reports them, Zditor fills them in (**Server-reported**). Otherwise, choose **Enter manually** and use the numbers from the provider's documentation.
     </Step>
   </Steps>
+
+  **Tool search**, on the provider's page, lets the agent load extra tools only when it needs them. **Automatic** uses it with the official OpenAI and Anthropic APIs. Turn it **On** for a gateway that passes tool search through, or **Off** if requests fail.
+
+  To delete a provider and its saved API key, open it and click **Remove provider**.
 </Tab>
 </Tabs>
 
@@ -104,18 +111,28 @@ Open a model under **Model and generation** to adjust it. With Zditor AI you can
 
 | Setting | What it does |
 | :--- | :--- |
+| **Used for** | For OpenAI Responses providers: whether the model is for **Chat**, **Image generation** or **Voice chat**. Only chat models appear in the model menu. |
 | **Reasoning effort** | How much the model reasons before it answers. **Automatic** uses the model's default; higher levels take more time and tokens. |
 | **Temperature** | Lower values give more predictable answers, higher values more varied ones. Leave it empty to let the service decide. |
 | **Context window tokens**, **Maximum output tokens** | The model's limits, reported by the service or entered by you. |
 | **Automatic compaction threshold** | When a conversation reaches this many tokens, Zditor summarizes earlier context to make room. The default is 90% of the context window. |
 
-In a conversation, the model menu at the top (**Model and reasoning effort**) lists your enabled models and the reasoning effort. You can switch models during a conversation, and new conversations start with the model you picked last.
+### Choose a model in a chat
+
+The model menu at the top of a conversation (**Model and reasoning effort**) lists the enabled models from Zditor AI and from your providers, each with its provider's name, so you can tell apart two providers that offer the same model. It also sets the **Reasoning effort** and, for some OpenAI models on a provider of your own, the **Processing speed**: **Fast** and **Ultrafast** cost more on the OpenAI API.
+
+You can change these while the agent is replying. The change applies from the next turn, and a divider in the conversation (**Model switched**) shows which models you switched between. New chats start with the model you chose most recently.
+
+### Voice chat and image generation
+
+- **Voice chat.** Talk with an assistant in real time; it hands your requests to the chat's agent and model. Open **Settings → AI → Voice chat** and pick a service: **Zditor AI**, available with Pro, or one of your own. To add your own, click **Add voice provider**, choose **OpenAI GPT-Live** or **MOSS Live**, and enter its address, key and model; **Speech** sets the voice, language, pace and other preferences. Turn on **Set as default** for the service calls should use; it then shows **In use**. To start a call, click the waveform button (**Voice chat**) in the message box when it's empty.
+- **Image generation.** Lets the agent create and edit images, whatever model the chat uses. Open **Settings → AI → Image generation** and pick a service: **Zditor AI**, available with Pro, or one of your own. To add your own, click **Add image provider**, enter the address and key of an **OpenAI Images API** service, and turn on at least one of its **Image models**. Then turn on **Use for image generation** for the service to use. Each image is billed by that service. Generated images appear beneath the agent's final reply.
 
 ## Start a conversation
 
 ### In an Agent tab
 
-Click **+** in the tab bar to open a new tab. New tabs are Agent tabs. The agent works in the workspace that's open in Zditor, so open one first: an empty Agent tab offers **Open Workspace** and **New Workspace**. Without a workspace, the agent works in a scratch folder inside Zditor's app data.
+Click **+** in the tab bar to open a new tab. New tabs are Agent tabs. The agent works in the workspace that's open in Zditor. On the desktop, **Create New** (the **+** button in an Agent tab's toolbar) offers **Open Workspace** and **New Workspace**, as well as **New Agent** for another conversation. Without a workspace, the agent works in a scratch folder inside Zditor's app data.
 
 ### Beside a document
 
@@ -129,43 +146,70 @@ To ask about part of a note, select it and click the sparkles button (**ASK AI**
 
 ### Write a request
 
-Type in the message box and click **Send message**. While the agent works, **Stop current turn** stops it, and anything you send in the meantime waits in a queue until the current turn ends.
+Type in the message box and click **Send message**.
 
 - Type `/` to run a command (see the table below).
 - Type `@` to attach a file from the workspace.
 - Type `$` to use a skill.
-- Click **Upload file** (the paperclip), or drag files onto the message box, to attach them. Images, audio and text files go into the message; other files, such as PDFs and Office documents, are passed by their path so the agent can open them itself.
+- Click **Add attachment** (the paperclip) and choose **Upload file** or **Select directory**, or drag files and folders onto the message box. Markdown and text files, images and audio go into the message, and a folder is added as context. Other files, such as PDFs and Office documents, are passed by their path so the agent can open them itself.
 
-On iPhone and iPad, the **Commands**, **Files** and **Skills** buttons under the message box open the same lists as `/`, `@` and `$`.
+On iPhone, iPad and Android, buttons under the message box offer **Attachment** (**Photo library** or **Upload file**), and **/ Commands**, **@ Files** and **\$ Skills**, which open the same lists as typing `/`, `@` and `$`. They appear while you type and in an empty conversation, and the **+** button (**Add context**) beside the message box has the same items.
+
+After a reply, the empty message box may show a suggested next message in gray. Press Tab to put it in the box, then edit or send it.
 
 The first time you send a message to an AI service, Zditor asks for permission to share data with it. See Privacy below.
+
+### While it works
+
+You don't have to wait for the agent to finish:
+
+- **Send message** adds your message to the task in progress, so you can correct or redirect the agent without stopping it.
+- **Queue message**, or Tab in the desktop message box, holds your message and sends it as the next turn when the current one ends. Queued messages are listed under **Queued follow-ups**, where you can cancel them. If the agent stops while messages are still queued, **Resume queue** sends them.
+- **Stop current turn**, or Esc, stops the agent.
+
+The agent shows its work as it goes: the files it reads and edits, with the lines it changed, the commands it runs, and its answer. When a turn ends, its steps fold into a line such as **Worked for 1m 20s**, which you can expand.
+
+- After a turn that changed files, a card such as **Changed 2 files** lists them; expand a file to see what changed. In a local workspace, **Undo** reverts that turn's text changes. If the files have changed since, nothing is undone.
+- **Usage**, below the message box, shows how much of the model's context window the conversation uses. Zditor compacts earlier context automatically at the model's compaction threshold, and `/compact` does it on demand.
+- In an Agent tab, open a reply's **More** menu and choose **Branch in new chat** to continue from that point in a new conversation. The original stays unchanged.
+- If your workspace has an `AGENTS.md` file, the agent follows it as project instructions.
 
 ### Commands
 
 | Command | What it does |
 | :--- | :--- |
 | `/goal` | Gives the conversation a goal that the agent keeps working toward, turn after turn, until it's complete or blocked. Type `/goal` and the objective to set it, `/goal` alone to see it, or `/goal edit`, `/goal pause`, `/goal resume` or `/goal clear`. Not available in temporary chats. |
-| `/side` | Opens a temporary side conversation that starts from the current context. You can add a question after the command. |
+| `/side` | Opens a temporary side chat that starts from the current context. You can add a question after the command. |
 | `/compact` | Summarizes the conversation so far to free up context, keeping the key information. |
 | `/export` | Saves the conversation as Markdown, or as JSON with `/export json`. |
-| `/share` | Saves the conversation as a PNG image. |
+| `/share` | Saves the conversation as a PNG image, or as SVG with `/share svg`. |
 
 <Tip>
   An active goal keeps the agent working without new messages from you, and every turn uses tokens. Pause or clear the goal when you want it to stop.
 </Tip>
 
-### While it works
+Images exported from a conversation show the Zditor logo and a QR code. Plus and Pro members can turn this off with **Watermark on shared images** in **Settings → Personal → Account**.
 
-The agent shows its work as it goes: the files it reads and edits, the commands it runs, and its answer. When a turn ends, its steps fold into **Work details**, which you can expand.
+### Side chats
 
-- After a turn that changed files, a card such as **Changed 2 files** lists them; expand a file to see what changed. In a local workspace, **Undo** reverts that turn's text changes. If the files have changed since, nothing is undone.
-- **Usage**, below the message box, shows how much of the model's context window the conversation uses. Zditor compacts earlier context automatically at the model's compaction threshold, and `/compact` does it on demand.
-- In an Agent tab, open a message's **More** menu and choose **Branch in new chat** to continue from that point in a new conversation. The original stays unchanged.
-- If your workspace has an `AGENTS.md` file, the agent follows it as project instructions.
+A side chat lets you ask something without adding to the conversation. It's temporary and isn't saved. On the desktop it opens beside the conversation. To open one:
+
+- Type `/side`, optionally followed by a question.
+- In an Agent tab, open a reply's **More** menu and choose **Open temporary side chat**.
+- Select text in the conversation and click **Ask Side Agent**. The selection toolbar also has **Copy**, **Export PNG** and **Export SVG**.
+
+### Find your way in a long conversation
+
+- **Search.** Click **Search messages** (the magnifying glass) in the conversation's toolbar, or press Cmd+F (Ctrl+F on Windows and Linux) in the conversation. Matches include tool output and errors. Press Enter for the next match and Shift+Enter for the previous one, and Esc to close the search. On iPhone, iPad and Android, tap the magnifying glass.
+- **Minimap and bookmarks.** In an Agent tab on the desktop, the minimap beside the conversation has a mark for each reply. Point at a mark to preview the reply and click it to jump there. To bookmark a reply, click the bookmark button (**Pin**) in its preview. Bookmarks are saved with the chat.
+
+### Work with other chats
+
+The agent can send a message to another of your chats, for example to ask a question or pass on a result, and it can start a new chat in the current workspace with a task of its own. Ask for it in your request, naming the chat. A message from another chat is marked **Sent by Agent from another chat**, and the sending chat shows **Message sent to** with the other chat's title; these links open the other chat. Temporary chats can't send or receive these messages.
 
 ## Permissions and approvals
 
-Choose a **Permission mode** below the message box. Zditor remembers your choice.
+Choose a **Permission mode** below the message box. The mode belongs to the current chat and is saved with it, so each chat keeps its own.
 
 | Mode | What happens |
 | :--- | :--- |
@@ -173,25 +217,23 @@ Choose a **Permission mode** below the message box. Zditor remembers your choice
 | **AI review** | A separate request to your model checks each restricted action against your task and allows or refuses it. When in doubt, it refuses. You aren't asked, and each check is an extra model request. |
 | **Full Access** | Every tool action runs without asking. |
 
-In **Always ask**, the agent asks before it runs a command (on the desktop, that includes commands that only read files), edits a file, uses Git, sends a web request, changes Zditor's tabs or settings, annotates a PDF, edits a canvas, calls an MCP tool, or opens an app or clicks, types or scrolls in one. Reading PDFs and canvases, checking your open tabs and taking screenshots don't need approval.
+In **Always ask**, the agent asks before it runs a command (on the desktop, that includes commands that only read files), writes, moves or deletes files, uses Git or GitHub, sends a web request, changes Zditor's tabs, settings, connections or backups, annotates a PDF, edits a canvas, installs a skill, calls an MCP tool, or operates another app. Reading and searching workspace files, reading PDFs and canvases, and checking your open tabs don't need approval. Generating an image asks only when it sends images from your workspace.
 
 When it asks, the request shows the action and three choices:
 
 - **Allow once** runs this action.
-- **Always allow** runs it and allows the same action again without asking for the rest of the conversation, such as the same command or more edits to the same files. Other actions still ask.
+- **Full access for this chat** runs it and switches this chat to **Full Access**, so nothing else in it asks.
 - **Reject** doesn't run it, and the agent is told you declined.
+
+Requests from sub-agents offer **Always allow** instead of full access: it runs the action and allows the same action again without asking for the rest of the conversation, such as the same command or more edits to the same files.
 
 <Tip>
   Desktop tasks often involve many commands. If approving each one gets tedious, **AI review** is a middle ground. Use **Full Access** only in a workspace you can restore, for example one under version control.
 </Tip>
 
-## Computer use on a Mac
+## Computer Use
 
-On a Mac, in a local workspace, the agent can operate other apps when a task calls for it. It looks at their windows through screenshots and their accessibility information, and it can open apps, click, type, scroll and press keys.
-
-- The first time, macOS asks you to give Zditor **Screen Recording** and **Accessibility** permission. If either is missing, the computer-use step in the conversation shows "macOS is blocking computer use:" with a button for each missing permission, **Open Accessibility** or **Open Screen Recording**, which opens the matching page of System Settings. You can turn either permission off there at any time.
-- In **Always ask**, opening apps, clicking, typing, scrolling and pressing keys need approval; screenshots don't. **Always allow** for one of these covers more actions of the same kind in that conversation.
-- While the agent works, a panel shows the app it's driving. If you close the panel, **Show computer use window** (the monitor button below the message box) brings it back.
+On macOS and Windows, in a local workspace, the agent can operate other apps: it looks at their windows and clicks, types and scrolls in them. It can also read a browser tab you share with it. Turn Computer Use on or off in **Settings → Integrations → Plugins**. See [Computer Use](/en/computer-use) for the permissions it needs, approvals, tab sharing and how to stop it.
 
 ## MCP servers and skills
 
@@ -203,39 +245,53 @@ MCP servers connect the agent to other apps and services, such as an issue track
 
 A skill is a set of written instructions for one kind of task, kept in a `SKILL.md` file. The agent knows the name and description of every skill and reads the full instructions when a task matches. To use a skill on purpose, type `$` in the message box and pick it.
 
-- **Built-in skills.** **Canvas**, **Markdown** and **Settings and tabs** come with Zditor. They're listed under **Installed skills** in **Settings → AI → Skills**.
-- **Your own skills.** In **Settings → AI → Skills**, click **Add skill**, fill in **Name** (letters, numbers, hyphens or underscores), **Description** (what the skill is for) and **Skill instructions (Markdown)**, and click **Save**. Zditor keeps the skill in its app data, and it's available to all your local workspaces.
+- **Built-in skills** come with Zditor. They're listed with a **Built-in** badge under **Installed skills** in **Settings → AI → Skills**, where **View** shows their instructions.
+- **Your own skills.** In **Settings → AI → Skills**, click **Add skill**, fill in **Name** (letters, numbers, hyphens or underscores), **Description** (what the skill is for) and **Skill instructions (Markdown)**, and click **Save**. Zditor keeps the skill in its app data, and it's available to all your local workspaces. **Show in folder**, under **Skill location**, opens the folder that holds it.
 - **Project skills.** A skill folder containing a `SKILL.md`, placed in `.zditor/skills` inside a workspace, is available only in that workspace.
-- **Skills from other agents.** Zditor also picks up skills from other agents' skill folders, such as `.agents/skills`, `.claude/skills` and `.codex/skills` in the workspace or in your home folder. They don't appear in Settings; change them where they are.
 - **Installing from GitHub.** On the desktop, you can ask the agent to install a skill from a GitHub folder that contains a `SKILL.md`. Like other changes, this needs your approval in **Always ask**.
+
+| Built-in skill | What it's for |
+| :--- | :--- |
+| `zditor-documents` | Reads and edits the current document or selection, saves drafts, and undoes or redoes edits. |
+| `zditor-md` | Writes Markdown the way Zditor shows it: formulas, footnotes, tables, and callouts. |
+| `zditor-excalidraw` | Turns documents into canvases, edits diagrams and templates, and turns canvases back into Markdown. |
+| `zditor-canvas-design` | Designs and saves node materials, editable graphics, PPT templates, and canvas and Markdown themes. |
+| `zditor-visualize` | Creates charts, interactive dashboards and explanatory simulations to compare data, track trends and explore scenarios. |
+| `zditor-data-analysis` | Inspects, cleans and analyzes CSV, TSV, JSON and document tables, including missing values, grouped statistics and trends. |
+| `zditor-ops` | Changes Zditor's settings, plugins, shortcuts, and connections, and opens or closes tabs. |
+| `zditor-skill-creator` | Turns recurring workflows into skills, creating, revising and checking Zditor skill triggers and instructions. |
 
 ## Conversation history
 
-Conversations in Agent tabs are saved automatically and given a title. To find one, click **AI conversations** (the sparkles icon) in the left sidebar, search by title or workspace, and click a conversation to open it in a tab.
+Conversations in Agent tabs are saved automatically and given a title. To find one, click **AI conversations** (the sparkles icon) in the left sidebar, search by title or workspace, and click a conversation to open it in a tab. To refer to an earlier conversation, drag it into the message box: it's added as an attachment.
 
 Hover over a conversation for **Export session** (JSON), **Export as text**, **Copy session ID** and **Delete session**. **Clear History** deletes all your conversations.
 
 ## Privacy
 
 - **Zditor asks first.** The first time you send something to an AI service, Zditor shows **Allow data sharing with AI?** with the recipient, the service address and what will be sent. Nothing is sent until you click **Allow and continue**; **Not now** cancels. Zditor asks again for each new service address.
-- **What is sent.** Your messages, the conversation history, selected text, the images, audio and attachments you add, and the workspace files, file names and tool results the agent reads to do the task.
-- **Where it goes.** With a custom provider, requests go straight from your device to the **Base URL** you entered, and your API key is stored on this device and sent only there. With Zditor AI, requests go through Zditor's service, whose usage records hold the model, token counts and cost of each request, not your messages. MCP servers receive what the agent sends to their tools.
-- **Where conversations are kept.** On this device, in Zditor's app data. Backups made in **Settings → Personal → Sync** don't include them.
-- **Withdrawing permission.** In **Settings → AI → Agents**, under **AI data privacy**, click **Withdraw permission**. Zditor then asks again before anything else is sent. Data already sent can't be recalled.
+- **What is sent.** Your messages, the conversation history, selected text, the images, audio and attachments you add, and the workspace files, file names and tool results the agent reads to do the task. A voice service receives your microphone audio, recent conversation history, and the progress and results of tasks you hand over during the call; Zditor asks before the first call too.
+- **Where it goes.** With your own provider, requests go straight from your device to the **Base URL** you entered, and your API key is stored on this device and sent only there. With Zditor AI, requests go through Zditor's service, whose usage records hold the model, token counts and cost of each request, not your messages. MCP servers receive what the agent sends to their tools.
+- **Where conversations are kept.** On this device, in Zditor's app data. Encrypted backups made in **Settings → Personal → Sync**, available with Plus or Pro, include them, with their attachments and artifacts, when **Agent sessions** is selected.
+- **Withdrawing permission.** In **Settings → AI → LLM**, under **AI data privacy**, click **Withdraw permission**. Zditor then asks again before anything else is sent. Data already sent can't be recalled.
 
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="Sending fails with “No AI service is configured”" icon="circle-xmark">
-    The agent has no AI service yet. In **Settings → AI → Agents**, sign in and choose **Zditor**, or set up a **Custom provider**.
+  <Accordion title="“No AI service is configured” or “Choose a model to start”" icon="circle-xmark">
+    The agent has no model yet. In **Settings → AI → LLM**, sign in to use **Zditor AI**, or add a provider of your own and enable at least one model. On iPhone, iPad and Android, **Set Up Model** in an empty conversation opens these settings.
   </Accordion>
 
-  <Accordion title="Fetch models or Test connection fails" icon="plug">
+  <Accordion title="Fetch models fails" icon="plug">
     Check that **API protocol** matches the service, that **Base URL** is the root of its API (often ending in `/v1`), and that the API key is right. Zditor needs the OpenAI Responses API or the Claude Messages API; a service that offers only the older Chat Completions API won't work. If the provider lists no models, type the model ID in **Add model**.
   </Accordion>
 
-  <Accordion title="Save asks for context window and output tokens" icon="ruler">
-    Every enabled model needs both limits. Open the model, choose **Enter manually**, and enter **Context window tokens** and **Maximum output tokens** from the provider's documentation.
+  <Accordion title="A model can't be enabled" icon="ruler">
+    Every enabled model needs both token limits. Open the model, choose **Enter manually**, and enter **Context window tokens** and **Maximum output tokens** from the provider's documentation.
+  </Accordion>
+
+  <Accordion title="Requests fail through a gateway or proxy" icon="route">
+    If your provider is a gateway or proxy in front of another service and requests fail, set **Tool search** to **Off** on the provider's page.
   </Accordion>
 
   <Accordion title="“This response is incomplete”" icon="scissors">
@@ -251,11 +307,11 @@ Hover over a conversation for **Export session** (JSON), **Export as text**, **C
   </Accordion>
 
   <Accordion title="The agent can't run commands or use other apps" icon="terminal">
-    Commands need the desktop app and a local workspace, and computer use also needs a Mac. On iPhone and iPad and in remote workspaces, the agent works on files through Zditor instead. On a Mac, check that Zditor has **Screen Recording** and **Accessibility** permission in System Settings.
+    Commands need the desktop app and a local workspace. Operating other apps also needs macOS or Windows, with Computer Use turned on in **Settings → Integrations → Plugins**; on a Mac, Zditor also needs **Screen Recording** and **Accessibility** permission. On iPhone, iPad and Android and in remote workspaces, the agent works on files through Zditor instead. See [Computer Use](/en/computer-use).
   </Accordion>
 
   <Accordion title="Approval requests keep interrupting" icon="shield-halved">
-    In **Always ask**, every command needs approval. Choose **Always allow** for a command you expect to repeat, or switch to **AI review**. Use **Full Access** only where you can undo mistakes.
+    In **Always ask**, every command needs approval. Switch the chat to **AI review**, or, in a workspace you can restore, choose **Full access for this chat** on a request.
   </Accordion>
 </AccordionGroup>
 
@@ -275,6 +331,6 @@ Hover over a conversation for **Export session** (JSON), **Export as text**, **C
   </Card>
 
   <Card title="Step in early" icon="hand">
-    Stop a turn and redirect the agent as soon as it heads the wrong way.
+    As soon as the agent heads the wrong way, send a message to redirect it, or stop the turn.
   </Card>
 </CardGroup>

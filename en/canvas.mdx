@@ -1,0 +1,274 @@
+---
+title: "Canvas Guide"
+description: "Draw on Excalidraw canvases, turn notes into mind maps, embed canvases in notes, and present them as slides."
+icon: "shapes"
+---
+
+Zditor's canvas is built on Excalidraw. A canvas is a `.excalidraw` file in your workspace, where you can draw shapes, arrows and freehand strokes, add cards made from your notes, and lay them out as a logic chart, mind map or org chart. You can embed a canvas in a Markdown note, present it as slides, and export it as an image, PPTX or PDF.
+
+## Overview
+
+<CardGroup cols={2}>
+  <Card title="Drawing tools" icon="pen">
+    Shapes, arrows, lines, freehand, text, sticky notes, frames and images, most with a one-key shortcut.
+  </Card>
+
+  <Card title="Notes to canvas" icon="diagram-project">
+    Open the canvas that belongs to a note, or generate a new mind map from it.
+  </Card>
+
+  <Card title="Arrange canvas" icon="sitemap">
+    Lay out cards as a logic chart, mind map or org chart, and restyle them with a canvas theme.
+  </Card>
+
+  <Card title="Materials" icon="shapes">
+    Insert node components, graphics, PPT templates and graphics you saved yourself.
+  </Card>
+
+  <Card title="Canvases in notes" icon="file-lines">
+    Show a canvas inside a Markdown note as a read-only preview.
+  </Card>
+
+  <Card title="Presentations" icon="person-chalkboard">
+    Turn frames into slides, present them, and export PPTX or PDF.
+  </Card>
+</CardGroup>
+
+## Canvas files
+
+| File | What it is |
+| --- | --- |
+| `.excalidraw` | A canvas. The **Excalidraw** filter in the file tree shows only canvases. |
+| `.excalidrawlib` | A library of graphics, read by **Import library** and written by **Export library**. |
+| `.zditor-style.json` | A canvas theme, read by **Import theme…** and written by **Export theme**. |
+| `excalidraw` code block | Canvas JSON inside a Markdown note, shown as a canvas. |
+
+## Create a canvas
+
+- **In the file tree.** Create a new file and type `excalidraw` in the extension field, or add `.excalidraw` to your extension list in **Settings → Personal → General → File types**. An empty `.excalidraw` file opens as a blank canvas. See the [Sidebar File Tree Guide](/en/file-tree).
+- **From an Agent tab.** On the desktop, the **Create New** menu (the **+** button at the top of an Agent tab) has **New Excalidraw**. It opens a temporary canvas. Press Cmd+S (Ctrl+S on Windows and Linux) to save it as a `.excalidraw` file, named `new-canvas.excalidraw` unless you change it; the tab then shows the saved file. If you close the tab first, Zditor asks **Do you want to save the file?** with **Save** and **Don't Save**.
+
+A canvas file saves itself shortly after each change. Cmd+S or Ctrl+S saves at once.
+
+## The canvas window
+
+### Title bar
+
+On the desktop, the canvas's buttons sit in the title bar:
+
+- **Undo** and **Redo**
+- A search button, which opens **Search** in the canvas's sidebar
+- **Refresh**, which loads the canvas again
+- **Arrange canvas**, described in [Cards and Arrange canvas](#cards-and-arrange-canvas)
+- **Library**, which opens the materials in the sidebar
+- **Menu**, with the editor's commands to open a file, save, clear the canvas and switch to view mode, and **Pen mode** for drawing with a pen
+- **Export**, with **PNG image**, **SVG image**, **Copy image** and **Copy SVG**
+- **Presentations**
+
+**Document sidebar** opens the sidebar with three tabs: **Search** looks for text on the canvas, **Chat** starts an agent conversation with the canvas attached, and **Materials** holds the library. Cmd+F or Ctrl+F opens **Search**.
+
+### Drawing toolbar
+
+The drawing toolbar shows the most-used tools. **More** holds the others, and the tools that don't fit when the window is narrow. **Keep tool active** keeps the current tool selected after you draw, so you can draw several shapes in a row.
+
+| Tool | Key |
+| --- | --- |
+| **Hand** | `H` |
+| **Selection** | `V` |
+| **Rectangle** | `R` |
+| **Diamond** | `D` |
+| **Ellipse** | `O` |
+| **Arrow** | `A` |
+| **Line** | `L` |
+| **Draw** | `P` |
+| **Text** | `T` |
+| **Sticky note** | `N` |
+| **Eraser** | `E` |
+| **Image** | `9` |
+| **Frame** | `F` |
+| **Fill** | `B` |
+| **Laser** | `K` |
+| **Keep tool active** | `Q` |
+
+**More** also has **Lasso**, **Auto shape** and **Embed**.
+
+### Properties
+
+**Properties** opens a panel beside the canvas. With objects selected, it shows their style, such as colors, fill, stroke, corners, arrowheads, text and opacity. With nothing selected, it sets the **Canvas color**, turns **Show grid** and **Snap to objects** on or off, and sets the **New object opacity** for what you draw next.
+
+Canvas colors don't follow Zditor's light or dark theme: a canvas looks the same in both.
+
+### Selection toolbar
+
+When you select objects, a toolbar appears next to them, with buttons to duplicate and delete, **Layers** to move objects forward or back, **Align and distribute**, and **More**, which holds the editor's commands such as grouping, locking, flipping and adding to the library. For a card, **Edit content** edits its content, and for a single object, **Link** attaches a link.
+
+### Zoom
+
+The buttons at the bottom zoom out and in and show the zoom level. **Fit** fits the whole drawing into view.
+
+## Library and materials
+
+**Library** opens the **Materials** tab of the sidebar, in three sections:
+
+- **Components**: node components, cards for content such as tables, code, notes and callouts
+- **Graphics**: graphics you have downloaded, and **My graphics**, the graphics you saved yourself
+- **PPT templates**: editable slide layouts. Each one is inserted as a presentation slide.
+
+The sections list only materials on your device. **More materials** opens **Settings → Personal → Materials**, where you can download more after signing in. Downloaded materials work offline.
+
+To save your own graphic, select it and use the editor's add-to-library command in the selection toolbar's **More** menu. It appears under **My graphics**. **Import library** adds graphics from a `.excalidrawlib` file, and **Export library** saves yours as `library.excalidrawlib`.
+
+## Cards and Arrange canvas
+
+Cards are the canvas objects made from Markdown content: the cards a note turns into, and node components from the library. Select a card and click **Edit content** to edit its content as Markdown. Saving updates the card, and you can undo it. In **Properties**, a card also has settings such as its template, font size, padding and **Node width**.
+
+**Arrange canvas** lays out the cards and restyles them:
+
+1. Under **Map structure**, choose **Logic chart** (left to right), **Mind map** (outward from the center) or **Org chart** (top to bottom). Turn on **Selected nodes only** to arrange just the selected cards.
+2. Set the **Card spacing**, from 0 to 1000 px.
+3. Under **Canvas themes**, choose **Keep current appearance** or one of your installed themes.
+4. Check the preview and **Arrangement details**, then click **Apply**.
+
+The change can be undone. Applying to the whole canvas also fits it into view and remembers the layout and theme for your next note-to-canvas conversion.
+
+The theme list shows only the themes on your device. **Online canvas themes** opens the materials page to download more. **Save current appearance** turns the canvas's look into a new theme, **Edit canvas theme** changes one you made, and **Import theme…** and **Export theme** read and write `.zditor-style.json` files.
+
+## Canvases in Markdown notes
+
+### Embed a canvas
+
+- In a note, type `/` and choose **Canvas** under **Media**, then pick a `.excalidraw` file. Like a file dragged in from your file manager, it is stored in the place set in **Settings → Integrations → Image hosting & uploads**.
+- Drag a `.excalidraw` file in from your file manager. A file dragged from the file tree arrives as an attachment: open its **More** menu and choose **Convert to Canvas**. See [Quick Actions](/en/quick-actions).
+- In Markdown source, write a link with `|mode=excalidraw` after the path. The link text becomes the caption:
+
+```markdown
+[Project plan](diagrams/plan.excalidraw|mode=excalidraw)
+```
+
+### The embedded preview
+
+The note shows the canvas as a read-only preview with its caption below. Select it for the toolbar:
+
+- **Fit** fits the drawing into the preview, and **Refresh** reloads it.
+- **Open Canvas File** opens the canvas in its own tab for editing.
+- **Upload Canvas** replaces it with another `.excalidraw` file, and **Edit Canvas Path** changes the path it points to.
+- **Edit caption** changes the caption, and **Drag** moves the block.
+- On the desktop, **Open with Default App**, **Open Containing Folder** and **Copy File Path** work with the file itself.
+- **More Options** has **Copy Node**, **Duplicate Node** and **Delete**.
+
+### Canvas JSON in a code block
+
+A code block whose language is `excalidraw` shows its JSON as a canvas. Select the block and click **Fit** to fit the drawing into view.
+
+## Turn a note into a canvas
+
+In a Markdown note on the desktop:
+
+- **Canvas Mode**, in the title bar, opens the note's canvas: `notes.excalidraw` next to `notes.md`. If there isn't one yet, Zditor converts the note into a new canvas with that name and opens it.
+- **More actions → Generate New Mind Map** always makes a new canvas, named `notes.mindmap.excalidraw`, then `notes.mindmap-2.excalidraw` and so on. It never overwrites an existing file.
+
+The conversion includes unsaved edits. A first-level heading at the top of the note becomes the center of the map; otherwise the file name does. Headings become branches, and the content under them becomes cards.
+
+Both use the layout and canvas theme you applied last with **Arrange canvas** on a whole canvas, or chose in [Settings](#settings). Out of the box, that is a mind map in the **Standard** theme.
+
+## Present
+
+Open **Presentations**. Each frame on the canvas is a slide; a canvas without frames is shown as a single slide.
+
+- **New slide** adds an empty 16:9 frame, 1600 × 900, to the right of your drawing.
+- **Create from selection**, or **Create from entire canvas** when nothing is selected, puts a 16:9 frame around the content without moving it.
+- Under **Slides**, drag a slide to reorder it, or press Alt+↑ or Alt+↓. You can rename the selected slide, and use **Move up**, **Move down** or **Delete slide**. Deleting a slide removes its frame and everything in it; Undo brings them back. **Edit on canvas** takes you to the slide on the canvas.
+- **Present** shows the slides one at a time. Use **Previous slide** and **Next slide**, the keys below, or swipe on a touch screen. **Full screen** fills the screen, and **Exit presentation** returns to the list.
+
+| Key | Action |
+| --- | --- |
+| `→`, `↓`, `Page Down` or `Space` | Next slide |
+| `←`, `↑` or `Page Up` | Previous slide |
+| `Home` / `End` | First or last slide |
+| `Esc` | Exit the presentation |
+
+**Export PPTX** and **Export PDF** save the slides in a file named after the canvas. Each PPTX slide is a high-resolution image, and the canvas itself stays editable. On the desktop and Android you choose where to save the file; on iPhone and iPad the share sheet opens. A read-only canvas can still be previewed, presented and exported.
+
+## Export images
+
+**Export** in the title bar offers:
+
+- **PNG image** and **SVG image**, which save the canvas as a file; on the desktop, a Save dialog opens
+- **Copy image**, which copies a PNG image to the clipboard
+- **Copy SVG**, which copies the SVG code as text
+
+Exported images carry Zditor branding. Plus and Pro members can turn it off with **Watermark on shared images** in **Settings → Personal → Account**.
+
+## Settings
+
+Canvas settings are in **Settings → Editor → Excalidraw Editor**, called **Canvas** on iPhone, iPad and Android.
+
+- **Fonts.** Optional canvas fonts are downloaded once and then work offline: Excalifont, Xiaolai (Chinese, Japanese and Korean handwriting for Excalifont), Nunito, Cascadia, Comic Shanns and Lilita One. Click **Download font**, then **Use as default** to use it for new canvases.
+- **Default font.** The font for new canvases: **System** or a font you have downloaded.
+- **Canvas defaults.** **Default theme** and **Default layout** are used when a note becomes a canvas and when you arrange a canvas. Existing canvases keep their theme and layout.
+
+If a canvas uses fonts you haven't downloaded, it shows **Some fonts on this canvas aren’t downloaded yet.** with **Download missing fonts**.
+
+## Working with the agent
+
+The built-in agent can work with the canvases in your workspace. You can ask it to:
+
+- Turn a Markdown note into a canvas, choosing which parts become cards, their templates and positions, and a logic chart, mind map, org chart or manual layout
+- Read a canvas, including unsaved changes, and show you a picture of all or part of it in the chat
+- Add, edit, move, resize, connect or delete cards, arrange them, and restyle the canvas with a theme
+- Check a layout for overlapping cards and connectors that cross them
+- Insert graphics and PPT templates you have downloaded
+- Turn a canvas back into Markdown, and save it as a `.md` file
+- Design node components, graphics, PPT templates and canvas themes and save them to your library
+
+What to expect:
+
+- In an open canvas, each batch of the agent's changes is one undo step.
+- Creating a canvas never overwrites an existing one.
+- Reading, checking and picturing canvases need no approval. Creating or changing canvases, writing Markdown files and saving materials follow the agent's **Permission mode**.
+- The **Chat** tab in the canvas's sidebar starts a conversation with the canvas attached.
+- The built-in skills `zditor-excalidraw` and `zditor-canvas-design` guide this work.
+
+See the [Agent Guide](/en/agent-guide) for permission modes and skills.
+
+## On iPhone, iPad, and Android
+
+Canvases work on iPhone, iPad and Android with native toolbars.
+
+On iPhone and Android phones, the bottom toolbar has **Select**, **Draw**, **Tools** (shapes, text, frames, the laser and more), **Eraser**, **Pan canvas** and Undo. Its **More** menu holds **Properties**, **Fit drawing**, **Node components**, **Arrange canvas**, **Library**, **Presentations** and **Zoom**. When you select objects, the toolbar switches to **Drawing tools** (back), **Properties**, **Edit content** for cards, duplicate, delete and **More**.
+
+The **…** menu in the header has Redo, **Zoom**, **Read-Only Mode** or **Edit Mode**, **Presentations**, the materials, **Agent** for a temporary chat, **Pen mode**, **Keep tool active**, **Import Canvas…**, **Save** when there are changes to save, **Export** with the four formats, **Refresh**, and clearing the canvas. In **Read-Only Mode**, the bottom toolbar keeps **Zoom**, **Fit drawing**, **Edit Mode** and **Presentations**.
+
+On iPad, the tools float in the corners of the canvas: the drawing tools at the top, with **More** grouped into **Shapes**, **Tools** and **Insert**, zoom and **Fit drawing** at the bottom left, and a toolbar next to the selection. The header has **Agent**, Undo, **Presentations** and **Export**.
+
+To create a canvas on iPad, use the **+** button at the top of the workspace and choose **Excalidraw**, or long-press **+** in the tab overview and choose **New Excalidraw**. On Android tablets, the new-tab menu has the same choice.
+
+In a Markdown note, the **…** menu has **Canvas**, with **Canvas Mode** and **Generate New Mind Map**.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Where is my canvas saved?" icon="question">
+    A canvas is the `.excalidraw` file you opened, and it saves itself shortly after each change. A canvas made with **New Excalidraw** is temporary until you save it with Cmd+S or Ctrl+S, or choose **Save** when you close its tab.
+  </Accordion>
+
+  <Accordion title="Why can't I draw in an embedded canvas?" icon="question">
+    The preview in a note is read-only. Click **Open Canvas File** in its toolbar to edit the canvas in its own tab.
+  </Accordion>
+
+  <Accordion title="Canvas Mode opened an old canvas instead of converting my note again" icon="question">
+    **Canvas Mode** opens the note's existing `.excalidraw` file when there is one. To convert the note again, use **More actions → Generate New Mind Map**, which always creates a new canvas.
+  </Accordion>
+
+  <Accordion title="Why does Arrange canvas say there are no nodes to arrange?" icon="question">
+    **Arrange canvas** works on cards: content converted from notes and node components. It doesn't move shapes and lines you drew yourself.
+  </Accordion>
+
+  <Accordion title="Why does the canvas use a different font than I expected?" icon="question">
+    The canvas may use a font that isn't downloaded on this device. Until it is, text in that font is shown in a system font. Click **Download missing fonts**, or download the font in **Settings → Editor → Excalidraw Editor**.
+  </Accordion>
+
+  <Accordion title="Do slides change my canvas?" icon="question">
+    Slides are frames on the canvas. Creating a slide from content wraps it in a frame without moving it. Deleting a slide deletes its frame and the content in it, which you can undo.
+  </Accordion>
+</AccordionGroup>

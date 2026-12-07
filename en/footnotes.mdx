@@ -36,7 +36,7 @@ Zditor supports standard Markdown footnote syntax, so you can add references, no
     This paragraph has a footnote[^1], and it can have another one[^2].
     ```
 
-    After you enter `[^1]`, Zditor converts it into a superscript footnote number.
+    After you enter `[^1]`, Zditor converts it into a superscript footnote reference, shown as `[1]`.
   </Accordion>
 
   <Accordion title="Auto-conversion rules" icon="sparkles">
@@ -57,7 +57,7 @@ A new footnote starts with empty content unless its label is already in use. You
 
 <Steps>
   <Step title="Select a reference">
-    Click a footnote number in the document.
+    Click a footnote reference, such as `[1]`, in the document.
   </Step>
   <Step title="Open the editor">
     The floating toolbar shows the label, such as `[^1]`, and the current content, or **No corresponding footnote** when it is empty. Click **Edit**.
@@ -91,7 +91,7 @@ Clicking the label in the toolbar jumps to the matching entry in the bottom list
 
 ### Inline references
 
-Footnotes appear as superscript references in the body. Hovering over a reference shows the current footnote content in a tooltip.
+Footnotes appear in the body as superscript references in brackets, such as `[1]`, so adjacent references such as `[1][2]` stay distinct. Hovering over a reference shows the current footnote content in a tooltip.
 
 ### Bottom list
 

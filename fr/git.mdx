@@ -1,0 +1,334 @@
+---
+title: "Guide Git"
+description: "Clonez des dépôts, examinez et validez vos modifications, et synchronisez-vous avec les dépôts distants grâce au Git intégré de Zditor."
+icon: "code-branch"
+---
+
+Zditor intègre Git : Git n’a donc pas besoin d’être installé. Le panneau **Git** affiche ce qui a changé dans votre espace de travail et vous permet d’indexer, de valider, de faire un pull et un push, de changer de branche et de parcourir l’historique des commits. Vous pouvez cloner des dépôts depuis une connexion Git ou depuis votre compte GitHub, et l’agent travaille avec le même Git intégré.
+
+## Vue d’ensemble
+
+<CardGroup cols={2}>
+  <Card title="Cloner et ouvrir" icon="download">
+    Clonez un dépôt HTTPS, ou un dépôt de votre compte GitHub. Chaque clone s’ouvre comme un espace de travail local.
+  </Card>
+
+  <Card title="Examiner les modifications" icon="code-compare">
+    Voyez les fichiers indexés et non indexés avec leur état, et ouvrez chaque modification sous forme de diff unifié ou côte à côte.
+  </Card>
+
+  <Card title="Valider et synchroniser" icon="arrows-rotate">
+    Validez avec Cmd+Entrée ou Ctrl+Entrée, puis récupérez les modifications distantes, faites un pull et un push. Le panneau indique si votre branche est en avance ou en retard sur le dépôt distant.
+  </Card>
+
+  <Card title="Branches et historique" icon="code-branch">
+    Changez de branche ou créez-en, parcourez le graphe des commits et extrayez n’importe quel commit.
+  </Card>
+
+  <Card title="Votre travail reste protégé" icon="shield-halved">
+    Un pull qui écraserait vos modifications locales s’arrête avant de modifier quoi que ce soit.
+  </Card>
+
+  <Card title="Prise en charge de l’agent" icon="robot">
+    L’agent peut exécuter des commandes Git et cloner des dépôts depuis vos comptes GitHub connectés.
+  </Card>
+</CardGroup>
+
+## Où Git fonctionne
+
+Git fonctionne dans les espaces de travail locaux : des dossiers de votre appareil, y compris les clones créés par les connexions Git et GitHub. Les adresses des dépôts distants suivent ces règles :
+
+- Les dépôts distants **HTTPS** fonctionnent partout. Les dépôts distants **SSH** ne fonctionnent que sur ordinateur.
+- Les dépôts distants `http://` et `git://` sont refusés.
+- N’indiquez ni nom d’utilisateur ni mot de passe dans une adresse HTTPS. Saisissez les identifiants séparément, comme décrit dans [Identifiants HTTPS](#identifiants-https).
+
+## Ajouter un dépôt à Zditor
+
+### Ouvrir un dépôt existant
+
+Si un dossier est déjà un dépôt Git, ouvrez-le comme espace de travail et cliquez sur **Git** pour voir son état.
+
+### Créer un nouveau dépôt
+
+Dans un espace de travail qui n’est pas un dépôt, le panneau Git affiche **Ce n’est pas un dépôt Git**. Cliquez sur **Initialiser le dépôt** pour en créer un dans le dossier de l’espace de travail. Vos fichiers restent tels quels et apparaissent comme de nouveaux fichiers non suivis jusqu’à ce que vous les validiez.
+
+### Cloner avec une connexion de dépôt Git
+
+<Steps>
+  <Step title="Ajouter le dépôt">
+    Ouvrez **Réglages → Intégrations → Connexions** et, sous **Dépôts Git**, cliquez sur **Ajouter un dépôt Git**.
+  </Step>
+
+  <Step title="Renseigner les informations">
+    Saisissez un **Nom affiché** et le **Chemin local** du dépôt ; **Choisir** ouvre un sélecteur de dossier. Pour cloner, saisissez l’adresse HTTPS sous **Dépôt distant (facultatif)**. Vous pouvez aussi définir une **Branche initiale (facultatif)**, utilisée uniquement pour le premier clonage, un **Nom d’utilisateur distant (facultatif)** et une **Clé d’accès (lecture et écriture)** créée chez votre fournisseur Git.
+  </Step>
+
+  <Step title="Tester la connexion">
+    Cliquez sur **Tester la connexion**. Zditor vérifie qu’il peut lire le dépôt distant (**Accès en lecture vérifié**) et effectue une vérification préalable du push (**Vérification préalable du push réussie**). Le test ne modifie rien sur le dépôt distant, et la protection des branches ou d’autres règles du dépôt peuvent tout de même refuser un vrai push.
+  </Step>
+
+  <Step title="Enregistrer et ouvrir">
+    Cliquez sur **Enregistrer et ouvrir**. Si le chemin local contient déjà un dépôt, Zditor l’ouvre. Sinon, il clone le dépôt distant dans ce chemin, ou crée un nouveau dépôt si vous avez laissé le dépôt distant vide, puis ouvre le dossier comme espace de travail.
+  </Step>
+</Steps>
+
+Les dépôts enregistrés sont listés sous **Dépôts Git** avec le badge **Git intégré**, et **Clé enregistrée** lorsqu’une clé d’accès est enregistrée. **Ouvrir** ouvre le dépôt comme espace de travail et **Modifier** modifie la connexion. **Cloner**, ou **Initialiser** pour une connexion sans dépôt distant, prépare de nouveau le dossier, par exemple après sa suppression. Si ce dossier contient déjà d’autres fichiers, Zditor affiche **Le dossier n’est pas vide** et propose de modifier la connexion.
+
+**Supprimer la connexion**, dans l’éditeur de la connexion, supprime la connexion et sa clé enregistrée. Les fichiers du dépôt restent sur votre appareil.
+
+### Cloner depuis votre compte GitHub
+
+La connexion GitHub est distincte de votre compte Zditor.
+
+<Steps>
+  <Step title="Connecter GitHub">
+    Dans **Réglages → Intégrations → Connexions**, sous **Compte GitHub**, cliquez sur **Connecter un compte GitHub**. Zditor affiche un code. Cliquez sur **Copier le code** et sur **Ouvrir l’autorisation GitHub**, puis saisissez le code sur GitHub et autorisez cet appareil. Si le code expire avant, annulez et reconnectez-vous.
+  </Step>
+
+  <Step title="Choisir un compte">
+    Cliquez sur **Parcourir les dépôts**. Sous **Accès aux dépôts**, choisissez le compte personnel ou d’organisation sur lequel la GitHub App est installée. Si aucun compte n’est listé, installez l’App sur votre compte et choisissez les dépôts auxquels elle peut accéder : **Ouvrir GitHub**, sous **Gérer l’accès aux dépôts**, vous y mène.
+  </Step>
+
+  <Step title="Cloner un dépôt">
+    Trouvez le dépôt et cliquez sur **Cloner et ouvrir**. **Rechercher dans les dépôts chargés** porte sur les dépôts chargés jusqu’ici ; **Charger plus** charge les suivants. Sur ordinateur, choisissez un dossier : Zditor clone le dépôt dans un nouveau dossier à l’intérieur, nommé d’après le dépôt. Sur iPhone, iPad et Android, saisissez plutôt un nom de **Dossier de l’espace de travail**.
+  </Step>
+</Steps>
+
+Zditor enregistre le clone sous **Dépôts Git** et l’ouvre comme espace de travail. Les pulls et les pushs de ce dépôt utilisent votre autorisation GitHub : aucun jeton n’est nécessaire. Si l’autorisation expire ou est révoquée, cliquez sur **Reconnecter**. Un dépôt marqué **Lecture seule** peut être cloné, mais pas recevoir de push avec cette connexion.
+
+<Note>
+  Si **Compte GitHub** affiche **Configurer une GitHub App**, cliquez sur **Configurer**, saisissez l’**ID client** et le **Slug de l’app** (le nom à la fin de `github.com/apps/your-app`), puis cliquez sur **Enregistrer la configuration de l’app**. Ces identifiants sont publics ; aucun secret client ni aucune clé privée ne sont nécessaires.
+</Note>
+
+### Dépôts distants SSH sur ordinateur
+
+Sur ordinateur, le Git intégré peut récupérer les modifications distantes, faire un pull et un push via SSH, avec des dépôts distants comme `git@github.com:owner/repo.git` ou `ssh://user@host/path`. Une connexion **Dépôts Git** n’accepte que les adresses HTTPS, les adresses `file://` et les chemins locaux : SSH concerne donc les dépôts que vous ouvrez comme dossiers, ainsi que les clones effectués par l’agent.
+
+Zditor essaie d’abord les clés chargées dans votre agent SSH, puis `~/.ssh/id_ed25519`, `~/.ssh/id_ecdsa` et `~/.ssh/id_rsa`. Une clé protégée par une phrase secrète ne fonctionne que via l’agent SSH. Si l’adresse ne comporte pas de nom d’utilisateur, Zditor utilise votre nom d’utilisateur sur l’ordinateur.
+
+### Identifiants HTTPS
+
+Pour HTTPS, Zditor n’utilise que les identifiants que vous lui fournissez dans Zditor :
+
+- La clé d’accès enregistrée avec la connexion **Dépôts Git** de ce dossier. Elle est conservée dans le stockage sécurisé du système et n’est jamais écrite dans la configuration de Zditor.
+- Pour un dépôt cloné depuis votre compte GitHub, votre autorisation GitHub.
+- Un **Nom d’utilisateur distant (facultatif)** et un **Jeton d’accès (facultatif)** saisis dans les **Réglages du dépôt** du panneau Git. Le jeton n’est conservé qu’en mémoire, jusqu’à ce que vous fermiez le panneau Git, et remplace entre-temps la clé enregistrée.
+
+Si aucun nom d’utilisateur n’est indiqué, Zditor envoie le jeton avec le nom d’utilisateur `x-access-token`.
+
+## Le panneau Git
+
+Cliquez sur **Git** dans la barre de navigation, à gauche. Le panneau charge le dépôt la première fois que vous l’ouvrez et continue d’afficher cet état jusqu’à ce que vous l’actualisiez ou lanciez une action Git. Pour le recharger, ouvrez **Plus d’actions Git** et choisissez **Actualiser**.
+
+En haut du panneau :
+
+- **Le nom de la branche.** Cliquez dessus pour changer de branche.
+- **Modifications** et **Historique des commits** basculent entre la liste des modifications et le graphe des commits.
+- **Plus d’actions Git** contient **Récupérer les modifications distantes**, **Faire un pull**, **Faire un push**, **Changer de branche**, **Réglages du dépôt** et **Actualiser**. Il indique aussi où en est votre branche par rapport au dépôt distant.
+
+Pendant l’exécution d’une action Git, une barre de progression apparaît en haut du panneau, et les erreurs y sont également affichées.
+
+## Examiner les modifications
+
+La vue **Modifications** liste vos fichiers modifiés en deux groupes :
+
+- **Modifications indexées** : les modifications qui feront partie du prochain commit
+- **Modifications** : les modifications qui ne sont pas encore indexées
+
+Chaque fichier affiche une lettre d’état. Survolez la lettre pour voir ce qu’elle signifie :
+
+| Lettre | Signification |
+| --- | --- |
+| `M` | Modifié |
+| `A` | Ajouté |
+| `D` | Supprimé |
+| `R` | Renommé |
+| `C` | Copié |
+| `T` | Type modifié |
+| `U` | Non suivi : un nouveau fichier que Git ne suit pas encore |
+
+Les fichiers en conflit de fusion portent l’indication **Conflict**.
+
+Ce que vous pouvez faire avec un fichier :
+
+- **Cliquez dessus** pour ouvrir son diff dans un onglet.
+- Indexez-le avec **Indexer** (**+**) ou désindexez-le avec **Désindexer** (**−**). Les en-têtes des groupes proposent **Indexer toutes les modifications** et **Désindexer toutes les modifications**.
+- Ouvrez **Plus d’actions sur le fichier** pour **Ouvrir le fichier** et, pour un fichier non indexé, **Ignorer la modification**. Ignorer la modification supprime les modifications non indexées du fichier, et supprime le fichier s’il n’est pas suivi.
+
+**Annuler toutes les modifications**, dans l’en-tête **Modifications**, rejette tout ce que contient ce groupe : les fichiers suivis reviennent à leur état indexé et les nouveaux fichiers non suivis sont supprimés. Les modifications indexées sont conservées. Résolvez d’abord les éventuels conflits.
+
+<Warning>
+  **Ignorer la modification** et **Annuler toutes les modifications** demandent une confirmation. Ces actions sont irréversibles.
+</Warning>
+
+### Diffs
+
+Un onglet de diff affiche le chemin du fichier, le nombre de blocs, et les lignes ajoutées et supprimées. Utilisez **Unifiée** ou **Côte à côte** pour changer la disposition, et **Actualiser** pour recharger le diff.
+
+- Un nouveau fichier non suivi affiche toutes ses lignes comme ajoutées.
+- Un fichier binaire affiche **Fichier binaire modifié**.
+- Les lignes de plus de 4 Ko sont réduites à leurs 512 premiers octets, suivis de `…`.
+- Si le fichier n’a plus de modifications non validées au moment où le diff se charge, par exemple après l’avoir validé et cliqué sur **Actualiser**, l’onglet affiche **Ce fichier n’a plus de modifications non validées.**
+- Lorsque vous passez à un autre onglet puis revenez, le diff conserve sa position de défilement et le texte sélectionné.
+
+## Valider les modifications
+
+1. Indexez les modifications que vous voulez valider.
+2. Saisissez un message dans **Message de commit…**.
+3. Cliquez sur **Valider**, ou appuyez sur Cmd+Entrée (Ctrl+Entrée sous Windows et Linux).
+
+Si rien n’est indexé, le bouton devient **Tout indexer et valider** : il indexe toutes les modifications et les valide. Survolez le bouton pour voir la branche sur laquelle le commit sera fait, par exemple **Valider sur main**. Vous ne pouvez pas valider tant qu’un fichier est en conflit.
+
+Les commits nécessitent un nom et une adresse e-mail d’auteur. Si Git n’en a pas pour le dépôt, la validation échoue avec `Git author is not configured`. Ouvrez **Plus d’actions Git → Réglages du dépôt**, renseignez **Nom de l’auteur** et **E-mail de l’auteur**, puis enregistrez. Zditor les stocke dans la configuration Git du dépôt.
+
+## Synchroniser avec le dépôt distant
+
+**Plus d’actions Git** indique où en est votre branche par rapport à sa branche de suivi :
+
+| État | Signification |
+| --- | --- |
+| **Même commit** | Votre branche et la branche distante sont au même commit. |
+| **La branche locale a 2 commits d’avance** | Vous avez des commits à pousser. |
+| **La branche locale a 3 commits de retard** | Le dépôt distant a des commits à récupérer par un pull. |
+| **Divergence : 1 en avance, 2 en retard** | Les deux côtés ont de nouveaux commits. Voir [Quand les deux côtés ont de nouveaux commits](#quand-les-deux-côtés-ont-de-nouveaux-commits). |
+| **Aucune branche de suivi** | La branche n’a pas encore de branche de suivi sur le dépôt distant. **Faire un push** en configure une. |
+| **Aucun dépôt distant par défaut n’est configuré** | Le dépôt n’a pas de dépôt distant. |
+| **HEAD détachée** | Vous avez extrait un commit, et non une branche. |
+| **Aucun commit** | Le dépôt n’a pas encore de commit. |
+
+La comparaison utilise la branche distante telle qu’elle était lors de votre dernière récupération, et non l’état actuel du dépôt distant.
+
+- **Récupérer les modifications distantes** télécharge les nouveaux commits du dépôt distant sans modifier vos fichiers.
+- **Faire un pull** intègre les nouveaux commits du dépôt distant dans votre branche.
+- **Faire un push** envoie vos commits. Si la branche n’a pas encore de branche de suivi, Zditor la pousse vers le dépôt distant et configure le suivi.
+
+Si le dépôt distant contient des commits que votre branche n’a pas, le push est refusé. Faites d’abord un pull, puis un nouveau push.
+
+Avant un pull, tous les documents ouverts du dépôt doivent être enregistrés. Sinon, Zditor s’arrête avec `Save or resolve open document changes before pull`. Après le pull, les documents ouverts sont rechargés depuis le disque. Le changement de branche et l’extraction de commits fonctionnent de la même façon.
+
+## Quand des modifications entrantes écraseraient des fichiers locaux
+
+Le Git de Zditor vérifie avant d’écrire quoi que ce soit. Si les commits que vous récupérez par un pull modifieraient un fichier que vous avez modifié, ou remplaceraient un fichier non suivi, le pull s’arrête avec un message comme `pull would overwrite local changes at notes/plan.md`. Rien ne change dans vos fichiers ni dans l’historique. Les modifications locales des fichiers que le pull ne touche pas sont conservées.
+
+Pour continuer, validez ou rejetez vos modifications des fichiers listés, puis refaites un pull.
+
+### Quand les deux côtés ont de nouveaux commits
+
+Si votre branche et le dépôt distant ont tous deux avancé, un pull doit fusionner ou rebaser. Zditor suit les réglages Git du dépôt, comme `pull.rebase` et `pull.ff` :
+
+- **Aucun réglage :** le pull s’arrête avec `Need to specify how to reconcile divergent branches.` Zditor ne peut pas modifier ces réglages. Définissez-en un avec un autre client Git, par exemple `git config pull.rebase false` pour fusionner ou `git config pull.rebase true` pour rebaser.
+- **Fusion :** Zditor crée un commit de fusion intitulé comme le ferait Git, par exemple `Merge branch 'main' of https://github.com/owner/repo`. Il refuse tant que vous avez des modifications indexées.
+- **Rebase :** Zditor rejoue vos commits locaux par-dessus ceux du dépôt distant. Validez ou rejetez d’abord les modifications indexées et les modifications des fichiers suivis.
+- **Avance rapide uniquement** (`pull.ff=only`) : le pull s’arrête, car les branches ne peuvent pas être mises à jour en avance rapide.
+
+Si la fusion ou le rebase provoquerait un conflit, le pull s’arrête et liste les fichiers en conflit, et vos commits et vos fichiers ne sont pas modifiés. Résolvez la fusion avec un autre client Git, puis refaites un pull. Zditor refuse aussi de fusionner des branches qui n’ont aucun historique commun.
+
+## Branches et historique
+
+### Changer de branche et créer des branches
+
+Cliquez sur le nom de la branche en haut du panneau pour voir les **Branches locales** et les **Branches distantes**, et choisissez-en une. Choisir une branche distante crée une branche locale qui la suit.
+
+**Plus d’actions Git → Changer de branche** ouvre un panneau où vous pouvez **Rechercher des branches**, ou saisir un **Nom de la nouvelle branche** et cliquer sur **Créer la branche et basculer** pour démarrer une branche au commit actuel. Appuyez sur Esc ou cliquez sur **Fermer le panneau** pour le fermer.
+
+Changer de branche nécessite un arbre de travail propre. S’il reste des modifications non validées, Zditor affiche **Traitez les modifications non validées avant de changer de version.** Validez-les ou rejetez-les d’abord.
+
+### Historique des commits
+
+**Historique des commits** affiche le graphe des commits, 50 commits à la fois ; **Charger plus** en affiche davantage. Chaque ligne affiche le résumé du commit, son auteur, sa date, et les branches ou étiquettes qui pointent vers lui. La barre d’outils du bas comporte :
+
+- **Portée de l’historique** : **Toutes les branches** ou **Branche actuelle**
+- **Afficher le commit actuel**, qui fait défiler jusqu’au commit que vous avez extrait
+
+Cliquez sur un commit pour voir ses détails : **Copier l’identifiant du commit**, **Extraire**, et les fichiers modifiés avec les lignes ajoutées et supprimées, ou **Binaire**. Cliquez sur un fichier pour ouvrir le diff de ce commit pour ce fichier. Un commit de fusion est comparé à son premier parent.
+
+**Extraire** demande une confirmation, puis vous place sur ce commit en HEAD détachée, sans déplacer aucune branche. Le nom de la branche affiche l’identifiant du commit avec **HEAD détachée**. Pour continuer à travailler, revenez sur une branche ou créez-en une nouvelle.
+
+## Hooks et commits signés
+
+Le Git de Zditor n’exécute pas les hooks Git et ne peut pas signer les commits. Au lieu de les ignorer, il refuse :
+
+- **Valider** s’arrête lorsque le dépôt a un hook `pre-commit`, `prepare-commit-msg`, `commit-msg` ou `post-commit` exécutable.
+- **Les commits de fusion**, y compris ceux que crée un pull, s’arrêtent en présence de `pre-merge-commit`, `prepare-commit-msg`, `commit-msg` ou `post-merge`.
+- **Faire un push** s’arrête en présence de `pre-push`.
+- **Valider** s’arrête lorsque le dépôt exige des commits signés (`commit.gpgSign`).
+
+Les hooks sont recherchés dans `core.hooksPath` ou `.git/hooks`. Pour ces dépôts, utilisez un client Git qui exécute les hooks ou signe les commits.
+
+## Git LFS
+
+Dans les dépôts qui utilisent Git LFS (fichiers marqués `filter=lfs` dans `.gitattributes`), Zditor travaille avec le stockage LFS local du dépôt :
+
+- Indexer un fichier LFS enregistre son contenu dans le stockage local et indexe un pointeur vers celui-ci, comme le fait Git LFS.
+- Extraire ou restaurer un fichier l’écrit à partir du stockage local. Si le contenu ne s’y trouve pas, l’opération s’arrête avec `LFS object … is unavailable locally; fetch it with Git LFS`.
+- Zditor ne télécharge ni n’envoie de contenu LFS. Récupérez et poussez les objets LFS avec un client Git sur lequel Git LFS est installé.
+
+Les fichiers qui nécessitent un autre filtre Git, doté d’une commande clean ou smudge configurée, sont refusés avec un message indiquant que le filtre nécessite un client Git capable de l’exécuter.
+
+## Travailler avec l’agent
+
+L’agent utilise le même Git intégré, au moyen d’un outil `git`. Vous pouvez lui demander de :
+
+- Vérifier l’état, et lire des diffs, des journaux, des annotations (blame) et des fichiers à n’importe quelle révision
+- Indexer et valider, modifier le dernier commit, et créer, changer, renommer ou supprimer des branches
+- Fusionner, rebaser, appliquer (cherry-pick) ou annuler (revert) des commits
+- Remiser des modifications (stash), créer des étiquettes, gérer les dépôts distants, et récupérer les modifications distantes, faire un pull, un push ou un clonage
+- Lister les dépôts auxquels vos comptes GitHub connectés ont accès, et en cloner un dans un nouveau dossier de l’espace de travail actuel
+
+À quoi vous attendre :
+
+- En mode **Toujours demander**, chaque action Git ou GitHub nécessite votre approbation.
+- La fusion, le rebase, le cherry-pick et le revert s’arrêtent sans rien modifier lorsqu’un conflit se produirait. Le rebase n’est jamais interactif.
+- L’agent peut lire les réglages Git, mais ne peut modifier que `user.name` et `user.email`.
+- L’ajout d’arbres de travail (worktrees) et la mise à jour des sous-modules nécessitent un client Git.
+- Le clonage depuis GitHub ne change pas d’espace de travail et n’enregistre pas de connexion Git.
+- L’agent peut utiliser Git dans les espaces de travail locaux, y compris les dépôts ouverts depuis une connexion Git ou GitHub, sur ordinateur ainsi que sur iPhone, iPad et Android, où seuls les dépôts distants HTTPS fonctionnent. Il ne peut pas utiliser Git dans les espaces de travail S3, WebDAV ou SSH.
+
+Consultez le [guide de l’agent](/fr/agent-guide) pour les modes d’autorisation et les approbations.
+
+## Sur iPhone, iPad et Android
+
+Pour ouvrir la gestion de versions, touchez **Changer de vue** dans l’espace de travail et choisissez **Gestion de versions** sous **Présentation**. Sur iPad, **Gestion de versions** figure aussi dans la barre latérale. Elle fonctionne comme sur ordinateur, avec ces différences :
+
+- Dans un espace de travail sans dépôt, **Configurer la gestion de versions** propose **Créer un dépôt Git**.
+- Les modifications sont regroupées sous **Modifications indexées** et **Modifications**, et **Filtrer par nom ou chemin** réduit la liste. Touchez un fichier pour voir son diff, ou ouvrez ses actions : **Afficher les modifications**, **Ouvrir le fichier**, **Indexer** ou **Désindexer**, et **Ignorer les modifications**.
+- Le diff peut s’afficher en mode unifié ou côte à côte. Il propose **Retour à la ligne automatique**, **Modification précédente** et **Modification suivante**, ainsi qu’un moyen de copier le diff. **Indexer le fichier** ou **Désindexer** indexe ou désindexe le fichier depuis cet écran.
+- **Actions du dépôt** contient **Historique des commits**, **Changer de branche**, **Récupérer les modifications distantes**, **Pull**, **Push**, **Tout indexer et valider**, **Valider et faire un push**, **Actualiser** et **Réglages du dépôt**.
+- Si rien n’est indexé lorsque vous validez, toutes les modifications sont d’abord indexées. **Valider et faire un push** fait un push juste après le commit.
+- Dans **Réglages du dépôt**, un jeton d’accès que vous saisissez n’est conservé qu’en mémoire et est effacé lorsque vous quittez la vue. Sinon, la clé enregistrée avec la connexion Git est utilisée.
+- Seuls les dépôts distants HTTPS fonctionnent. Les dépôts distants SSH sont refusés.
+- Si un pull provoque des conflits, résolvez la fusion avec un client Git sur ordinateur, puis réessayez.
+
+Les connexions fonctionnent aussi un peu différemment. Chaque dépôt de **Dépôts Git** est conservé comme son propre dossier d’espace de travail dans l’application : saisissez un nom de **Dossier de l’espace de travail** au lieu d’un chemin local (laissez-le vide pour utiliser le nom du dépôt), enregistrez, puis touchez **Cloner** ou **Initialiser** dans la liste.
+
+## Questions fréquentes
+
+<AccordionGroup>
+  <Accordion title="Dois-je installer Git ?" icon="question">
+    Non. Zditor intègre Git. Le panneau Git et l’agent l’utilisent tous deux, sur ordinateur ainsi que sur iPhone, iPad et Android.
+  </Accordion>
+
+  <Accordion title="Pourquoi le panneau Git affiche-t-il « Aucun espace de travail local » ?" icon="question">
+    Git ne fonctionne que dans les espaces de travail locaux. Ouvrez un dossier de votre appareil, ou clonez le dépôt avec **Dépôts Git** ou **Compte GitHub** dans **Réglages → Intégrations → Connexions**.
+  </Accordion>
+
+  <Accordion title="Pourquoi un pull s’arrête-t-il lorsque les deux côtés ont de nouveaux commits ?" icon="question">
+    Zditor fusionne ou rebase selon le réglage `pull.rebase` ou `pull.ff` du dépôt. Sans ce réglage, le pull s’arrête et rien ne change. Définissez-le avec un autre client Git, puis refaites un pull. Voir [Quand les deux côtés ont de nouveaux commits](#quand-les-deux-côtés-ont-de-nouveaux-commits).
+  </Accordion>
+
+  <Accordion title="Pourquoi mon push a-t-il été refusé ?" icon="question">
+    En général, le dépôt distant contient des commits que votre branche n’a pas. Faites d’abord un pull, puis un nouveau push. La protection des branches et d’autres règles du dépôt distant peuvent aussi refuser un push.
+  </Accordion>
+
+  <Accordion title="Pourquoi la validation échoue-t-elle avec un message à propos d’un hook ?" icon="question">
+    Le dépôt contient un hook Git exécutable, que le Git de Zditor ne peut pas exécuter. Plutôt que de l’ignorer, Zditor refuse de valider. Validez dans un client Git qui exécute les hooks. Voir [Hooks et commits signés](#hooks-et-commits-signés).
+  </Accordion>
+
+  <Accordion title="Puis-je utiliser des dépôts distants SSH ?" icon="question">
+    Sur ordinateur, oui. Zditor utilise les clés de votre agent SSH, puis `id_ed25519`, `id_ecdsa` ou `id_rsa` dans `~/.ssh`. Sur iPhone, iPad et Android, utilisez un dépôt distant HTTPS.
+  </Accordion>
+
+  <Accordion title="Où ma clé d’accès est-elle stockée ?" icon="question">
+    Une clé d’accès enregistrée avec une connexion Git est conservée dans le stockage sécurisé du système et n’est jamais écrite dans la configuration de Zditor. Un jeton saisi dans **Réglages du dépôt** n’est conservé qu’en mémoire.
+  </Accordion>
+</AccordionGroup>

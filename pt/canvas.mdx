@@ -1,0 +1,274 @@
+---
+title: "Guia da tela"
+description: "Desenhe em telas do Excalidraw, transforme notas em mapas mentais, incorpore telas em notas e apresente-as como slides."
+icon: "shapes"
+---
+
+A tela do Zditor é feita com o Excalidraw. Uma tela é um arquivo `.excalidraw` do seu espaço de trabalho, onde você pode desenhar formas, setas e traços à mão livre, adicionar cartões feitos a partir das suas notas e organizá-los como diagrama lógico, mapa mental ou organograma. Você pode incorporar uma tela em uma nota Markdown, apresentá-la como slides e exportá-la como imagem, PPTX ou PDF.
+
+## Visão geral
+
+<CardGroup cols={2}>
+  <Card title="Ferramentas de desenho" icon="pen">
+    Formas, setas, linhas, desenho à mão livre, texto, notas adesivas, molduras e imagens, a maioria com um atalho de uma tecla.
+  </Card>
+
+  <Card title="Das notas para a tela" icon="diagram-project">
+    Abra a tela que pertence a uma nota ou gere um novo mapa mental a partir dela.
+  </Card>
+
+  <Card title="Organizar tela" icon="sitemap">
+    Organize os cartões como diagrama lógico, mapa mental ou organograma e mude o visual deles com um tema de tela.
+  </Card>
+
+  <Card title="Materiais" icon="shapes">
+    Insira componentes de nó, elementos gráficos, modelos PPT e elementos gráficos que você mesmo salvou.
+  </Card>
+
+  <Card title="Telas nas notas" icon="file-lines">
+    Mostre uma tela dentro de uma nota Markdown como uma pré-visualização somente leitura.
+  </Card>
+
+  <Card title="Apresentações" icon="person-chalkboard">
+    Transforme molduras em slides, apresente-os e exporte PPTX ou PDF.
+  </Card>
+</CardGroup>
+
+## Arquivos de tela
+
+| Arquivo | O que é |
+| --- | --- |
+| `.excalidraw` | Uma tela. O filtro **Excalidraw** da árvore de arquivos mostra só as telas. |
+| `.excalidrawlib` | Uma biblioteca de elementos gráficos, lida por **Importar biblioteca** e gravada por **Exportar biblioteca**. |
+| `.zditor-style.json` | Um tema de tela, lido por **Importar tema…** e gravado por **Exportar tema**. |
+| Bloco de código `excalidraw` | O JSON de uma tela dentro de uma nota Markdown, exibido como tela. |
+
+## Criar uma tela
+
+- **Na árvore de arquivos.** Crie um arquivo e digite `excalidraw` no campo da extensão, ou adicione `.excalidraw` à sua lista de extensões em **Ajustes → Pessoal → Geral → Tipos de arquivo**. Um arquivo `.excalidraw` vazio abre como uma tela em branco. Veja o [guia da árvore de arquivos](/pt/file-tree).
+- **Em uma aba do agente.** No desktop, o menu **Criar** (o botão **+** no topo de uma aba do agente) tem **Novo Excalidraw**. Ele abre uma tela temporária. Pressione Cmd+S (Ctrl+S no Windows e no Linux) para salvá-la como arquivo `.excalidraw`, com o nome `new-canvas.excalidraw`, a menos que você o altere; depois disso, a aba mostra o arquivo salvo. Se você fechar a aba antes, o Zditor pergunta **Deseja salvar o arquivo?**, com **Salvar** e **Não salvar**.
+
+Um arquivo de tela se salva sozinho pouco depois de cada alteração. Cmd+S ou Ctrl+S salva na hora.
+
+## A janela da tela
+
+### Barra de título
+
+No desktop, os botões da tela ficam na barra de título:
+
+- **Desfazer** e **Refazer**
+- Um botão de busca, que abre **Buscar** na barra lateral da tela
+- **Atualizar**, que carrega a tela de novo
+- **Organizar tela**, descrito em [Cartões e Organizar tela](#cartões-e-organizar-tela)
+- **Biblioteca**, que abre os materiais na barra lateral
+- **Menu**, com os comandos do editor para abrir um arquivo, salvar, limpar a tela e mudar para o modo de visualização, e **Modo caneta**, para desenhar com uma caneta
+- **Exportar**, com **Imagem PNG**, **Imagem SVG**, **Copiar imagem** e **Copiar SVG**
+- **Apresentações**
+
+**Barra lateral do documento** abre a barra lateral com três abas: **Buscar** procura texto na tela, **Conversa** inicia uma conversa com o agente com a tela anexada, e **Materiais** reúne a biblioteca. Cmd+F ou Ctrl+F abre **Buscar**.
+
+### Barra de ferramentas de desenho
+
+A barra de ferramentas de desenho mostra as ferramentas mais usadas. **Mais** reúne as outras, além das ferramentas que não cabem quando a janela é estreita. **Manter ferramenta ativa** mantém a ferramenta atual selecionada depois que você desenha, para que você desenhe várias formas seguidas.
+
+| Ferramenta | Tecla |
+| --- | --- |
+| **Mão** | `H` |
+| **Seleção** | `V` |
+| **Retângulo** | `R` |
+| **Losango** | `D` |
+| **Elipse** | `O` |
+| **Seta** | `A` |
+| **Linha** | `L` |
+| **Desenhar** | `P` |
+| **Texto** | `T` |
+| **Nota adesiva** | `N` |
+| **Borracha** | `E` |
+| **Imagem** | `9` |
+| **Moldura** | `F` |
+| **Preencher** | `B` |
+| **Laser** | `K` |
+| **Manter ferramenta ativa** | `Q` |
+
+**Mais** também tem **Laço**, **Forma automática** e **Incorporar**.
+
+### Propriedades
+
+**Propriedades** abre um painel ao lado da tela. Com objetos selecionados, ele mostra o estilo deles, como cores, preenchimento, traço, cantos, pontas de seta, texto e opacidade. Sem nada selecionado, ele define a **Cor da tela**, ativa ou desativa **Mostrar grade** e **Alinhar aos objetos** e define a **Opacidade dos novos objetos** para o que você desenhar em seguida.
+
+As cores da tela não seguem o tema claro ou escuro do Zditor: uma tela tem a mesma aparência nos dois.
+
+### Barra de ferramentas de seleção
+
+Quando você seleciona objetos, uma barra de ferramentas aparece ao lado deles, com botões para duplicar e apagar, **Camadas**, para trazer objetos para a frente ou enviá-los para trás, **Alinhar e distribuir** e **Mais**, que reúne os comandos do editor, como agrupar, bloquear, espelhar e adicionar à biblioteca. Para um cartão, **Editar conteúdo** edita o conteúdo dele, e, para um único objeto, **Link** anexa um link.
+
+### Zoom
+
+Os botões na parte de baixo diminuem e aumentam o zoom e mostram o nível de zoom. **Ajustar à janela** enquadra o desenho inteiro.
+
+## Biblioteca e materiais
+
+**Biblioteca** abre a aba **Materiais** da barra lateral, com três seções:
+
+- **Componentes**: componentes de nó, cartões para conteúdos como tabelas, código, notas e avisos
+- **Elementos gráficos**: os elementos gráficos que você baixou e **Meus elementos gráficos**, os que você mesmo salvou
+- **Modelos PPT**: layouts de slide editáveis. Cada um é inserido como um slide de apresentação.
+
+As seções listam apenas os materiais que estão no seu dispositivo. **Mais materiais** abre **Ajustes → Pessoal → Materiais**, onde você pode baixar mais depois de iniciar sessão. Os materiais baixados funcionam offline.
+
+Para salvar um elemento gráfico seu, selecione-o e use o comando do editor para adicionar à biblioteca, no menu **Mais** da barra de ferramentas de seleção. Ele aparece em **Meus elementos gráficos**. **Importar biblioteca** adiciona elementos gráficos de um arquivo `.excalidrawlib`, e **Exportar biblioteca** salva os seus como `library.excalidrawlib`.
+
+## Cartões e Organizar tela
+
+Cartões são os objetos da tela feitos a partir de conteúdo Markdown: os cartões em que uma nota se transforma e os componentes de nó da biblioteca. Selecione um cartão e clique em **Editar conteúdo** para editar o conteúdo dele como Markdown. Salvar atualiza o cartão, e você pode desfazer isso. Em **Propriedades**, um cartão também tem ajustes como o modelo, o tamanho da fonte, o espaçamento interno e **Largura do nó**.
+
+**Organizar tela** organiza os cartões e muda o visual deles:
+
+1. Em **Estrutura do mapa**, escolha **Diagrama lógico** (da esquerda para a direita), **Mapa mental** (do centro para fora) ou **Organograma** (de cima para baixo). Ative **Somente nós selecionados** para organizar só os cartões selecionados.
+2. Defina o **Espaçamento dos cartões**, de 0 a 1000 px.
+3. Em **Temas de tela**, escolha **Manter aparência atual** ou um dos temas instalados.
+4. Confira a pré-visualização e os **Detalhes da organização** e clique em **Aplicar**.
+
+A alteração pode ser desfeita. Aplicar à tela inteira também a enquadra na visualização e guarda o layout e o tema para a próxima conversão de nota em tela.
+
+A lista de temas mostra apenas os temas que estão no seu dispositivo. **Temas de tela online** abre a página de materiais para baixar mais. **Salvar aparência atual** transforma o visual da tela em um novo tema, **Editar tema de tela** altera um tema que você criou, e **Importar tema…** e **Exportar tema** leem e gravam arquivos `.zditor-style.json`.
+
+## Telas em notas Markdown
+
+### Incorporar uma tela
+
+- Em uma nota, digite `/` e escolha **Tela** em **Mídia**; depois, escolha um arquivo `.excalidraw`. Como um arquivo arrastado do gerenciador de arquivos, ele é guardado no local definido em **Ajustes → Integrações → Hospedagem e envio de imagens**.
+- Arraste um arquivo `.excalidraw` do gerenciador de arquivos. Um arquivo arrastado da árvore de arquivos chega como anexo: abra o menu **Mais** dele e escolha **Converter em tela**. Veja [Ações rápidas](/pt/quick-actions).
+- No código Markdown, escreva um link com `|mode=excalidraw` depois do caminho. O texto do link vira a legenda:
+
+```markdown
+[Plano do projeto](diagrams/plan.excalidraw|mode=excalidraw)
+```
+
+### A pré-visualização incorporada
+
+A nota mostra a tela como uma pré-visualização somente leitura, com a legenda abaixo. Selecione-a para ver a barra de ferramentas:
+
+- **Ajustar à janela** enquadra o desenho na pré-visualização, e **Atualizar** a recarrega.
+- **Abrir arquivo da tela** abre a tela em uma aba própria para edição.
+- **Enviar tela** a substitui por outro arquivo `.excalidraw`, e **Editar caminho da tela** muda o caminho para o qual ela aponta.
+- **Editar legenda** altera a legenda, e **Arrastar** move o bloco.
+- No desktop, **Abrir com o app padrão**, **Abrir pasta do arquivo** e **Copiar caminho do arquivo** agem sobre o próprio arquivo.
+- **Mais opções** tem **Copiar nó**, **Duplicar nó** e **Apagar**.
+
+### JSON de tela em um bloco de código
+
+Um bloco de código cuja linguagem é `excalidraw` mostra o JSON dele como uma tela. Selecione o bloco e clique em **Ajustar à janela** para enquadrar o desenho.
+
+## Transformar uma nota em tela
+
+Em uma nota Markdown, no desktop:
+
+- **Modo de tela**, na barra de título, abre a tela da nota: `notes.excalidraw`, ao lado de `notes.md`. Se ela ainda não existir, o Zditor converte a nota em uma nova tela com esse nome e a abre.
+- **Mais ações → Gerar novo mapa mental** sempre cria uma nova tela, chamada `notes.mindmap.excalidraw`, depois `notes.mindmap-2.excalidraw` e assim por diante. Ele nunca sobrescreve um arquivo existente.
+
+A conversão inclui as edições não salvas. Um título de primeiro nível no topo da nota vira o centro do mapa; caso contrário, o nome do arquivo vira o centro. Os títulos viram ramos, e o conteúdo abaixo deles vira cartões.
+
+As duas opções usam o layout e o tema de tela que você aplicou por último com **Organizar tela** em uma tela inteira, ou que escolheu nos [Ajustes](#ajustes). De fábrica, é um mapa mental com o tema **Padrão**.
+
+## Apresentar
+
+Abra **Apresentações**. Cada moldura da tela é um slide; uma tela sem molduras aparece como um único slide.
+
+- **Novo slide** adiciona uma moldura vazia de 16:9, com 1600 × 900, à direita do seu desenho.
+- **Criar a partir da seleção**, ou **Criar a partir de todo o conteúdo** quando nada está selecionado, coloca uma moldura de 16:9 em volta do conteúdo sem movê-lo.
+- Em **Slides**, arraste um slide para reordená-lo ou pressione Alt+↑ ou Alt+↓. Você pode renomear o slide selecionado e usar **Mover para cima**, **Mover para baixo** ou **Apagar slide**. Apagar um slide remove a moldura dele e tudo o que há nela; Desfazer traz tudo de volta. **Editar na tela** leva você ao slide na tela.
+- **Apresentar** mostra os slides um de cada vez. Use **Slide anterior** e **Próximo slide**, as teclas abaixo ou deslize o dedo em uma tela sensível ao toque. **Tela cheia** ocupa a tela inteira, e **Sair da apresentação** volta à lista.
+
+| Tecla | Ação |
+| --- | --- |
+| `→`, `↓`, `Page Down` ou `Space` | Próximo slide |
+| `←`, `↑` ou `Page Up` | Slide anterior |
+| `Home` / `End` | Primeiro ou último slide |
+| `Esc` | Sai da apresentação |
+
+**Exportar PPTX** e **Exportar PDF** salvam os slides em um arquivo com o nome da tela. Cada slide do PPTX é uma imagem em alta resolução, e a tela em si continua editável. No desktop e no Android, você escolhe onde salvar o arquivo; no iPhone e no iPad, abre o menu de compartilhamento. Uma tela somente leitura ainda pode ser pré-visualizada, apresentada e exportada.
+
+## Exportar imagens
+
+**Exportar**, na barra de título, oferece:
+
+- **Imagem PNG** e **Imagem SVG**, que salvam a tela como arquivo; no desktop, abre uma caixa de diálogo para salvar
+- **Copiar imagem**, que copia uma imagem PNG para a área de transferência
+- **Copiar SVG**, que copia o código SVG como texto
+
+As imagens exportadas levam a marca do Zditor. Assinantes Plus e Pro podem desativá-la com **Marca d’água nas imagens compartilhadas**, em **Ajustes → Pessoal → Conta**.
+
+## Ajustes
+
+Os ajustes da tela ficam em **Ajustes → Editor → Editor do Excalidraw**, que se chama **Tela** no iPhone, no iPad e no Android.
+
+- **Fontes.** As fontes opcionais da tela são baixadas uma vez e depois funcionam offline: Excalifont, Xiaolai (escrita à mão em chinês, japonês e coreano para a Excalifont), Nunito, Cascadia, Comic Shanns e Lilita One. Clique em **Baixar fonte** e depois em **Usar como padrão** para usá-la nas novas telas.
+- **Fonte padrão.** A fonte das novas telas: **Sistema** ou uma fonte que você baixou.
+- **Padrões da tela.** **Tema padrão** e **Layout padrão** são usados quando uma nota vira tela e quando você organiza uma tela. As telas existentes mantêm o tema e o layout que já têm.
+
+Se uma tela usar fontes que você não baixou, ela mostra **Algumas fontes desta tela ainda não foram baixadas.** com **Baixar fontes ausentes**.
+
+## Trabalhar com o agente
+
+O agente integrado pode trabalhar com as telas do seu espaço de trabalho. Você pode pedir que ele:
+
+- Transforme uma nota Markdown em tela, escolhendo quais partes viram cartões, os modelos e as posições deles e um layout de diagrama lógico, mapa mental, organograma ou manual
+- Leia uma tela, incluindo as alterações não salvas, e mostre a você, na conversa, uma imagem dela inteira ou de parte dela
+- Adicione, edite, mova, redimensione, conecte ou apague cartões, organize-os e mude o visual da tela com um tema
+- Verifique se um layout tem cartões sobrepostos e conectores que passam por cima deles
+- Insira elementos gráficos e modelos PPT que você baixou
+- Transforme uma tela de volta em Markdown e a salve como arquivo `.md`
+- Crie componentes de nó, elementos gráficos, modelos PPT e temas de tela e os salve na sua biblioteca
+
+O que esperar:
+
+- Em uma tela aberta, cada lote de alterações do agente é uma única etapa de desfazer.
+- Criar uma tela nunca sobrescreve uma tela existente.
+- Ler, verificar e gerar imagens de telas não exigem aprovação. Criar ou alterar telas, gravar arquivos Markdown e salvar materiais seguem o **Modo de permissões** do agente.
+- A aba **Conversa**, na barra lateral da tela, inicia uma conversa com a tela anexada.
+- As habilidades integradas `zditor-excalidraw` e `zditor-canvas-design` orientam esse trabalho.
+
+Veja o [guia do agente](/pt/agent-guide) para saber mais sobre os modos de permissões e as habilidades.
+
+## No iPhone, no iPad e no Android
+
+As telas funcionam no iPhone, no iPad e no Android, com barras de ferramentas nativas.
+
+No iPhone e nos celulares Android, a barra de ferramentas inferior tem **Selecionar**, **Desenhar**, **Ferramentas** (formas, texto, molduras, o laser e mais), **Borracha**, **Deslocar tela** e Desfazer. O menu **Mais** dela reúne **Propriedades**, **Ajustar à janela**, **Componentes de nó**, **Organizar tela**, **Biblioteca**, **Apresentações** e **Zoom**. Quando você seleciona objetos, a barra muda para **Ferramentas de desenho** (voltar), **Propriedades**, **Editar conteúdo** (no caso de cartões), duplicar, apagar e **Mais**.
+
+O menu **…** no cabeçalho tem Refazer, **Zoom**, **Modo somente leitura** ou **Modo de edição**, **Apresentações**, os materiais, **Agente** (para uma conversa temporária), **Modo caneta**, **Manter ferramenta ativa**, **Importar tela…**, **Salvar** (quando há alterações para salvar), **Exportar** com os quatro formatos, **Atualizar** e a opção de limpar a tela. No **Modo somente leitura**, a barra de ferramentas inferior mantém **Zoom**, **Ajustar à janela**, **Modo de edição** e **Apresentações**.
+
+No iPad, as ferramentas flutuam nos cantos da tela: as ferramentas de desenho no topo, com **Mais** agrupado em **Formas**, **Ferramentas** e **Inserir**; o zoom e **Ajustar à janela** no canto inferior esquerdo; e uma barra de ferramentas ao lado da seleção. O cabeçalho tem **Agente**, Desfazer, **Apresentações** e **Exportar**.
+
+Para criar uma tela no iPad, use o botão **+** no topo do espaço de trabalho e escolha **Excalidraw**, ou toque e mantenha pressionado o **+** na visão geral das abas e escolha **Novo Excalidraw**. Nos tablets Android, o menu de nova aba tem a mesma opção.
+
+Em uma nota Markdown, o menu **…** tem **Tela**, com **Modo de tela** e **Gerar novo mapa mental**.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="Onde minha tela fica salva?" icon="question">
+    Uma tela é o arquivo `.excalidraw` que você abriu, e ela se salva sozinha pouco depois de cada alteração. Uma tela criada com **Novo Excalidraw** é temporária até você salvá-la com Cmd+S ou Ctrl+S, ou escolher **Salvar** ao fechar a aba dela.
+  </Accordion>
+
+  <Accordion title="Por que não consigo desenhar em uma tela incorporada?" icon="question">
+    A pré-visualização em uma nota é somente leitura. Clique em **Abrir arquivo da tela** na barra de ferramentas dela para editar a tela em uma aba própria.
+  </Accordion>
+
+  <Accordion title="O Modo de tela abriu uma tela antiga em vez de converter minha nota de novo" icon="question">
+    **Modo de tela** abre o arquivo `.excalidraw` que a nota já tem, quando ele existe. Para converter a nota de novo, use **Mais ações → Gerar novo mapa mental**, que sempre cria uma nova tela.
+  </Accordion>
+
+  <Accordion title="Por que Organizar tela diz que não há nós para organizar?" icon="question">
+    **Organizar tela** age sobre cartões: conteúdo convertido de notas e componentes de nó. Ele não move as formas e as linhas que você mesmo desenhou.
+  </Accordion>
+
+  <Accordion title="Por que a tela usa uma fonte diferente da esperada?" icon="question">
+    A tela pode usar uma fonte que não foi baixada neste dispositivo. Enquanto ela não for baixada, o texto nessa fonte aparece em uma fonte do sistema. Clique em **Baixar fontes ausentes** ou baixe a fonte em **Ajustes → Editor → Editor do Excalidraw**.
+  </Accordion>
+
+  <Accordion title="Os slides alteram minha tela?" icon="question">
+    Os slides são molduras na tela. Criar um slide a partir de um conteúdo o envolve em uma moldura sem movê-lo. Apagar um slide apaga a moldura dele e o conteúdo que há nela, o que pode ser desfeito.
+  </Accordion>
+</AccordionGroup>

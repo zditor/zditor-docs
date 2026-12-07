@@ -20,12 +20,21 @@ Zditor guarda sus ajustes y los demás datos de la aplicación en una carpeta co
 | Windows | `%APPDATA%\com.zditor.ai` | `%LOCALAPPDATA%\com.zditor.ai\logs` |
 | Linux | `~/.local/share/com.zditor.ai` | `~/.local/share/com.zditor.ai/logs` |
 
-La carpeta de configuración contiene tus ajustes, la configuración de modelos del agente, las habilidades que añades para todos los espacios de trabajo, las conversaciones del agente y los datos de las conexiones guardadas, incluidas sus contraseñas, claves y tokens.
+La carpeta de configuración contiene:
 
-El registro actual es `zditor.log`. Cuando crece, Zditor empieza uno nuevo y renombra el archivo antiguo como `zditor_` seguido de la fecha y la hora. Zditor elimina estos archivos de registro antiguos cuando tienen más de 30 días.
+- tus ajustes
+- los proveedores de LLM, de chat de voz y de generación de imágenes del agente, incluidas sus claves de API, y tus servidores MCP
+- las habilidades que añades para todos los espacios de trabajo
+- las conversaciones del agente y sus adjuntos
+- las instantáneas de recuperación y el historial de los documentos
+- las copias locales de los espacios de trabajo remotos y los tipos de letra que importas
+- tu inicio de sesión en Zditor
+- los datos de las conexiones guardadas, incluidas sus contraseñas, claves y tokens
+
+El registro actual es `zditor.log`. Cuando llega a unos 40 KB, Zditor empieza uno nuevo y renombra el archivo antiguo como `zditor_` seguido de la fecha y la hora. Al iniciarse, Zditor elimina los archivos de registro antiguos que tienen más de 30 días.
 
 <Tip>
-  Para abrir rápidamente el registro actual, haz clic en el icono de Zditor en la barra de menús (macOS) o en la bandeja del sistema (Windows y Linux) y elige **Open log file**.
+  Para abrir rápidamente el registro actual, haz clic en el icono de Zditor en la barra de menús (macOS) o en la bandeja del sistema (Windows y Linux) y elige **Abrir archivo de registro**.
 </Tip>
 
 ## Abrir las carpetas rápidamente
@@ -60,13 +69,17 @@ El registro actual es `zditor.log`. Cuando crece, Zditor empieza uno nuevo y ren
 
 ## Recomendaciones para las copias de seguridad
 
-1. Cierra Zditor por completo antes de copiar la carpeta de configuración, para evitar conflictos de escritura de archivos. Cerrar la ventana puede dejar Zditor ejecutándose en segundo plano; elige **Quit zditor** en su icono de la barra de menús o de la bandeja del sistema.
+1. Cierra Zditor por completo antes de copiar la carpeta de configuración, para evitar conflictos de escritura de archivos. Al cerrar la última ventana, Zditor sigue ejecutándose en segundo plano, salvo que **Salir al cerrar la última ventana** esté activado en **Ajustes → Personal → General**; elige **Salir de zditor** en su icono de la barra de menús o de la bandeja del sistema.
 2. Los registros sirven sobre todo para resolver problemas y no suelen necesitar copias de seguridad completas a largo plazo.
 3. Haz una copia de seguridad de la carpeta de configuración antes de actualizar o reinstalar.
-4. Mantén en privado las copias de la carpeta de configuración, porque contiene las credenciales de tus conexiones guardadas. Cuando informes de un problema, envía los archivos de registro en lugar de la carpeta de configuración.
+4. Mantén en privado las copias de la carpeta de configuración, porque contiene tus conversaciones, tus claves de API y las credenciales de tus conexiones guardadas. Cuando informes de un problema, envía los archivos de registro en lugar de la carpeta de configuración.
 
 <Tip>
-  Para ver cuánto espacio ocupan los datos de la aplicación de Zditor y vaciar las cachés, abre **Settings → Personal → Storage & data** en la aplicación de escritorio.
+  Con Plus o Pro, **Ajustes → Personal → Sincronización** hace copias de seguridad cifradas de tus datos, incluidas las conversaciones del agente cuando **Conversaciones del agente** está seleccionado.
+</Tip>
+
+<Tip>
+  Para ver cuánto espacio ocupan los datos de la aplicación de Zditor y vaciar las cachés, abre **Ajustes → Personal → Almacenamiento y datos** (**Almacenamiento** en iPhone, iPad y Android).
 </Tip>
 
 ## Preguntas frecuentes
@@ -88,6 +101,6 @@ echo $XDG_DATA_HOME
 
 Si la salida está vacía, Zditor usa `~/.local/share`. En macOS y Windows, ninguna variable de entorno cambia estas rutas, así que usa las de la tabla.
 
-### ¿Por qué también hay una carpeta en ~/.config en Linux?
+### ¿Por qué también hay carpetas en ~/.config y ~/.cache en Linux?
 
-Zditor guarda el tamaño y la posición de su ventana en `~/.config/com.zditor.ai` (o en `XDG_CONFIG_HOME`, si la has definido). Todo lo demás está en `~/.local/share/com.zditor.ai`.
+Zditor guarda el tamaño y la posición de su ventana, y si está maximizada o a pantalla completa, en `~/.config/com.zditor.ai` (o en `XDG_CONFIG_HOME`, si la has definido). Guarda las cachés, como la imagen de tu cuenta, en `~/.cache/com.zditor.ai` (o en `XDG_CACHE_HOME`). Todo lo demás está en `~/.local/share/com.zditor.ai`.

@@ -1,0 +1,274 @@
+---
+title: "Guida alla lavagna"
+description: "Disegna su lavagne Excalidraw, trasforma le note in mappe mentali, incorpora le lavagne nelle note e presentale come diapositive."
+icon: "shapes"
+---
+
+La lavagna di Zditor si basa su Excalidraw. Una lavagna è un file `.excalidraw` nel tuo spazio di lavoro, in cui puoi disegnare forme, frecce e tratti a mano libera, aggiungere card create dalle tue note e disporle come diagramma logico, mappa mentale o organigramma. Puoi incorporare una lavagna in una nota Markdown, presentarla come diapositive ed esportarla come immagine, PPTX o PDF.
+
+## Panoramica
+
+<CardGroup cols={2}>
+  <Card title="Strumenti di disegno" icon="pen">
+    Forme, frecce, linee, disegno a mano libera, testo, memo, cornici e immagini, quasi tutti con una scorciatoia di un tasto.
+  </Card>
+
+  <Card title="Dalle note alla lavagna" icon="diagram-project">
+    Apri la lavagna che appartiene a una nota, oppure genera da essa una nuova mappa mentale.
+  </Card>
+
+  <Card title="Disponi lavagna" icon="sitemap">
+    Disponi le card come diagramma logico, mappa mentale o organigramma, e cambiane lo stile con un tema della lavagna.
+  </Card>
+
+  <Card title="Materiali" icon="shapes">
+    Inserisci componenti dei nodi, grafiche, modelli PPT e grafiche che hai salvato tu.
+  </Card>
+
+  <Card title="Lavagne nelle note" icon="file-lines">
+    Mostra una lavagna dentro una nota Markdown come anteprima di sola lettura.
+  </Card>
+
+  <Card title="Presentazioni" icon="person-chalkboard">
+    Trasforma le cornici in diapositive, presentale ed esporta PPTX o PDF.
+  </Card>
+</CardGroup>
+
+## File della lavagna
+
+| File | Che cos’è |
+| --- | --- |
+| `.excalidraw` | Una lavagna. Il filtro **Excalidraw** nell’albero dei file mostra solo le lavagne. |
+| `.excalidrawlib` | Una libreria di grafiche, letta da **Importa libreria** e scritta da **Esporta libreria**. |
+| `.zditor-style.json` | Un tema della lavagna, letto da **Importa tema…** e scritto da **Esporta tema**. |
+| Blocco di codice `excalidraw` | Il JSON di una lavagna dentro una nota Markdown, mostrato come lavagna. |
+
+## Creare una lavagna
+
+- **Nell’albero dei file.** Crea un nuovo file e digita `excalidraw` nel campo dell’estensione, oppure aggiungi `.excalidraw` all’elenco delle estensioni in **Impostazioni → Personale → Generali → Tipi di file**. Un file `.excalidraw` vuoto si apre come lavagna vuota. Consulta la [guida all’albero dei file](/it/file-tree).
+- **Da una scheda Agente.** Su desktop, il menu **Crea** (il pulsante **+** in cima a una scheda Agente) contiene **Nuovo Excalidraw**, che apre una lavagna temporanea. Premi Cmd+S (Ctrl+S su Windows e Linux) per salvarla come file `.excalidraw`, chiamato `new-canvas.excalidraw` se non cambi il nome; la scheda mostra poi il file salvato. Se chiudi prima la scheda, Zditor chiede **Vuoi salvare il file?** con **Salva** e **Non salvare**.
+
+Un file della lavagna si salva da solo poco dopo ogni modifica. Cmd+S o Ctrl+S salvano subito.
+
+## La finestra della lavagna
+
+### Barra del titolo
+
+Su desktop, i pulsanti della lavagna si trovano nella barra del titolo:
+
+- **Annulla** e **Ripristina**
+- Un pulsante di ricerca, che apre **Cerca** nella barra laterale della lavagna
+- **Aggiorna**, che carica di nuovo la lavagna
+- **Disponi lavagna**, descritto in [Card e Disponi lavagna](#card-e-disponi-lavagna)
+- **Libreria**, che apre i materiali nella barra laterale
+- **Menu**, con i comandi dell’editor per aprire un file, salvare, svuotare la lavagna e passare alla modalità di visualizzazione, e **Modalità penna** per disegnare con una penna
+- **Esporta**, con **Immagine PNG**, **Immagine SVG**, **Copia immagine** e **Copia SVG**
+- **Presentazioni**
+
+**Barra laterale del documento** apre la barra laterale con tre schede: **Cerca** cerca il testo sulla lavagna, **Chat** avvia una conversazione con l’agente con la lavagna allegata e **Materiali** contiene la libreria. Cmd+F o Ctrl+F apre **Cerca**.
+
+### Barra degli strumenti di disegno
+
+La barra degli strumenti di disegno mostra gli strumenti più usati. **Altro** contiene gli altri, e quelli che non entrano quando la finestra è stretta. **Mantieni strumento attivo** lascia selezionato lo strumento attuale dopo che hai disegnato, così puoi disegnare più forme di seguito.
+
+| Strumento | Tasto |
+| --- | --- |
+| **Mano** | `H` |
+| **Selezione** | `V` |
+| **Rettangolo** | `R` |
+| **Rombo** | `D` |
+| **Ellisse** | `O` |
+| **Freccia** | `A` |
+| **Linea** | `L` |
+| **Disegno a mano libera** | `P` |
+| **Testo** | `T` |
+| **Memo** | `N` |
+| **Gomma** | `E` |
+| **Immagine** | `9` |
+| **Cornice** | `F` |
+| **Riempimento** | `B` |
+| **Laser** | `K` |
+| **Mantieni strumento attivo** | `Q` |
+
+**Altro** contiene anche **Laccio**, **Forma automatica** e **Incorpora**.
+
+### Proprietà
+
+**Proprietà** apre un pannello accanto alla lavagna. Con degli oggetti selezionati, ne mostra lo stile, come colori, riempimento, tratto, angoli, punte delle frecce, testo e opacità. Senza selezione, imposta il **Colore della lavagna**, attiva o disattiva **Mostra griglia** e **Aggancia agli oggetti**, e imposta l’**Opacità dei nuovi oggetti** per ciò che disegnerai.
+
+I colori della lavagna non seguono il tema chiaro o scuro di Zditor: una lavagna ha lo stesso aspetto in entrambi.
+
+### Barra degli strumenti di selezione
+
+Quando selezioni degli oggetti, accanto a essi compare una barra degli strumenti con i pulsanti per duplicare ed eliminare, **Livelli** per portare gli oggetti avanti o indietro, **Allinea e distribuisci** e **Altro**, che contiene i comandi dell’editor come raggruppare, bloccare, capovolgere e aggiungere alla libreria. Per una card, **Modifica contenuto** ne modifica il contenuto, e per un singolo oggetto **Link** associa un link.
+
+### Zoom
+
+I pulsanti in basso riducono e aumentano lo zoom e mostrano il livello di zoom. **Adatta alla finestra** fa entrare nella vista l’intero disegno.
+
+## Libreria e materiali
+
+**Libreria** apre la scheda **Materiali** della barra laterale, divisa in tre sezioni:
+
+- **Componenti**: componenti dei nodi, card per contenuti come tabelle, codice, note e callout
+- **Grafiche**: le grafiche che hai scaricato, e **Le mie grafiche**, quelle che hai salvato tu
+- **Modelli PPT**: layout di diapositive modificabili. Ognuno viene inserito come diapositiva di una presentazione.
+
+Le sezioni elencano solo i materiali presenti sul dispositivo. **Altri materiali** apre **Impostazioni → Personale → Materiali**, dove puoi scaricarne altri dopo aver effettuato l’accesso. I materiali scaricati funzionano offline.
+
+Per salvare una tua grafica, selezionala e usa il comando dell’editor per aggiungerla alla libreria, nel menu **Altro** della barra degli strumenti di selezione. La grafica compare in **Le mie grafiche**. **Importa libreria** aggiunge grafiche da un file `.excalidrawlib`, ed **Esporta libreria** salva le tue come `library.excalidrawlib`.
+
+## Card e Disponi lavagna
+
+Le card sono gli oggetti della lavagna creati da contenuti Markdown: le card in cui si trasforma una nota e i componenti dei nodi della libreria. Seleziona una card e fai clic su **Modifica contenuto** per modificarne il contenuto come Markdown. Il salvataggio aggiorna la card, e puoi annullarlo. In **Proprietà**, una card ha anche impostazioni come il modello, la dimensione del carattere, la spaziatura interna e la **Larghezza del nodo**.
+
+**Disponi lavagna** dispone le card e ne cambia lo stile:
+
+1. In **Struttura della mappa**, scegli **Diagramma logico** (da sinistra a destra), **Mappa mentale** (dal centro verso l’esterno) o **Organigramma** (dall’alto verso il basso). Attiva **Solo i nodi selezionati** per disporre solo le card selezionate.
+2. Imposta la **Spaziatura tra le card**, da 0 a 1000 px.
+3. In **Temi della lavagna**, scegli **Mantieni l’aspetto attuale** o uno dei temi installati.
+4. Controlla l’anteprima e i **Dettagli della disposizione**, poi fai clic su **Applica**.
+
+La modifica si può annullare. Applicarla all’intera lavagna la adatta anche alla vista e memorizza layout e tema per la prossima conversione di una nota in lavagna.
+
+L’elenco dei temi mostra solo i temi presenti sul dispositivo. **Temi della lavagna online** apre la pagina dei materiali per scaricarne altri. **Salva aspetto attuale** trasforma l’aspetto della lavagna in un nuovo tema, **Modifica tema della lavagna** cambia un tema che hai creato tu, e **Importa tema…** ed **Esporta tema** leggono e scrivono file `.zditor-style.json`.
+
+## Lavagne nelle note Markdown
+
+### Incorporare una lavagna
+
+- In una nota, digita `/` e scegli **Lavagna** in **Contenuti multimediali**, poi scegli un file `.excalidraw`. Come un file trascinato dal gestore di file, viene salvato nella posizione impostata in **Impostazioni → Integrazioni → Hosting e caricamento immagini**.
+- Trascina un file `.excalidraw` dal gestore di file. Un file trascinato dall’albero dei file arriva come allegato: apri il suo menu **Altro** e scegli **Converti in lavagna**. Consulta [Azioni rapide](/it/quick-actions).
+- Nel sorgente Markdown, scrivi un link con `|mode=excalidraw` dopo il percorso. Il testo del link diventa la didascalia:
+
+```markdown
+[Project plan](diagrams/plan.excalidraw|mode=excalidraw)
+```
+
+### L’anteprima incorporata
+
+La nota mostra la lavagna come anteprima di sola lettura, con la didascalia sotto. Selezionala per visualizzare la barra degli strumenti:
+
+- **Adatta alla finestra** adatta il disegno all’anteprima, e **Aggiorna** lo ricarica.
+- **Apri file della lavagna** apre la lavagna in una scheda propria per modificarla.
+- **Carica lavagna** la sostituisce con un altro file `.excalidraw`, e **Modifica percorso lavagna** cambia il percorso a cui punta.
+- **Modifica didascalia** cambia la didascalia, e **Trascina** sposta il blocco.
+- Su desktop, **Apri con l’app di default**, **Apri cartella superiore** e **Copia percorso del file** agiscono sul file stesso.
+- **Altre opzioni** contiene **Copia blocco**, **Duplica blocco** ed **Elimina**.
+
+### JSON della lavagna in un blocco di codice
+
+Un blocco di codice il cui linguaggio è `excalidraw` mostra il suo JSON come lavagna. Seleziona il blocco e fai clic su **Adatta alla finestra** per far entrare il disegno nella vista.
+
+## Trasformare una nota in lavagna
+
+In una nota Markdown su desktop:
+
+- **Modalità lavagna**, nella barra del titolo, apre la lavagna della nota: `notes.excalidraw` accanto a `notes.md`. Se non esiste ancora, Zditor converte la nota in una nuova lavagna con quel nome e la apre.
+- **Altre azioni → Genera nuova mappa mentale** crea sempre una nuova lavagna, chiamata `notes.mindmap.excalidraw`, poi `notes.mindmap-2.excalidraw` e così via. Non sovrascrive mai un file esistente.
+
+La conversione include le modifiche non salvate. Un titolo di primo livello in cima alla nota diventa il centro della mappa; altrimenti lo diventa il nome del file. I titoli diventano rami, e il contenuto sotto di essi diventa card.
+
+Entrambe usano il layout e il tema della lavagna che hai applicato per ultimi con **Disponi lavagna** su un’intera lavagna, o che hai scelto nelle [Impostazioni](#impostazioni). In partenza, è una mappa mentale con il tema **Standard**.
+
+## Presentare
+
+Apri **Presentazioni**. Ogni cornice sulla lavagna è una diapositiva; una lavagna senza cornici viene mostrata come un’unica diapositiva.
+
+- **Nuova diapositiva** aggiunge una cornice vuota in formato 16:9, di 1600 × 900, a destra del disegno.
+- **Crea dalla selezione**, o **Crea dall’intera lavagna** quando non c’è nulla di selezionato, mette una cornice 16:9 attorno al contenuto senza spostarlo.
+- In **Diapositive**, trascina una diapositiva per riordinarla, oppure premi Alt+↑ o Alt+↓. Puoi rinominare la diapositiva selezionata e usare **Sposta su**, **Sposta giù** o **Elimina diapositiva**. Eliminare una diapositiva rimuove la sua cornice e tutto ciò che contiene; puoi recuperarli annullando l’operazione. **Modifica sulla lavagna** ti porta alla diapositiva sulla lavagna.
+- **Presenta** mostra le diapositive una alla volta. Usa **Diapositiva precedente** e **Diapositiva successiva**, i tasti qui sotto, oppure scorri su uno schermo touch. **A tutto schermo** riempie lo schermo, ed **Esci dalla presentazione** torna all’elenco.
+
+| Tasto | Azione |
+| --- | --- |
+| `→`, `↓`, `Page Down` o `Space` | Diapositiva successiva |
+| `←`, `↑` o `Page Up` | Diapositiva precedente |
+| `Home` / `End` | Prima o ultima diapositiva |
+| `Esc` | Esce dalla presentazione |
+
+**Esporta PPTX** ed **Esporta PDF** salvano le diapositive in un file con il nome della lavagna. Ogni diapositiva PPTX è un’immagine ad alta risoluzione, e la lavagna stessa resta modificabile. Su desktop e su Android scegli dove salvare il file; su iPhone e iPad si apre il foglio di condivisione. Una lavagna di sola lettura si può comunque vedere in anteprima, presentare ed esportare.
+
+## Esportare immagini
+
+**Esporta** nella barra del titolo offre:
+
+- **Immagine PNG** e **Immagine SVG**, che salvano la lavagna come file; su desktop si apre una finestra di salvataggio
+- **Copia immagine**, che copia un’immagine PNG negli appunti
+- **Copia SVG**, che copia il codice SVG come testo
+
+Le immagini esportate riportano il marchio Zditor. Gli abbonati Plus e Pro possono disattivarlo con **Filigrana sulle immagini condivise** in **Impostazioni → Personale → Account**.
+
+## Impostazioni
+
+Le impostazioni della lavagna si trovano in **Impostazioni → Editor → Editor Excalidraw**, che su iPhone, iPad e Android si chiama **Lavagna**.
+
+- **Font.** I font facoltativi della lavagna si scaricano una volta e poi funzionano offline: Excalifont, Xiaolai (scrittura a mano cinese, giapponese e coreana per Excalifont), Nunito, Cascadia, Comic Shanns e Lilita One. Fai clic su **Scarica font**, poi su **Usa come default** per usarlo nelle nuove lavagne.
+- **Font di default.** Il font delle nuove lavagne: **Sistema** o un font che hai scaricato.
+- **Valori di default della lavagna.** **Tema di default** e **Layout di default** vengono usati quando una nota diventa una lavagna e quando disponi una lavagna. Le lavagne esistenti mantengono il loro tema e il loro layout.
+
+Se una lavagna usa font che non hai scaricato, mostra **Alcuni font di questa lavagna non sono ancora stati scaricati.** con **Scarica font mancanti**.
+
+## Lavorare con l’agente
+
+L’agente integrato può lavorare con le lavagne del tuo spazio di lavoro. Puoi chiedergli di:
+
+- Trasformare una nota Markdown in una lavagna, scegliendo quali parti diventano card, i loro modelli e le loro posizioni, e un diagramma logico, una mappa mentale, un organigramma o un layout manuale
+- Leggere una lavagna, comprese le modifiche non salvate, e mostrarti nella chat un’immagine di tutta la lavagna o di una sua parte
+- Aggiungere, modificare, spostare, ridimensionare, collegare o eliminare card, disporle e cambiare lo stile della lavagna con un tema
+- Controllare un layout alla ricerca di card sovrapposte e di connettori che le attraversano
+- Inserire grafiche e modelli PPT che hai scaricato
+- Trasformare di nuovo una lavagna in Markdown e salvarla come file `.md`
+- Progettare componenti dei nodi, grafiche, modelli PPT e temi della lavagna e salvarli nella tua libreria
+
+Cosa aspettarsi:
+
+- In una lavagna aperta, ogni gruppo di modifiche dell’agente si annulla in un solo passaggio.
+- Creare una lavagna non sovrascrive mai una lavagna esistente.
+- Leggere, controllare e visualizzare le lavagne non richiede approvazione. Creare o modificare lavagne, scrivere file Markdown e salvare materiali segue la **Modalità permessi** dell’agente.
+- La scheda **Chat** nella barra laterale della lavagna avvia una conversazione con la lavagna allegata.
+- Le skill integrate `zditor-excalidraw` e `zditor-canvas-design` guidano questo lavoro.
+
+Consulta la [guida all’agente](/it/agent-guide) per le modalità dei permessi e le skill.
+
+## Su iPhone, iPad e Android
+
+Le lavagne funzionano su iPhone, iPad e Android con barre degli strumenti native.
+
+Su iPhone e sui telefoni Android, la barra degli strumenti in basso contiene **Seleziona**, **Disegna**, **Strumenti** (forme, testo, cornici, il laser e altro), **Gomma**, **Sposta la lavagna** e Annulla. Il suo menu **Altro** contiene **Proprietà**, **Adatta disegno**, **Componenti dei nodi**, **Disponi lavagna**, **Libreria**, **Presentazioni** e **Zoom**. Quando selezioni degli oggetti, la barra passa a **Strumenti di disegno** (per tornare indietro), **Proprietà**, **Modifica contenuto** per le card, duplica, elimina e **Altro**.
+
+Il menu **…** nell’intestazione contiene Ripristina, **Zoom**, **Modalità di sola lettura** o **Modalità di modifica**, **Presentazioni**, i materiali, **Agente** per una chat temporanea, **Modalità penna**, **Mantieni strumento attivo**, **Importa lavagna…**, **Salva** quando ci sono modifiche da salvare, **Esporta** con i quattro formati, **Aggiorna** e lo svuotamento della lavagna. In **Modalità di sola lettura**, la barra degli strumenti in basso mantiene **Zoom**, **Adatta disegno**, **Modalità di modifica** e **Presentazioni**.
+
+Su iPad, gli strumenti fluttuano negli angoli della lavagna: gli strumenti di disegno in alto, con **Altro** suddiviso in **Forme**, **Strumenti** e **Inserisci**, lo zoom e **Adatta disegno** in basso a sinistra, e una barra degli strumenti accanto alla selezione. L’intestazione contiene **Agente**, Annulla, **Presentazioni** ed **Esporta**.
+
+Per creare una lavagna su iPad, usa il pulsante **+** in cima allo spazio di lavoro e scegli **Excalidraw**, oppure tieni premuto **+** nella panoramica delle schede e scegli **Nuovo Excalidraw**. Sui tablet Android, il menu della nuova scheda offre la stessa scelta.
+
+In una nota Markdown, il menu **…** contiene **Lavagna**, con **Modalità lavagna** e **Genera nuova mappa mentale**.
+
+## Domande frequenti
+
+<AccordionGroup>
+  <Accordion title="Dove viene salvata la mia lavagna?" icon="question">
+    Una lavagna è il file `.excalidraw` che hai aperto, e si salva da sola poco dopo ogni modifica. Una lavagna creata con **Nuovo Excalidraw** è temporanea finché non la salvi con Cmd+S o Ctrl+S, o non scegli **Salva** quando ne chiudi la scheda.
+  </Accordion>
+
+  <Accordion title="Perché non posso disegnare in una lavagna incorporata?" icon="question">
+    L’anteprima in una nota è di sola lettura. Fai clic su **Apri file della lavagna** nella sua barra degli strumenti per modificare la lavagna in una scheda propria.
+  </Accordion>
+
+  <Accordion title="Modalità lavagna ha aperto una vecchia lavagna invece di convertire di nuovo la nota" icon="question">
+    **Modalità lavagna** apre il file `.excalidraw` esistente della nota, se c’è. Per convertire di nuovo la nota, usa **Altre azioni → Genera nuova mappa mentale**, che crea sempre una nuova lavagna.
+  </Accordion>
+
+  <Accordion title="Perché Disponi lavagna dice che non ci sono nodi da disporre?" icon="question">
+    **Disponi lavagna** agisce sulle card: i contenuti convertiti dalle note e i componenti dei nodi. Non sposta le forme e le linee che hai disegnato tu.
+  </Accordion>
+
+  <Accordion title="Perché la lavagna usa un font diverso da quello che mi aspettavo?" icon="question">
+    La lavagna potrebbe usare un font non scaricato su questo dispositivo. Finché non lo scarichi, il testo in quel font viene mostrato con un font di sistema. Fai clic su **Scarica font mancanti**, oppure scarica il font in **Impostazioni → Editor → Editor Excalidraw**.
+  </Accordion>
+
+  <Accordion title="Le diapositive modificano la mia lavagna?" icon="question">
+    Le diapositive sono cornici sulla lavagna. Creare una diapositiva da un contenuto lo racchiude in una cornice senza spostarlo. Eliminare una diapositiva elimina la sua cornice e il contenuto al suo interno, ma puoi annullare l’operazione.
+  </Accordion>
+</AccordionGroup>

@@ -31,7 +31,9 @@ O Zditor tem amplo suporte a atalhos de teclado para edição, formatação, mud
 | --- | --- |
 | `Mod-K` | Abrir a busca |
 | `Mod-S` | Salvar o documento atual |
-| `Mod-F` | Buscar no documento atual |
+| `Mod-F` | Buscar no documento atual. Em uma aba de PDF, tela, visualização de dados ou grafo, abrir a busca dela |
+
+Na barra de busca de um documento Markdown, `Enter` vai para a próxima ocorrência, `Shift-Enter` vai para a anterior e `Escape` fecha a barra.
 
 ### Modos de visualização
 
@@ -94,7 +96,7 @@ Funcionam no documento Markdown ativo. Pressione o mesmo atalho de novo para vol
 | `Mod-T` | Inserir uma tabela 3 × 3 |
 
 <Note>
-  Os atalhos de marca de revisão e de fórmulas precisam dos plugins **Track changes** e **Math formulas**, que vêm ativados por padrão em **Settings → Integrations → Plugins**.
+  Os atalhos de marca de revisão e de fórmulas precisam dos plugins **Controlar alterações** e **Fórmulas matemáticas**, que vêm ativados por padrão em **Ajustes → Integrações → Plugins**.
 </Note>
 
 ## Controle de títulos
@@ -223,6 +225,8 @@ Com uma fórmula em bloco selecionada, pressione `Enter` para editá-la. Veja [F
 | --- | --- |
 | `Mod-Shift-M` | Adicionar um bloco de frontmatter, a partir do primeiro parágrafo de um documento que não tenha um (veja [Frontmatter](/pt/frontmatter)) |
 | `Mod-Shift-V` | Alternar um bloco HTML |
+| `Enter` | Em um bloco de código selecionado, editar o código-fonte dele |
+| `Space` | Em uma imagem selecionada, abrir a pré-visualização da imagem |
 
 ### Menu de sugestões
 
@@ -233,6 +237,7 @@ Estas teclas funcionam nos menus `/`, `@` e `#`.
 | `ArrowUp` | Subir na lista |
 | `ArrowDown` | Descer na lista |
 | `Tab` / `Shift-Tab` | Ir para o item seguinte ou anterior |
+| `Ctrl-N` / `Ctrl-P` | Ir para o item seguinte ou anterior (a tecla `Control`, também no macOS) |
 | `ArrowRight` | Abrir o grupo destacado |
 | `ArrowLeft` | Voltar de um grupo |
 | `Enter` | Escolher o item destacado ou abrir o grupo destacado |
@@ -243,31 +248,31 @@ No seletor de emojis aberto por `:`, as setas movem a seleção pela grade, `Ent
 
 ## Personalização de atalhos
 
-No desktop, abra **Settings → Personal → Keyboard shortcuts**.
+No desktop, abra **Ajustes → Pessoal → Atalhos de teclado**.
 
 <Steps>
   <Step title="Encontre o atalho">
-    Busque pelo nome, escolha uma categoria ou alterne entre **All Bindings**, **Commands** e **Semantic Intents**.
+    Busque pelo nome, escolha uma categoria ou alterne entre **Todos os atalhos**, **Comandos** e **Teclas semânticas**.
   </Step>
   <Step title="Grave as novas teclas">
     Clique no campo de teclas do atalho e pressione a nova combinação. Pressione `Escape` para cancelar.
   </Step>
   <Step title="Verifique os conflitos">
-    Um atalho que conflita com outro da mesma categoria mostra o selo **Conflict**. **Conflicts only** lista apenas esses.
+    Um atalho que conflita com outro da mesma categoria mostra o selo **Conflito**. **Somente conflitos** lista apenas esses.
   </Step>
 </Steps>
 
-Os atalhos alterados mostram o selo **Customized** e um botão **Reset to default**. **Reset All** restaura todos os padrões.
+Os atalhos alterados mostram o selo **Personalizado** e um botão **Redefinir para o padrão**. **Redefinir tudo** pede que você confirme com **Redefinir** e depois restaura todos os padrões.
 
 <Tip>
-  Os atalhos marcados como **Readonly** não podem ser alterados. Entre eles estão os de busca, salvamento e zoom, as teclas dentro de blocos de código e de fórmulas e as teclas semânticas, como `Enter`, `Tab` e `Backspace`. As alterações valem na hora.
+  Os atalhos marcados como **Somente leitura** não podem ser alterados. Entre eles estão os de busca, salvamento e zoom, as teclas dentro de blocos de código e de fórmulas e as teclas semânticas, como `Enter`, `Tab` e `Backspace`. As alterações valem na hora.
 </Tip>
 
 ## Perguntas frequentes
 
 <AccordionGroup>
   <Accordion title="Por que um atalho não funciona?" icon="question">
-    Verifique se o editor está com o foco, se o tipo de nó atual permite essa ação, se você alterou o atalho em **Settings → Personal → Keyboard shortcuts** e se o sistema operacional interceptou o atalho antes.
+    Verifique se o editor está com o foco, se o tipo de nó atual permite essa ação, se você alterou o atalho em **Ajustes → Pessoal → Atalhos de teclado** e se o sistema operacional interceptou o atalho antes.
   </Accordion>
 
   <Accordion title="Os atalhos são diferentes no macOS?" icon="question">
@@ -275,6 +280,6 @@ Os atalhos alterados mostram o selo **Customized** e um botão **Reset to defaul
   </Accordion>
 
   <Accordion title="Posso personalizar tudo?" icon="question">
-    Não. Os atalhos marcados como **Readonly** nas configurações mantêm os padrões, e alguns atalhos são reservados pelo sistema operacional.
+    Não. Os atalhos marcados como **Somente leitura** nos ajustes mantêm os padrões, e alguns atalhos são reservados pelo sistema operacional.
   </Accordion>
 </AccordionGroup>

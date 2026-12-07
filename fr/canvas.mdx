@@ -1,0 +1,274 @@
+---
+title: "Guide des canevas"
+description: "Dessinez sur des canevas Excalidraw, transformez vos notes en cartes mentales, intégrez des canevas dans vos notes et présentez-les sous forme de diapositives."
+icon: "shapes"
+---
+
+Le canevas de Zditor repose sur Excalidraw. Un canevas est un fichier `.excalidraw` de votre espace de travail, dans lequel vous pouvez dessiner des formes, des flèches et des traits à main levée, ajouter des cartes créées à partir de vos notes, et les disposer en diagramme logique, en carte mentale ou en organigramme. Vous pouvez intégrer un canevas dans une note Markdown, le présenter sous forme de diapositives et l’exporter en image, en PPTX ou en PDF.
+
+## Vue d’ensemble
+
+<CardGroup cols={2}>
+  <Card title="Outils de dessin" icon="pen">
+    Formes, flèches, lignes, dessin à main levée, texte, notes adhésives, cadres et images, la plupart avec un raccourci d’une touche.
+  </Card>
+
+  <Card title="Des notes aux canevas" icon="diagram-project">
+    Ouvrez le canevas associé à une note, ou générez-en une nouvelle carte mentale.
+  </Card>
+
+  <Card title="Organiser le canevas" icon="sitemap">
+    Disposez les cartes en diagramme logique, en carte mentale ou en organigramme, et changez leur style avec un thème de canevas.
+  </Card>
+
+  <Card title="Ressources" icon="shapes">
+    Insérez des composants de nœud, des éléments graphiques, des modèles PPT et les éléments graphiques que vous avez enregistrés vous-même.
+  </Card>
+
+  <Card title="Canevas dans les notes" icon="file-lines">
+    Affichez un canevas dans une note Markdown sous forme d’aperçu en lecture seule.
+  </Card>
+
+  <Card title="Présentations" icon="person-chalkboard">
+    Transformez des cadres en diapositives, présentez-les et exportez-les en PPTX ou en PDF.
+  </Card>
+</CardGroup>
+
+## Fichiers de canevas
+
+| Fichier | Description |
+| --- | --- |
+| `.excalidraw` | Un canevas. Le filtre **Excalidraw** de l’arborescence des fichiers n’affiche que les canevas. |
+| `.excalidrawlib` | Une bibliothèque d’éléments graphiques, lue par **Importer une bibliothèque** et écrite par **Exporter la bibliothèque**. |
+| `.zditor-style.json` | Un thème de canevas, lu par **Importer un thème…** et écrit par **Exporter le thème**. |
+| Bloc de code `excalidraw` | Le JSON d’un canevas dans une note Markdown, affiché sous forme de canevas. |
+
+## Créer un canevas
+
+- **Dans l’arborescence des fichiers.** Créez un nouveau fichier et saisissez `excalidraw` dans le champ de l’extension, ou ajoutez `.excalidraw` à votre liste d’extensions dans **Réglages → Personnel → Général → Types de fichiers**. Un fichier `.excalidraw` vide s’ouvre comme un canevas vierge. Consultez le [guide de l’arborescence des fichiers](/fr/file-tree).
+- **Depuis un onglet Agent.** Sur ordinateur, le menu **Créer** (le bouton **+** en haut d’un onglet Agent) propose **Nouveau canevas**. Il ouvre un canevas temporaire. Appuyez sur Cmd+S (Ctrl+S sous Windows et Linux) pour l’enregistrer sous forme de fichier `.excalidraw`, nommé `new-canvas.excalidraw` sauf si vous changez ce nom ; l’onglet affiche alors le fichier enregistré. Si vous fermez l’onglet avant, Zditor demande **Enregistrer le fichier ?** avec **Enregistrer** et **Ne pas enregistrer**.
+
+Un fichier de canevas s’enregistre de lui-même peu après chaque modification. Cmd+S ou Ctrl+S l’enregistre immédiatement.
+
+## La fenêtre du canevas
+
+### Barre de titre
+
+Sur ordinateur, les boutons du canevas se trouvent dans la barre de titre :
+
+- **Annuler** et **Rétablir**
+- Un bouton de recherche, qui ouvre **Rechercher** dans la barre latérale du canevas
+- **Actualiser**, qui recharge le canevas
+- **Organiser le canevas**, décrit dans [Cartes et organisation du canevas](#cartes-et-organisation-du-canevas)
+- **Bibliothèque**, qui ouvre les ressources dans la barre latérale
+- **Menu**, avec les commandes de l’éditeur pour ouvrir un fichier, enregistrer, effacer le canevas et passer en mode lecture, ainsi que **Mode stylo** pour dessiner avec un stylet
+- **Exporter**, avec **Image PNG**, **Image SVG**, **Copier l’image** et **Copier le SVG**
+- **Présentations**
+
+**Barre latérale du document** ouvre la barre latérale avec trois onglets : **Rechercher** cherche du texte sur le canevas, **Conversation** démarre une conversation avec l’agent en joignant le canevas, et **Ressources** contient la bibliothèque. Cmd+F ou Ctrl+F ouvre **Rechercher**.
+
+### Barre d’outils de dessin
+
+La barre d’outils de dessin affiche les outils les plus utilisés. **Plus** contient les autres, ainsi que les outils qui ne tiennent pas lorsque la fenêtre est étroite. **Garder l’outil actif** conserve l’outil actuel sélectionné après un dessin, pour que vous puissiez dessiner plusieurs formes d’affilée.
+
+| Outil | Touche |
+| --- | --- |
+| **Déplacement** | `H` |
+| **Sélection** | `V` |
+| **Rectangle** | `R` |
+| **Losange** | `D` |
+| **Ellipse** | `O` |
+| **Flèche** | `A` |
+| **Ligne** | `L` |
+| **Dessin** | `P` |
+| **Texte** | `T` |
+| **Note adhésive** | `N` |
+| **Gomme** | `E` |
+| **Image** | `9` |
+| **Cadre** | `F` |
+| **Remplissage** | `B` |
+| **Laser** | `K` |
+| **Garder l’outil actif** | `Q` |
+
+**Plus** propose aussi **Lasso**, **Forme automatique** et **Intégrer**.
+
+### Propriétés
+
+**Propriétés** ouvre un panneau à côté du canevas. Lorsque des objets sont sélectionnés, il affiche leur style, comme les couleurs, le remplissage, le trait, les angles, les pointes de flèche, le texte et l’opacité. Lorsque rien n’est sélectionné, il règle la **Couleur du canevas**, active ou désactive **Afficher la grille** et **Aligner sur les objets**, et règle l’**Opacité des nouveaux objets** pour ce que vous dessinerez ensuite.
+
+Les couleurs du canevas ne suivent pas le thème clair ou sombre de Zditor : un canevas a le même aspect dans les deux.
+
+### Barre d’outils de sélection
+
+Lorsque vous sélectionnez des objets, une barre d’outils apparaît à côté d’eux, avec des boutons pour dupliquer et supprimer, **Superposition** pour avancer ou reculer les objets, **Aligner et répartir**, et **Plus**, qui contient les commandes de l’éditeur comme le groupement, le verrouillage, le retournement et l’ajout à la bibliothèque. Pour une carte, **Modifier le contenu** modifie son contenu, et pour un objet seul, **Lien** y associe un lien.
+
+### Zoom
+
+Les boutons du bas permettent de dézoomer et de zoomer, et affichent le niveau de zoom. **Ajuster à la fenêtre** fait tenir tout le dessin dans la vue.
+
+## Bibliothèque et ressources
+
+**Bibliothèque** ouvre l’onglet **Ressources** de la barre latérale, en trois sections :
+
+- **Composants** : des composants de nœud, c’est-à-dire des cartes pour du contenu comme des tableaux, du code, des notes et des encadrés
+- **Éléments graphiques** : les éléments graphiques que vous avez téléchargés, et **Mes éléments graphiques**, ceux que vous avez enregistrés vous-même
+- **Modèles PPT** : des mises en page de diapositives modifiables. Chacune est insérée comme une diapositive de présentation.
+
+Les sections ne listent que les ressources présentes sur votre appareil. **Plus de ressources** ouvre **Réglages → Personnel → Ressources**, où vous pouvez en télécharger d’autres après vous être connecté. Les ressources téléchargées fonctionnent hors ligne.
+
+Pour enregistrer votre propre élément graphique, sélectionnez-le et utilisez la commande d’ajout à la bibliothèque de l’éditeur, dans le menu **Plus** de la barre d’outils de sélection. Il apparaît sous **Mes éléments graphiques**. **Importer une bibliothèque** ajoute des éléments graphiques depuis un fichier `.excalidrawlib`, et **Exporter la bibliothèque** enregistre les vôtres sous le nom `library.excalidrawlib`.
+
+## Cartes et organisation du canevas
+
+Les cartes sont les objets du canevas créés à partir de contenu Markdown : les cartes en lesquelles une note se transforme, et les composants de nœud de la bibliothèque. Sélectionnez une carte et cliquez sur **Modifier le contenu** pour modifier son contenu en Markdown. L’enregistrement met à jour la carte, et vous pouvez l’annuler. Dans **Propriétés**, une carte a aussi des réglages comme son modèle, sa taille de police, sa marge intérieure et sa **Largeur du nœud**.
+
+**Organiser le canevas** dispose les cartes et change leur style :
+
+1. Sous **Structure de la carte**, choisissez **Diagramme logique** (de gauche à droite), **Carte mentale** (en partant du centre) ou **Organigramme** (de haut en bas). Activez **Nœuds sélectionnés uniquement** pour n’organiser que les cartes sélectionnées.
+2. Réglez l’**Espacement des cartes**, de 0 à 1000 px.
+3. Sous **Thèmes de canevas**, choisissez **Conserver l’apparence actuelle** ou l’un de vos thèmes installés.
+4. Vérifiez l’aperçu et les **Détails de l’organisation**, puis cliquez sur **Appliquer**.
+
+La modification peut être annulée. L’application à tout le canevas le fait aussi tenir dans la vue, et mémorise la disposition et le thème pour votre prochaine conversion d’une note en canevas.
+
+La liste des thèmes n’affiche que les thèmes présents sur votre appareil. **Thèmes de canevas en ligne** ouvre la page des ressources pour en télécharger d’autres. **Enregistrer l’apparence actuelle** transforme l’aspect du canevas en un nouveau thème, **Modifier le thème de canevas** modifie un thème que vous avez créé, et **Importer un thème…** et **Exporter le thème** lisent et écrivent des fichiers `.zditor-style.json`.
+
+## Canevas dans les notes Markdown
+
+### Intégrer un canevas
+
+- Dans une note, tapez `/` et choisissez **Canevas** sous **Médias**, puis choisissez un fichier `.excalidraw`. Comme un fichier glissé depuis votre gestionnaire de fichiers, il est stocké à l’emplacement défini dans **Réglages → Intégrations → Hébergement d’images**.
+- Faites glisser un fichier `.excalidraw` depuis votre gestionnaire de fichiers. Un fichier glissé depuis l’arborescence des fichiers arrive sous forme de pièce jointe : ouvrez son menu **Plus** et choisissez **Convertir en canevas**. Consultez [Actions rapides](/fr/quick-actions).
+- Dans la source Markdown, écrivez un lien avec `|mode=excalidraw` après le chemin. Le texte du lien devient la légende :
+
+```markdown
+[Project plan](diagrams/plan.excalidraw|mode=excalidraw)
+```
+
+### L’aperçu intégré
+
+La note affiche le canevas sous forme d’aperçu en lecture seule, avec sa légende en dessous. Sélectionnez-le pour afficher la barre d’outils :
+
+- **Ajuster à la fenêtre** fait tenir le dessin dans l’aperçu, et **Actualiser** le recharge.
+- **Ouvrir le fichier du canevas** ouvre le canevas dans son propre onglet pour le modifier.
+- **Importer un canevas** le remplace par un autre fichier `.excalidraw`, et **Modifier le chemin du canevas** change le chemin vers lequel il pointe.
+- **Modifier la légende** change la légende, et **Faire glisser** déplace le bloc.
+- Sur ordinateur, **Ouvrir avec l’app par défaut**, **Afficher dans le dossier** et **Copier le chemin du fichier** agissent sur le fichier lui-même.
+- **Plus d’options** propose **Copier le nœud**, **Dupliquer le nœud** et **Supprimer**.
+
+### JSON d’un canevas dans un bloc de code
+
+Un bloc de code dont le langage est `excalidraw` affiche son JSON sous forme de canevas. Sélectionnez le bloc et cliquez sur **Ajuster à la fenêtre** pour faire tenir le dessin dans la vue.
+
+## Transformer une note en canevas
+
+Dans une note Markdown, sur ordinateur :
+
+- **Mode canevas**, dans la barre de titre, ouvre le canevas de la note : `notes.excalidraw` à côté de `notes.md`. S’il n’existe pas encore, Zditor convertit la note en un nouveau canevas portant ce nom et l’ouvre.
+- **Plus d’actions → Générer une nouvelle carte mentale** crée toujours un nouveau canevas, nommé `notes.mindmap.excalidraw`, puis `notes.mindmap-2.excalidraw`, et ainsi de suite. Il n’écrase jamais un fichier existant.
+
+La conversion inclut les modifications non enregistrées. Un titre de premier niveau en haut de la note devient le centre de la carte ; sinon, c’est le nom du fichier. Les titres deviennent des branches, et le contenu placé sous eux devient des cartes.
+
+Les deux utilisent la disposition et le thème de canevas que vous avez appliqués en dernier avec **Organiser le canevas** sur un canevas entier, ou choisis dans les [Réglages](#réglages). Par défaut, il s’agit d’une carte mentale avec le thème **Standard**.
+
+## Présenter
+
+Ouvrez **Présentations**. Chaque cadre du canevas est une diapositive ; un canevas sans cadre s’affiche comme une seule diapositive.
+
+- **Nouvelle diapositive** ajoute un cadre vide au format 16:9, de 1600 × 900, à droite de votre dessin.
+- **Créer à partir de la sélection**, ou **Créer à partir du canevas entier** lorsque rien n’est sélectionné, place un cadre 16:9 autour du contenu sans le déplacer.
+- Sous **Diapositives**, faites glisser une diapositive pour la déplacer dans la liste, ou appuyez sur Alt+↑ ou Alt+↓. Vous pouvez renommer la diapositive sélectionnée, et utiliser **Monter**, **Descendre** ou **Supprimer la diapositive**. Supprimer une diapositive supprime son cadre et tout ce qu’il contient ; une annulation les restaure. **Modifier sur le canevas** vous amène à la diapositive sur le canevas.
+- **Présenter** affiche les diapositives une à une. Utilisez **Diapositive précédente** et **Diapositive suivante**, les touches ci-dessous, ou balayez l’écran tactile. **Plein écran** occupe tout l’écran, et **Quitter la présentation** revient à la liste.
+
+| Touche | Action |
+| --- | --- |
+| `→`, `↓`, `Page Down` ou `Space` | Diapositive suivante |
+| `←`, `↑` ou `Page Up` | Diapositive précédente |
+| `Home` / `End` | Première ou dernière diapositive |
+| `Esc` | Quitter la présentation |
+
+**Exporter en PPTX** et **Exporter en PDF** enregistrent les diapositives dans un fichier nommé d’après le canevas. Chaque diapositive PPTX est une image haute résolution, et le canevas lui-même reste modifiable. Sur ordinateur et sur Android, vous choisissez où enregistrer le fichier ; sur iPhone et iPad, la feuille de partage s’ouvre. Un canevas en lecture seule peut toujours être prévisualisé, présenté et exporté.
+
+## Exporter des images
+
+**Exporter**, dans la barre de titre, propose :
+
+- **Image PNG** et **Image SVG**, qui enregistrent le canevas dans un fichier ; sur ordinateur, une boîte de dialogue d’enregistrement s’ouvre
+- **Copier l’image**, qui copie une image PNG dans le presse-papiers
+- **Copier le SVG**, qui copie le code SVG sous forme de texte
+
+Les images exportées portent la marque Zditor. Les membres Plus et Pro peuvent la retirer avec **Filigrane sur les images partagées** dans **Réglages → Personnel → Compte**.
+
+## Réglages
+
+Les réglages des canevas se trouvent dans **Réglages → Éditeur → Éditeur Excalidraw**, appelé **Canevas** sur iPhone, iPad et Android.
+
+- **Polices.** Les polices facultatives des canevas sont téléchargées une seule fois, puis fonctionnent hors ligne : Excalifont, Xiaolai (écriture manuscrite chinoise, japonaise et coréenne pour Excalifont), Nunito, Cascadia, Comic Shanns et Lilita One. Cliquez sur **Télécharger la police**, puis sur **Utiliser par défaut** pour l’utiliser dans les nouveaux canevas.
+- **Police par défaut.** La police des nouveaux canevas : **Système** ou une police que vous avez téléchargée.
+- **Réglages par défaut des canevas.** **Thème par défaut** et **Disposition par défaut** sont utilisés lorsqu’une note devient un canevas et lorsque vous organisez un canevas. Les canevas existants conservent leur thème et leur disposition.
+
+Si un canevas utilise des polices que vous n’avez pas téléchargées, il affiche **Certaines polices de ce canevas ne sont pas encore téléchargées.** avec **Télécharger les polices manquantes**.
+
+## Travailler avec l’agent
+
+L’agent intégré peut travailler avec les canevas de votre espace de travail. Vous pouvez lui demander de :
+
+- Transformer une note Markdown en canevas, en choisissant quelles parties deviennent des cartes, leurs modèles et leurs positions, ainsi qu’un diagramme logique, une carte mentale, un organigramme ou une disposition manuelle
+- Lire un canevas, y compris les modifications non enregistrées, et vous en montrer une image, entière ou partielle, dans la conversation
+- Ajouter, modifier, déplacer, redimensionner, relier ou supprimer des cartes, les organiser, et changer le style du canevas avec un thème
+- Vérifier qu’une disposition ne comporte pas de cartes qui se chevauchent ni de connecteurs qui les traversent
+- Insérer des éléments graphiques et des modèles PPT que vous avez téléchargés
+- Retransformer un canevas en Markdown, et l’enregistrer dans un fichier `.md`
+- Concevoir des composants de nœud, des éléments graphiques, des modèles PPT et des thèmes de canevas, et les enregistrer dans votre bibliothèque
+
+À quoi vous attendre :
+
+- Dans un canevas ouvert, chaque lot de modifications de l’agent correspond à une seule étape d’annulation.
+- La création d’un canevas n’écrase jamais un canevas existant.
+- La lecture, la vérification et la prise d’images des canevas ne nécessitent pas d’approbation. La création ou la modification de canevas, l’écriture de fichiers Markdown et l’enregistrement de ressources suivent le **Mode d’autorisation** de l’agent.
+- L’onglet **Conversation** de la barre latérale du canevas démarre une conversation avec le canevas joint.
+- Les compétences intégrées `zditor-excalidraw` et `zditor-canvas-design` guident ce travail.
+
+Consultez le [guide de l’agent](/fr/agent-guide) pour les modes d’autorisation et les compétences.
+
+## Sur iPhone, iPad et Android
+
+Les canevas fonctionnent sur iPhone, iPad et Android avec des barres d’outils natives.
+
+Sur iPhone et sur les téléphones Android, la barre d’outils inférieure comporte **Sélectionner**, **Dessiner**, **Outils** (formes, texte, cadres, laser, etc.), **Gomme**, **Déplacer le canevas** et Annuler. Son menu **Plus** contient **Propriétés**, **Ajuster à la vue**, **Composants de nœud**, **Organiser le canevas**, **Bibliothèque**, **Présentations** et **Zoom**. Lorsque vous sélectionnez des objets, la barre d’outils passe à **Outils de dessin** (retour), **Propriétés**, **Modifier le contenu** pour les cartes, dupliquer, supprimer et **Plus**.
+
+Le menu **…** de l’en-tête contient Rétablir, **Zoom**, **Mode lecture seule** ou **Mode édition**, **Présentations**, les ressources, **Agent** pour une conversation temporaire, **Mode stylo**, **Garder l’outil actif**, **Importer un canevas…**, **Enregistrer** lorsqu’il y a des modifications à enregistrer, **Exporter** avec les quatre formats, **Actualiser**, et l’effacement du canevas. En **Mode lecture seule**, la barre d’outils inférieure conserve **Zoom**, **Ajuster à la vue**, **Mode édition** et **Présentations**.
+
+Sur iPad, les outils flottent dans les coins du canevas : les outils de dessin en haut, avec **Plus** réparti en **Formes**, **Outils** et **Insérer**, le zoom et **Ajuster à la vue** en bas à gauche, et une barre d’outils à côté de la sélection. L’en-tête comporte **Agent**, Annuler, **Présentations** et **Exporter**.
+
+Pour créer un canevas sur iPad, utilisez le bouton **+** en haut de l’espace de travail et choisissez **Excalidraw**, ou maintenez le doigt sur **+** dans la vue d’ensemble des onglets et choisissez **Nouveau canevas**. Sur les tablettes Android, le menu des nouveaux onglets propose le même choix.
+
+Dans une note Markdown, le menu **…** propose **Canevas**, avec **Mode canevas** et **Générer une nouvelle carte mentale**.
+
+## Questions fréquentes
+
+<AccordionGroup>
+  <Accordion title="Où mon canevas est-il enregistré ?" icon="question">
+    Un canevas est le fichier `.excalidraw` que vous avez ouvert, et il s’enregistre de lui-même peu après chaque modification. Un canevas créé avec **Nouveau canevas** reste temporaire jusqu’à ce que vous l’enregistriez avec Cmd+S ou Ctrl+S, ou que vous choisissiez **Enregistrer** en fermant son onglet.
+  </Accordion>
+
+  <Accordion title="Pourquoi ne puis-je pas dessiner dans un canevas intégré ?" icon="question">
+    L’aperçu dans une note est en lecture seule. Cliquez sur **Ouvrir le fichier du canevas** dans sa barre d’outils pour modifier le canevas dans son propre onglet.
+  </Accordion>
+
+  <Accordion title="Mode canevas a ouvert un ancien canevas au lieu de convertir de nouveau ma note" icon="question">
+    **Mode canevas** ouvre le fichier `.excalidraw` existant de la note lorsqu’il y en a un. Pour convertir de nouveau la note, utilisez **Plus d’actions → Générer une nouvelle carte mentale**, qui crée toujours un nouveau canevas.
+  </Accordion>
+
+  <Accordion title="Pourquoi Organiser le canevas indique-t-il qu’il n’y a aucun nœud à organiser ?" icon="question">
+    **Organiser le canevas** agit sur les cartes : le contenu converti à partir de notes et les composants de nœud. Il ne déplace pas les formes et les lignes que vous avez dessinées vous-même.
+  </Accordion>
+
+  <Accordion title="Pourquoi le canevas utilise-t-il une autre police que celle attendue ?" icon="question">
+    Le canevas utilise peut-être une police qui n’est pas téléchargée sur cet appareil. En attendant, le texte dans cette police s’affiche avec une police système. Cliquez sur **Télécharger les polices manquantes**, ou téléchargez la police dans **Réglages → Éditeur → Éditeur Excalidraw**.
+  </Accordion>
+
+  <Accordion title="Les diapositives modifient-elles mon canevas ?" icon="question">
+    Les diapositives sont des cadres sur le canevas. Créer une diapositive à partir d’un contenu l’entoure d’un cadre sans le déplacer. Supprimer une diapositive supprime son cadre et le contenu qu’il renferme, ce que vous pouvez annuler.
+  </Accordion>
+</AccordionGroup>

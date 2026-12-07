@@ -34,7 +34,7 @@ Zditor intègre une visionneuse PDF pour lire et annoter. Vous pouvez dessiner s
   </Card>
 
   <Card title="Prise en charge de l’agent" icon="robot">
-    L’agent intégré (Native Agent) peut lire les PDF de votre espace de travail, y faire des recherches et les annoter.
+    L’agent intégré peut lire les PDF de votre espace de travail, y faire des recherches et les annoter.
   </Card>
 </CardGroup>
 
@@ -65,36 +65,36 @@ Dans l’application de bureau, la visionneuse PDF comporte quatre zones.
 
 La barre de titre au-dessus du PDF contient :
 
-- **Undo** et **Redo** à gauche
-- **Print**, **Search**, **Bookmarks**, **Layers** et **Clear Page** à droite
+- **Annuler** et **Rétablir** à gauche
+- **Imprimer**, **Rechercher**, **Signets**, **Calques** et **Effacer la page** à droite
 
-Lorsque l’onglet est étroit, **Bookmarks**, **Layers** et **Clear Page** passent dans un menu **More**. Pendant une recherche, le champ de recherche prend la place de ces boutons.
+Lorsque l’onglet est étroit, **Signets**, **Calques** et **Effacer la page** passent dans un menu **Plus**. Pendant une recherche, le champ de recherche prend la place de ces boutons.
 
 ### Barre d’outils d’annotation
 
 Une barre d’outils arrondie flotte en haut des pages. De gauche à droite, elle contient :
 
-- **Keep tool active**
+- **Garder l’outil actif**
 - Les outils d’annotation
 - Six couleurs
-- Le curseur **Width**
-- **Stroke Parameters**
+- Le curseur **Épaisseur**
+- **Réglages du trait**
 
-Lorsque l’onglet est trop étroit pour tout afficher, le curseur d’épaisseur puis les couleurs passent dans le bouton des paramètres de tracé, qui affiche alors la couleur actuelle et s’appelle **Brush settings**. Si cela ne suffit toujours pas, des outils passent dans un menu **More**, en commençant par les moins utilisés, comme **Laser** et **Line**. Le menu affiche la lettre de raccourci de chaque outil.
+Lorsque l’onglet est trop étroit pour tout afficher, le curseur d’épaisseur puis les couleurs passent dans le bouton des réglages du trait, qui affiche alors la couleur actuelle et s’appelle **Réglages du pinceau**. Si cela ne suffit toujours pas, des outils passent dans un menu **Plus**, en commençant par les moins utilisés, comme **Laser** et **Ligne**. Le menu affiche la lettre de raccourci de chaque outil.
 
 ### Zoom et pages
 
-Le coin inférieur gauche contient **Zoom Out**, le pourcentage de zoom, **Zoom In** et le numéro de la page actuelle.
+Le coin inférieur gauche contient **Zoom arrière**, le pourcentage de zoom, **Zoom avant** et le numéro de la page actuelle.
 
 ### Barre latérale gauche
 
-**Bookmarks**, **Layers** et **Search** ouvrent une barre latérale à gauche des pages. Elle affiche au choix :
+**Signets**, **Calques** et **Rechercher** ouvrent une barre latérale à gauche des pages. Elle affiche au choix :
 
 - Les signets du PDF
 - Les calques, avec la liste des annotations de zone
 - Les résultats de recherche
 
-Cliquez de nouveau sur **Bookmarks** ou **Layers** pour la fermer.
+Cliquez de nouveau sur **Signets** ou **Calques** pour la fermer.
 
 ## Outils d’annotation
 
@@ -102,9 +102,9 @@ Choisissez un outil dans la barre d’outils d’annotation, ou appuyez sur sa l
 
 ### Sélection
 
-Raccourci : `V`. L’outil **Select** sélectionne et déplace les annotations au lieu de dessiner. Un PDF s’ouvre avec cet outil actif.
+Raccourci : `V`. L’outil **Sélection** sélectionne et déplace les annotations au lieu de dessiner. Un PDF s’ouvre avec cet outil actif.
 
-Avec l’outil **Select**, vous pouvez :
+Avec l’outil **Sélection**, vous pouvez :
 
 - Cliquer sur un trait pour le sélectionner, et cliquer sur des traits en maintenant `Shift` pour les ajouter à la sélection ou les en retirer
 - Faire glisser un trait sélectionné, ou n’importe quel point à l’intérieur d’une sélection, pour la déplacer
@@ -114,19 +114,19 @@ Cliquer dans un espace vide annule la sélection.
 
 ### Stylo
 
-Raccourci : `P`. Le stylo sert au dessin à main levée : notes manuscrites, cercles, flèches et tracés libres. Choisissez l’une des six couleurs et réglez l’épaisseur avec le curseur **Width**.
+Raccourci : `P`. Le stylo sert au dessin à main levée : notes manuscrites, cercles, flèches et tracés libres. Choisissez l’une des six couleurs et réglez l’épaisseur avec le curseur **Épaisseur**.
 
-**Stroke Parameters** façonne chaque trait :
+**Réglages du trait** permet de façonner chaque trait :
 
-- **Pressure sensitivity** : fait varier l’épaisseur selon la pression du stylet. Sans effet avec une souris.
-- **Smoothing** : adoucit le contour de chaque trait
-- **Stabilization** : laisse la ligne suivre le stylet avec un léger retard, pour que les traits rapides soient plus réguliers
-- **Taper Start** et **Taper End** : affinent le trait en pointe au début ou à la fin
-- **Cap Start** et **Cap End** : arrondissent le début ou la fin d’un trait non effilé
-- **Reset** : rétablit les paramètres de tracé par défaut
+- **Sensibilité à la pression** : fait varier l’épaisseur selon la pression du stylet. Sans effet avec une souris.
+- **Lissage** : adoucit le contour de chaque trait
+- **Stabilisation** : laisse la ligne suivre le stylet avec un léger retard, pour que les traits rapides soient plus réguliers
+- **Effilement au début** et **Effilement à la fin** : affinent le trait en pointe au début ou à la fin
+- **Arrondi au début** et **Arrondi à la fin** : arrondissent le début ou la fin d’un trait non effilé
+- **Réinitialiser** : rétablit les paramètres de tracé par défaut
 
 <Tip>
-  L’épaisseur et les paramètres de tracé s’appliquent aux nouveaux traits ; les traits existants conservent les réglages avec lesquels ils ont été dessinés. Zditor mémorise vos choix comme réglages de dessin par défaut, que vous pouvez aussi définir dans **Settings → Editor → PDF Editor**.
+  L’épaisseur et les paramètres de tracé s’appliquent aux nouveaux traits ; les traits existants conservent les réglages avec lesquels ils ont été dessinés. Zditor mémorise vos choix comme réglages de dessin par défaut, que vous pouvez aussi définir dans **Réglages → Éditeur → Éditeur PDF**.
 </Tip>
 
 ### Surligneur
@@ -142,7 +142,7 @@ Raccourci : `M`. Le surligneur sert lui aussi au dessin à main levée, mais se
 Raccourci : `E`. Faites glisser la gomme sur les traits à effacer.
 
 - Elle efface entièrement chaque trait touché par son passage, y compris les lignes et les rectangles
-- Sa taille suit le réglage **Width**
+- Sa taille suit le réglage **Épaisseur**
 - Les traits disparaissent pendant que vous faites glisser la gomme, et la modification est enregistrée lorsque vous relâchez
 - Elle agit sur les traits de tous les calques visibles
 
@@ -154,10 +154,10 @@ Raccourci : `E`. Faites glisser la gomme sur les traits à effacer.
 
 Pour un marquage plus structuré, utilisez :
 
-- **Line** (`L`) pour tracer un segment droit entre l’endroit où vous appuyez et celui où vous relâchez
+- **Ligne** (`L`) pour tracer un segment droit entre l’endroit où vous appuyez et celui où vous relâchez
 - **Rectangle** (`R`) pour tracer le contour d’un rectangle entre deux coins
 
-Une fois la forme tracée, Zditor revient à **Select** avec la nouvelle forme sélectionnée, pour que vous puissiez la déplacer immédiatement. Pour en tracer plusieurs d’affilée, activez **Keep tool active**.
+Une fois la forme tracée, Zditor revient à **Sélection** avec la nouvelle forme sélectionnée, pour que vous puissiez la déplacer immédiatement. Pour en tracer plusieurs d’affilée, activez **Garder l’outil actif**.
 
 ### Lasso
 
@@ -181,7 +181,7 @@ Raccourci : `H`. Faites glisser pour faire défiler les pages dans n’importe 
 
 ### Garder l’outil actif
 
-Raccourci : `Q`. Après avoir tracé une ligne, un rectangle ou une annotation de zone, Zditor revient normalement à **Select**. Lorsque **Keep tool active** est activé, l’outil reste sélectionné. Le stylo, le surligneur, la gomme, le lasso, le laser et l’outil de déplacement restent toujours actifs.
+Raccourci : `Q`. Après avoir tracé une ligne, un rectangle ou une annotation de zone, Zditor revient normalement à **Sélection**. Lorsque **Garder l’outil actif** est activé, l’outil reste sélectionné. Le stylo, le surligneur, la gomme, le lasso, le laser et l’outil de déplacement restent toujours actifs.
 
 ### Raccourcis clavier
 
@@ -197,13 +197,13 @@ Raccourci : `Q`. Après avoir tracé une ligne, un rectangle ou une annotation 
 | `R` | Rectangle |
 | `S` | Lasso |
 | `K` | Laser |
-| `Q` | Activer ou désactiver **Keep tool active** |
+| `Q` | Activer ou désactiver **Garder l’outil actif** |
 | `Cmd/Ctrl + Z` | Annuler |
 | `Shift + Cmd/Ctrl + Z` | Rétablir (`Ctrl + Y` fonctionne aussi sous Windows et Linux) |
 | `Delete` ou `Backspace` | Supprimer les traits sélectionnés |
 | `Cmd/Ctrl + F` | Rechercher dans le PDF |
 
-Les lettres des outils et les touches d’annulation et de rétablissement fonctionnent une fois que vous avez cliqué dans la visionneuse PDF, et jamais pendant la saisie dans un champ.
+Les lettres des outils et les touches d’annulation et de rétablissement fonctionnent une fois que vous avez cliqué dans la visionneuse PDF, et jamais pendant la saisie dans un champ. Tous ces raccourcis n’agissent que sur le PDF de l’onglet actif.
 
 ## Annotations de zone
 
@@ -212,8 +212,8 @@ Les annotations de zone sont le type d’annotation le plus structuré de la vis
 ### Créer une annotation de zone
 
 <Steps>
-  <Step title="Passer à l’outil Area Highlight">
-    Choisissez **Area Highlight** dans la barre d’outils d’annotation, ou appuyez sur `A`.
+  <Step title="Passer à l’outil Annotation de zone">
+    Choisissez **Annotation de zone** dans la barre d’outils d’annotation, ou appuyez sur `A`.
   </Step>
 
   <Step title="Tracer un rectangle sur le PDF">
@@ -225,32 +225,32 @@ Les annotations de zone sont le type d’annotation le plus structuré de la vis
   </Step>
 
   <Step title="Valider">
-    Cliquez sur **Confirm** ou appuyez sur `Cmd/Ctrl + Enter` pour enregistrer l’annotation de zone dans le calque actif. **Cancel** ou `Esc` l’abandonne.
+    Cliquez sur **Confirmer** ou appuyez sur `Cmd/Ctrl + Enter` pour enregistrer l’annotation de zone dans le calque actif. **Annuler** ou `Esc` l’abandonne.
   </Step>
 </Steps>
 
-Après validation, Zditor revient à **Select** avec la nouvelle annotation de zone sélectionnée, sauf si **Keep tool active** est activé. Une annotation de zone dotée d’un commentaire affiche un petit point dans son coin supérieur droit.
+Après validation, Zditor revient à **Sélection** avec la nouvelle annotation de zone sélectionnée, sauf si **Garder l’outil actif** est activé. Une annotation de zone dotée d’un commentaire affiche un petit point dans son coin supérieur droit.
 
 ### Modifier une annotation de zone
 
-#### Avec l’outil Select
+#### Avec l’outil Sélection
 
-Cliquez sur une annotation de zone pour afficher sa carte, avec son titre et son commentaire. Cliquez sur **Edit Annotation** (le crayon) ou sur le texte de la carte pour ouvrir l’éditeur, ou sur **Delete Annotation** (la corbeille) pour supprimer l’annotation. La barre latérale des calques s’ouvre aussi, avec l’annotation mise en évidence dans sa liste des annotations.
+Cliquez sur une annotation de zone pour afficher sa carte, avec son titre et son commentaire. Cliquez sur **Modifier l’annotation** (le crayon) ou sur le texte de la carte pour ouvrir l’éditeur, ou sur **Supprimer l’annotation** (la corbeille) pour supprimer l’annotation. La barre latérale des calques s’ouvre aussi, avec l’annotation mise en évidence dans sa liste des annotations.
 
-#### Avec l’outil Area Highlight
+#### Avec l’outil Annotation de zone
 
 Cliquez sur une annotation de zone existante pour ouvrir directement son éditeur.
 
 #### Dans l’éditeur
 
 - Une nouvelle couleur s’applique immédiatement
-- Après avoir modifié le titre ou le commentaire, cliquez sur **Save** ou appuyez sur `Cmd/Ctrl + Enter`
-- **Close** ou `Esc` ferme l’éditeur sans enregistrer le titre et le commentaire
+- Après avoir modifié le titre ou le commentaire, cliquez sur **Enregistrer** ou appuyez sur `Cmd/Ctrl + Enter`
+- **Fermer** ou `Esc` ferme l’éditeur sans enregistrer le titre et le commentaire
 - La corbeille supprime l’annotation de zone
 
 ### Déplacer et redimensionner une annotation de zone
 
-Avec l’outil **Select**, faites glisser une annotation de zone pour la déplacer. Une annotation sélectionnée affiche une poignée à chaque coin ; faites-en glisser une pour la redimensionner.
+Avec l’outil **Sélection**, faites glisser une annotation de zone pour la déplacer. Une annotation sélectionnée affiche une poignée à chaque coin ; faites-en glisser une pour la redimensionner.
 
 Lorsque l’éditeur est ouvert, huit poignées apparaissent autour du cadre :
 
@@ -264,18 +264,18 @@ Vous pouvez ainsi la redimensionner avec précision au lieu de la supprimer puis
 
 Vous pouvez supprimer une annotation de zone :
 
-- En cliquant sur **Delete Annotation** dans sa carte
+- En cliquant sur **Supprimer l’annotation** dans sa carte
 - En cliquant sur la corbeille dans son éditeur
-- En cliquant sur **Delete Annotation** à côté d’elle dans la liste des annotations de la barre latérale des calques
-- En faisant un clic droit dessus lorsque l’outil **Area Highlight** est actif
+- En cliquant sur **Supprimer l’annotation** à côté d’elle dans la liste des annotations de la barre latérale des calques
+- En faisant un clic droit dessus lorsque l’outil **Annotation de zone** est actif
 
 Une annulation fait réapparaître l’annotation de zone supprimée.
 
 ### Miniatures des annotations de zone
 
-Lorsque vous enregistrez une annotation de zone, Zditor capture une image de la région et l’enregistre à l’emplacement choisi sous **Settings → Editor → PDF Editor → Highlight thumbnails**. Le même choix est disponible sous **Settings → Integrations → Image hosting & uploads**. L’emplacement peut être un dossier local ou un stockage compatible S3, WebDAV ou GitHub que vous avez configuré.
+Lorsque vous enregistrez une annotation de zone, Zditor capture une image de la région et l’enregistre à l’emplacement choisi sous **Réglages → Éditeur → Éditeur PDF → Miniatures des annotations de zone**. Le même choix est disponible sous **Réglages → Intégrations → Hébergement d’images**. L’emplacement peut être un dossier local ou un stockage compatible S3, WebDAV ou GitHub que vous avez configuré.
 
-Si une annotation de zone n’a pas de miniature, survolez-la dans la liste des annotations de la barre latérale des calques et cliquez sur **Regenerate missing thumbnails**.
+Si une annotation de zone n’a pas de miniature, survolez-la dans la liste des annotations de la barre latérale des calques et cliquez sur **Régénérer les miniatures manquantes**.
 
 ## Citer des cartes PDF dans Markdown
 
@@ -285,6 +285,8 @@ Lorsque vous tapez `@` dans un document Markdown, Zditor ouvre une liste de réf
 
 - Les fichiers Markdown de votre espace de travail
 - Les PDF que vous avez annotés
+
+Chaque fichier de la liste indique le dossier dans lequel il se trouve, et la liste recherche les fichiers nouveaux ou renommés à chaque ouverture.
 
 Lorsque vous choisissez un PDF qui contient des annotations de zone, Zditor ouvre un sous-menu avec deux types d’entrées :
 
@@ -323,13 +325,13 @@ Une carte PDF affiche le titre de l’annotation de zone, s’il y en a un, et l
 
 Cliquez sur une carte PDF pour la sélectionner et ouvrir sa barre d’outils. Cette barre d’outils relie votre texte au PDF d’origine :
 
-- **ASK AI** : ouvre la carte dans l’agent, avec la page, le titre et le commentaire de l’annotation de zone
+- **Demander à l’IA** : ouvre la carte dans l’agent, avec la page, le titre et le commentaire de l’annotation de zone
 - **Le nom de fichier du PDF** : ouvre le PDF, fait défiler jusqu’à l’annotation de zone et la sélectionne
-- **Open with Default App**, **Open Containing Folder** et **Copy File Path** : agissent sur le fichier PDF (application de bureau)
+- **Ouvrir avec l’app par défaut**, **Afficher dans le dossier** et **Copier le chemin du fichier** : agissent sur le fichier PDF (application de bureau)
 - Le numéro de page de l’annotation de zone
-- **Edit Title** : modifie le titre que cette carte affiche dans la note
-- **Refresh** : recharge les détails et la miniature de l’annotation de zone
-- **More Options** : affiche la page, le titre, le commentaire et la miniature de l’annotation de zone. Cliquez sur la miniature pour l’afficher en taille réelle.
+- **Modifier le titre** : modifie le titre que cette carte affiche dans la note
+- **Actualiser** : recharge les détails et la miniature de l’annotation de zone
+- **Plus d’options** : affiche la page, le titre, le commentaire et la miniature de l’annotation de zone. Cliquez sur la miniature pour l’afficher en taille réelle.
 
 Une carte PDF n’est donc pas une simple référence statique. Vous pouvez rédiger à partir de la note de synthèse en Markdown et revenir au PDF source chaque fois que vous devez vérifier le contexte d’origine.
 
@@ -345,23 +347,36 @@ Cette approche est utile pour :
 
 ## Gestion des calques
 
-Les calques sont l’une des principales fonctions d’organisation des annotations PDF. Cliquez sur **Layers** dans la barre de titre pour les ouvrir dans la barre latérale. Chaque PDF commence avec un calque **Default Layer**.
+Les calques sont l’une des principales fonctions d’organisation des annotations PDF. Cliquez sur **Calques** dans la barre de titre pour les ouvrir dans la barre latérale. Chaque PDF commence avec le **Calque par défaut**, dont le nom s’affiche dans la langue de l’application tant que vous ne le renommez pas.
+
+### La liste des calques
+
+Chaque calque occupe une ligne, qui affiche :
+
+- Une coche s’il s’agit du calque actif
+- Le nom du calque
+- En fin de ligne, le nombre d’éléments dessinés sur le calque, traits et annotations de zone compris. Un calque masqué affiche à la place un œil barré, et son nom est estompé.
+
+Lorsque vous survolez une ligne, ou que vous l’atteignez au clavier, le nombre laisse place aux boutons de la ligne : **Supprimer le calque** (la corbeille), **Renommer le calque** (le crayon) et **Masquer le calque** ou **Afficher le calque** (l’œil). **Supprimer le calque** apparaît un instant après le pointeur : un clic rapide sur une ligne ne fait donc que choisir le calque.
+
+La liste des calques a son propre défilement. Lorsque le PDF contient des annotations de zone, elle occupe au plus la moitié de la barre latérale, ce qui laisse de la place pour la liste **Annotations** en dessous.
 
 ### Actions disponibles sur les calques
 
 La barre latérale des calques permet de :
 
-- Cliquer sur **Add Layer** (le signe plus) pour créer un calque, qui devient le calque actif
+- Cliquer sur **Ajouter un calque** (le signe plus) pour créer un calque, qui devient le calque actif
 - Cliquer sur un calque pour le rendre actif. Cliquer sur un calque masqué l’affiche aussi de nouveau.
-- Double-cliquer sur le nom d’un calque pour le renommer. `Enter` valide et `Esc` annule.
-- Survoler un calque et cliquer sur l’œil pour le masquer ou l’afficher
-- Survoler un calque et cliquer sur la corbeille pour le supprimer. Le dernier calque restant ne peut pas être supprimé.
+- Renommer un calque en double-cliquant sur son nom, en cliquant sur **Renommer le calque** ou en appuyant sur `F2` lorsque son nom a le focus. `Enter` valide, `Esc` annule, et cliquer ailleurs conserve le nouveau nom.
+- Passer d’un nom de calque à l’autre avec `↑` et `↓`
+- Cliquer sur l’œil pour masquer ou afficher un calque
+- Cliquer sur **Supprimer le calque** pour supprimer un calque. Le dernier calque restant ne peut pas être supprimé : sa ligne n’a donc pas de bouton de suppression.
 
 <Warning>
   Supprimer un calque supprime aussi les traits et les annotations de zone qu’il contient. Une annulation les restaure tant que le PDF est ouvert.
 </Warning>
 
-Sous les calques, la liste **Annotations** affiche chaque annotation de zone avec sa page, son calque, son titre et son commentaire. Cliquez sur l’une d’elles pour aller à sa page.
+Sous les calques, la liste **Annotations** affiche chaque annotation de zone avec sa page, son calque, son titre et son commentaire. Cliquez sur l’une d’elles pour aller à sa page. Survolez une annotation de zone pour afficher **Régénérer les miniatures manquantes** (seulement si sa miniature manque) et **Supprimer l’annotation**.
 
 ### Rôle du calque actif
 
@@ -370,9 +385,9 @@ Le calque actif détermine :
 - Où sont créés les nouveaux traits
 - Où sont créées les nouvelles annotations de zone
 - Où vont les traits collés
-- Quels traits **Clear Page** supprime
+- Quels traits sont supprimés par **Effacer la page**
 
-La gomme, le lasso et l’outil **Select** agissent sur tous les calques visibles. Si vous masquez le calque actif, le premier calque visible devient actif.
+La gomme, le lasso et l’outil **Sélection** agissent sur tous les calques visibles. Si vous masquez le calque actif, le premier calque visible devient actif. Si tous les calques sont masqués, commencer à dessiner affiche de nouveau le calque actif.
 
 ### Visibilité des calques
 
@@ -390,15 +405,15 @@ C’est utile pour :
 
 ## Sélection et opérations groupées
 
-Après avoir sélectionné des traits avec l’outil **Select** ou le lasso, Zditor affiche une barre d’outils verticale à gauche de la sélection.
+Après avoir sélectionné des traits avec l’outil **Sélection** ou le lasso, Zditor affiche une barre d’outils verticale à gauche de la sélection.
 
 Les actions disponibles sont notamment :
 
-- **Delete**
-- **Copy**
-- **Cut**
-- **Paste**, qui apparaît après une copie ou une coupe. Il ajoute les traits copiés à cette page, légèrement décalés, sur le calque actif.
-- **Move to Layer**, qui apparaît lorsque le PDF comporte plus d’un calque
+- **Supprimer**
+- **Copier**
+- **Couper**
+- **Coller**, qui apparaît après une copie ou une coupe. Il ajoute les traits copiés à cette page, légèrement décalés, sur le calque actif.
+- **Déplacer vers le calque**, qui apparaît lorsque le PDF comporte plus d’un calque
 
 Vous pouvez aussi faire glisser à l’intérieur de la sélection pour déplacer ensemble les traits sélectionnés.
 
@@ -406,7 +421,7 @@ Copier et couper conservent les traits pour les coller dans le même PDF ; ces 
 
 ### Raccourci de suppression
 
-Avec l’outil **Select** ou le lasso, si des traits sont sélectionnés, vous pouvez appuyer sur :
+Avec l’outil **Sélection** ou le lasso, si des traits sont sélectionnés, vous pouvez appuyer sur :
 
 - `Delete`
 - `Backspace`
@@ -417,32 +432,32 @@ pour les supprimer.
 
 ### Annuler et rétablir
 
-**Undo** et **Redo** se trouvent dans la barre de titre. Ils parcourent toutes les modifications des annotations du PDF, sur toutes les pages et dans tous les calques :
+**Annuler** et **Rétablir** se trouvent dans la barre de titre. Ils parcourent toutes les modifications des annotations du PDF, sur toutes les pages et dans tous les calques :
 
 - Dessiner, effacer, déplacer, coller et supprimer des traits, et les déplacer vers un autre calque
 - Créer, modifier, déplacer, redimensionner et supprimer des annotations de zone
 - Ajouter, renommer, masquer, afficher et supprimer des calques
-- **Clear Page**
+- **Effacer la page**
 - Les modifications apportées par l’agent pendant que le PDF est ouvert
 
 L’historique dure tant que le PDF reste ouvert. Lorsque vous rouvrez le PDF, l’historique repart de zéro.
 
 ### Effacer la page actuelle
 
-**Clear Page** (la corbeille dans la barre de titre, ou dans **More** lorsque l’onglet est étroit) supprime tous les traits :
+**Effacer la page** (la corbeille dans la barre de titre, ou dans **Plus** lorsque l’onglet est étroit) supprime tous les traits :
 
 - De la page actuelle, celle dont le numéro s’affiche en bas à gauche
 - Du calque actif
 
 <Warning>
-  **Clear Page** ne concerne que les traits. Les annotations de zone et les traits des autres calques sont conservés. Une annulation restaure les traits effacés.
+  **Effacer la page** ne concerne que les traits. Les annotations de zone et les traits des autres calques sont conservés. Une annulation restaure les traits effacés.
 </Warning>
 
 ## Signets, recherche et navigation
 
 ### Signets du PDF
 
-Si le PDF comporte son propre plan ou des signets, cliquez sur **Bookmarks** dans la barre de titre pour les afficher dans la barre latérale.
+Si le PDF comporte son propre plan ou des signets, cliquez sur **Signets** dans la barre de titre pour les afficher dans la barre latérale.
 
 Vous pouvez :
 
@@ -450,11 +465,11 @@ Vous pouvez :
 - Cliquer sur un signet pour aller à sa page, indiquée à côté de son titre
 - Voir la page actuelle reflétée dans la barre latérale : son signet est mis en évidence
 
-Un PDF sans plan affiche **No bookmarks**.
+Un PDF sans plan affiche **Aucun signet**.
 
 ### Rechercher dans le texte et les commentaires
 
-Cliquez sur **Search** dans la barre de titre ou appuyez sur `Cmd/Ctrl + F`. Le champ de recherche prend la place des boutons de la barre de titre, et les résultats s’ouvrent dans la barre latérale.
+Cliquez sur **Rechercher** dans la barre de titre ou appuyez sur `Cmd/Ctrl + F`. Le champ de recherche prend la place des boutons de la barre de titre, et les résultats s’ouvrent dans la barre latérale.
 
 La recherche PDF ne porte pas seulement sur le texte du PDF. Elle porte aussi sur les commentaires des annotations de zone.
 
@@ -483,7 +498,7 @@ Il existe deux types de résultats :
 
 Dans la visionneuse PDF, vous pouvez :
 
-- Utiliser **Zoom In** et **Zoom Out** en bas à gauche
+- Utiliser **Zoom avant** et **Zoom arrière** en bas à gauche
 - Cliquer sur le pourcentage de zoom pour ajuster la page à la largeur de la visionneuse
 - Pincer sur le trackpad d’un Mac
 - Maintenir `Ctrl` en faisant défiler
@@ -492,7 +507,7 @@ Dans la visionneuse PDF, vous pouvez :
 
 ### Impression
 
-**Print**, dans la barre de titre, imprime toutes les pages du PDF avec les annotations des calques visibles. Les calques masqués ne sont pas imprimés.
+**Imprimer**, dans la barre de titre, imprime toutes les pages du PDF avec les annotations des calques visibles. Les calques masqués ne sont pas imprimés.
 
 ### Mode sombre
 
@@ -502,9 +517,49 @@ Lorsque Zditor utilise une apparence sombre, les pages du PDF sont inversées po
   L’inversion ne s’applique qu’aux pages du PDF. Les annotations sont dessinées sur une couche distincte, au-dessus des pages, et conservent leurs couleurs.
 </Tip>
 
+## Sur iPhone, iPad et Android
+
+Sur iPhone, iPad et Android, les PDF utilisent le même fichier d’annotations, les mêmes outils, les mêmes calques et les mêmes annotations de zone que dans l’application de bureau. Les commandes se trouvent dans les barres d’outils, les menus et les feuilles du système.
+
+### Barre d’outils
+
+Sur un téléphone, la barre d’outils inférieure regroupe les commandes d’annotation à une extrémité et les commandes de page à l’autre :
+
+| Commande | Effet |
+| --- | --- |
+| **Outils** | Affiche l’outil actuel et ouvre un menu avec **Déplacement**, **Sélection**, **Lasso**, **Laser**, **Stylo**, **Surligneur**, **Annotation de zone**, **Gomme**, **Ligne** et **Rectangle** |
+| **Mode stylo** | Réserve le dessin au stylet |
+| **Réglages du pinceau** | Ouvre la palette de dessin |
+| **Annuler** | Annule la dernière modification |
+| Le compteur de pages, par exemple `3 / 12` | Ouvre **Aller à la page** : saisissez un numéro de page et touchez **Aller** |
+
+Le menu **Plus** de l’en-tête contient **Rétablir** (lorsqu’il y a quelque chose à rétablir), **Zoom** avec le pourcentage actuel (**Zoom avant**, **Zoom arrière** et **Ajuster à la largeur**), **Rechercher…**, **Signets** (lorsque le PDF a un plan), **Calques**, **Garder l’outil actif**, **Actualiser** (pour recharger le PDF) et **Effacer la page**.
+
+Sur iPad, **Outils**, **Mode stylo**, **Réglages du pinceau**, **Annuler**, le compteur de pages et **Ajuster à la largeur** se trouvent dans l’en-tête, à côté de **Plus**.
+
+### Dessin
+
+**Réglages du pinceau** ouvre la palette de dessin avec le stylo, le surligneur, la gomme, le lasso, la couleur et l’épaisseur, et passe au stylo si un autre type d’outil est actif. Le menu de la palette contient aussi **Annuler**, **Dessiner avec le doigt**, **Réglages avancés du trait** et **Masquer les outils de dessin**.
+
+**Réglages avancés du trait** ouvre un panneau avec **Mode stylo**, **Couleur**, **Épaisseur**, les **Réglages du trait**, **Arrondi au début**, **Arrondi à la fin** et **Réinitialiser**. Les modifications s’appliquent au fur et à mesure : vous pouvez essayer des couleurs et des épaisseurs pendant que le panneau reste ouvert.
+
+Lorsque **Mode stylo** est activé, seul un stylet comme l’Apple Pencil dessine, et les contacts de la paume sont ignorés. **Dessiner avec le doigt** est l’interrupteur inverse : tant qu’il est activé, **Mode stylo** est désactivé et votre doigt dessine aussi.
+
+### Calques, signets et recherche
+
+- **Calques** ouvre une feuille avec une ligne par calque. Comme sur ordinateur, une ligne affiche une coche sur le calque actif, le nom et le nombre d’éléments dessinés sur le calque. Touchez une ligne pour rendre ce calque actif, ou l’œil en fin de ligne pour masquer ou afficher le calque ; un calque masqué est estompé et son œil est barré. Le menu de chaque ligne contient **Masquer le calque** ou **Afficher le calque**, **Renommer le calque** et **Supprimer le calque**, et **Ajouter un calque** se trouve en haut de la feuille. Sous les calques, **Annotations** liste les annotations de zone : touchez-en une pour la sélectionner et aller à sa page, ou utilisez son menu pour **Régénérer les miniatures manquantes** et **Supprimer l’annotation**.
+- **Signets** liste le plan du PDF, avec l’entrée de la page actuelle mise en évidence. Touchez une entrée pour aller à sa page.
+- **Rechercher…** ouvre un champ de recherche avec le nombre de résultats et des boutons pour le résultat précédent et le suivant, et liste les correspondances. Sur iPhone, le champ de recherche et les pages se trouvent sous l’en-tête.
+
+### Sélectionner des annotations
+
+Avec **Sélection**, touchez une annotation de zone pour afficher une petite barre d’outils avec son titre (ou **Modifier l’annotation**), **Supprimer l’annotation** et **Fermer**. Touchez le titre pour ouvrir l’éditeur, modifiez le titre, le commentaire ou la couleur, puis touchez **Enregistrer**. Après avoir tracé une nouvelle annotation de zone, le même éditeur s’ouvre avec **Confirmer** et **Annuler**.
+
+Les traits sélectionnés disposent d’une barre d’outils avec les mêmes actions que sur ordinateur : **Supprimer**, **Copier**, **Couper**, **Coller** et **Déplacer vers le calque**.
+
 ## Travailler avec l’agent
 
-L’agent intégré (Native Agent) peut travailler avec n’importe quel PDF de votre espace de travail, qu’il soit ouvert dans un onglet ou non. Vous pouvez lui demander de :
+L’agent intégré peut travailler avec n’importe quel PDF de votre espace de travail, qu’il soit ouvert dans un onglet ou non. Vous pouvez lui demander de :
 
 - Lire un PDF page par page, avec son plan et vos annotations de zone existantes
 - Trouver un passage
@@ -515,12 +570,12 @@ L’agent intégré (Native Agent) peut travailler avec n’importe quel PDF de 
 À quoi vous attendre :
 
 - Les nouvelles annotations vont sur un calque nommé **Agent**, sauf si vous demandez à l’agent d’utiliser l’un de vos calques : vous pouvez ainsi masquer ou supprimer son travail en une seule fois
-- Si le PDF est ouvert, les modifications de l’agent apparaissent aussitôt, et **Undo** annule chaque lot de modifications en une seule fois
+- Si le PDF est ouvert, les modifications de l’agent apparaissent aussitôt, et **Annuler** revient sur chaque lot de modifications en une seule fois
 - Pour chaque annotation de zone qu’il crée, l’agent reçoit un lien de carte PDF prêt à l’emploi : il peut ainsi citer l’annotation dans une note Markdown
-- Les miniatures des annotations de zone de l’agent sont créées pendant que le PDF est ouvert. Pour celles qu’il a créées pendant que le PDF était fermé, ouvrez le PDF et utilisez **Regenerate missing thumbnails** dans la liste des annotations.
-- La lecture, la recherche et l’examen des pages ne nécessitent pas d’approbation. L’ajout, la modification ou la suppression d’annotations suit le mode d’autorisation de l’agent (**Permission mode**).
+- Les miniatures des annotations de zone de l’agent sont créées pendant que le PDF est ouvert. Pour celles qu’il a créées pendant que le PDF était fermé, ouvrez le PDF et utilisez **Régénérer les miniatures manquantes** dans la liste des annotations.
+- La lecture, la recherche et l’examen des pages ne nécessitent pas d’approbation. L’ajout, la modification ou la suppression d’annotations suit le **Mode d’autorisation** de l’agent.
 
-Pour connecter l’agent à un service d’IA, ouvrez **Settings → AI → Agents**.
+Pour connecter l’agent à un service d’IA, ouvrez **Réglages → IA → LLM**.
 
 ## Notes sur les performances
 
@@ -530,6 +585,8 @@ La liste des pages n’affiche que les pages proches de la zone visible :
 - Les autres pages sont remplacées par des espaces réservés qui conservent la hauteur de défilement
 
 Cela réduit le coût de rendu, en particulier pour les longs PDF, les niveaux de zoom élevés et les écrans haute résolution.
+
+Lorsqu’un onglet PDF passe en arrière-plan, Zditor libère ses pages rendues pour économiser la mémoire. Lorsque vous revenez à l’onglet, les pages sont redessinées à la même position de lecture, les mêmes annotations restent sélectionnées, et une recherche ouverte reste sur le résultat que vous consultiez.
 
 La première recherche dans un PDF lit le texte de chaque page : elle peut donc prendre un moment dans un long document. Les recherches suivantes dans le même PDF réutilisent ce texte.
 
@@ -541,7 +598,7 @@ La première recherche dans un PDF lit le texte de chaque page : elle peut donc
   </Accordion>
 
   <Accordion title="Pourquoi certaines annotations sont-elles introuvables ?" icon="question">
-    Vérifiez d’abord si leur calque est masqué dans la barre latérale des calques. Un calque masqué conserve ses données, et ses annotations de zone apparaissent toujours dans la liste des annotations. N’oubliez pas non plus que le calque actif détermine seulement où vont les nouvelles annotations ; les données des autres calques sont toujours là.
+    Vérifiez d’abord si leur calque est masqué dans la barre latérale des calques : la ligne d’un calque masqué affiche un œil barré. Un calque masqué conserve ses données, et ses annotations de zone apparaissent toujours dans la liste des annotations. N’oubliez pas non plus que le calque actif détermine seulement où vont les nouvelles annotations ; les données des autres calques sont toujours là.
   </Accordion>
 
   <Accordion title="Pourquoi la recherche ne trouve-t-elle pas mes annotations manuscrites ?" icon="question">
@@ -549,11 +606,11 @@ La première recherche dans un PDF lit le texte de chaque page : elle peut donc
   </Accordion>
 
   <Accordion title="Que faire si une miniature n’a pas été générée ?" icon="question">
-    Ouvrez le PDF, ouvrez la barre latérale des calques, survolez l’annotation de zone dans la liste des annotations et cliquez sur **Regenerate missing thumbnails**. Si l’échec persiste, vérifiez l’emplacement de stockage sous **Settings → Editor → PDF Editor → Highlight thumbnails**.
+    Ouvrez le PDF, ouvrez la barre latérale des calques, survolez l’annotation de zone dans la liste des annotations et cliquez sur **Régénérer les miniatures manquantes**. Si l’échec persiste, vérifiez l’emplacement de stockage sous **Réglages → Éditeur → Éditeur PDF → Miniatures des annotations de zone**.
   </Accordion>
 
   <Accordion title="Que se passe-t-il quand je supprime un calque ?" icon="question">
-    Supprimer un calque supprime les traits et les annotations de zone qu’il contient. Une annulation les restaure tant que le PDF est ouvert. Pour conserver certains traits, déplacez-les d’abord vers un autre calque avec **Move to Layer** ; les annotations de zone ne peuvent pas être déplacées d’un calque à l’autre.
+    Supprimer un calque supprime les traits et les annotations de zone qu’il contient. Une annulation les restaure tant que le PDF est ouvert. Pour conserver certains traits, déplacez-les d’abord vers un autre calque avec **Déplacer vers le calque** ; les annotations de zone ne peuvent pas être déplacées d’un calque à l’autre.
   </Accordion>
 
   <Accordion title="Puis-je annuler des modifications après avoir fermé le PDF ?" icon="question">

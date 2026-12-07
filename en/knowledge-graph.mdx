@@ -8,9 +8,9 @@ The knowledge graph is one of Zditor's standout features. It turns the files in 
 
 ## Overview
 
-Open the graph with the **Graph** button in the navigation rail on the left. It opens in a tab and shows the current workspace.
+Open the graph with the **Graph** button in the navigation rail on the left. It opens in a tab and shows the current workspace. Each workspace has one graph tab: clicking **Graph** again switches to that tab instead of opening another one.
 
-Each Markdown (`.md`) file becomes a node, and so does every file those notes link to. Each link becomes a directed relation from the file that contains it to the file it points to. The layout places nodes automatically and keeps the graph readable while you pan, zoom, and inspect relationships. Larger dots are files with more connections.
+Each Markdown (`.md`) file becomes a node, and so does every file those notes link to. Each link becomes a directed relation from the file that contains it to the file it points to, named by the link's text. The layout places nodes automatically and keeps the graph readable while you pan, zoom, and inspect relationships. Larger dots are files with more connections.
 
 ### Why use the knowledge graph?
 
@@ -47,11 +47,13 @@ Zditor recognizes standard Markdown links and images:
 
 Links that Zditor writes for embedded content, such as audio, video, PDF cards, canvases, and SuperTag references (`[text](path|mode=...)`), count as well.
 
+Every link is one relation. For example, `[Setup guide](setup.md)` written in `README.md` is a relation that points from `README.md` to `setup.md` and is named **Setup guide**.
+
 <AccordionGroup>
   <Accordion title="Link parts" icon="link" defaultOpen>
     **Link text**
     - The content inside `[]`
-    - Used as the relation label in the graph
+    - Names the relation: it is the relation's label in the graph and the title of its details
     - Describes the meaning of the relationship
 
     **Link path**
@@ -66,17 +68,32 @@ Links that Zditor writes for embedded content, such as audio, video, PDF cards, 
     - The file that contains the link is the **source**
     - The linked file is the **target**
     - The relation points from source to target
-    - The link text is shown as the relation label
+    - The link text is the relation's name
+
+    A link without text, such as an image with empty alt text, has no label on the canvas. Its details show the relation type instead.
   </Accordion>
 
   <Accordion title="Seeing the direction" icon="arrow-right">
-    Select a file or a relation to see which way links point. With **Show directional flow** turned on, small dots move along the selected relations from source to target.
+    Relation lines have no arrowheads. To see which way a relation points:
 
-    The details panel of a file lists its outgoing links under **References** and its incoming links under **Referenced by**. This helps you spot hub files, heavily referenced resources, and files that link to each other.
+    - Select a file or a relation. With **Show directional flow** turned on, small dots move along the selected relation, or along every relation of the selected file, from source to target.
+    - In the details of a relation, the source file is listed first, then an arrow, then the target file.
+    - The details of a file list the files it links to under **References** and the files that link to it under **Referenced by**.
+
+    This helps you spot hub files, heavily referenced resources, and files that link to each other.
   </Accordion>
 
   <Accordion title="Relation types" icon="tags">
-    Relations are grouped by the kind of link: **Images**, **Audio**, **Videos**, **PDF Card**, **Attachment**, **Embed**, **Excalidraw**, **Supertag**, **Data Table**, and **Other** for plain links. Some types are drawn with dashed or dotted lines.
+    Relations are grouped by the kind of link: **Images**, **Audio**, **Videos**, **PDF Card**, **Attachment**, **Embed**, **Excalidraw**, **Supertag**, **Data Table**, and **Other** for plain links.
+
+    In the desktop app, relation lines are drawn in your **Theme color** (**Settings → Personal → Appearance**), and some types have their own line style:
+
+    | Line | Relation types |
+    | --- | --- |
+    | Dashed | **Attachment**, **Data Table** |
+    | Dotted | **Excalidraw**, **Supertag** |
+    | Dash-dot | **Embed** |
+    | Solid | **Images**, **Audio**, **Videos**, **PDF Card**, **Other** |
 
     SuperTag records also get a **Data Table** relation to their class's schema file, labeled with the class name.
   </Accordion>
@@ -85,12 +102,12 @@ Links that Zditor writes for embedded content, such as audio, video, PDF cards, 
 ### Multiple links between the same files
 
 <AccordionGroup>
-  <Accordion title="Multiple links in the same direction" icon="arrows-turn-right">
-    If file A links to file B several times with different link text, the graph draws each relation as its own curve so they remain visible instead of collapsing into one line. The same link repeated with the same text in one file counts once.
+  <Accordion title="Several relations from one file to another" icon="arrows-turn-right">
+    Two files can be connected by several relations, each with its own name. If file A links to file B three times with three different link texts, the graph has three relations from A to B. Each one is drawn as its own curve, with its own label and its own details, instead of collapsing into one line. The same link repeated with the same text in one file counts once.
   </Accordion>
 
   <Accordion title="Links in both directions" icon="arrows-left-right">
-    When A links to B and B links back to A, the two relations are drawn on separate curves so they do not overlap. A link from a file to itself is drawn as a loop.
+    When A links to B and B links back to A, the two relations are drawn as curves on either side of the direct path between the files, so they do not overlap. All relations between the same two files, in either direction, are spread out side by side this way; with an odd number of them, the middle one is a straight line. A link from a file to itself is drawn as a loop, and each further link to itself as a larger loop.
   </Accordion>
 </AccordionGroup>
 
@@ -112,7 +129,7 @@ Links that Zditor writes for embedded content, such as audio, video, PDF cards, 
   Use concise, descriptive link text so relation labels remain useful and readable in the graph.
 </Tip>
 
-A link to a file that does not exist still creates a node. These nodes are drawn as hollow, dashed circles, and the title bar shows how many are visible, for example **2 missing**.
+A link to a file that does not exist still creates a node. Zditor checks whether each file in the graph exists and marks the missing ones: they are drawn as hollow circles with a red dashed outline, and the title bar shows how many are visible, for example **2 missing**. Their details say **File does not exist**, and they cannot be opened.
 
 The graph covers local workspaces. When you open it, Zditor updates its index of the workspace. While **Watch workspace files** is on in **Settings → Personal → General** (the default), changes to your notes appear in the graph as you save them. Click **Refresh file index** in the title bar to rescan at any time.
 
@@ -126,16 +143,20 @@ The graph covers local workspaces. When you open it, Zditor updates its index of
 <!-- docs/quickstart.md -->
 Read [README](./README.md) first
 See [API Docs](./api.md)
+Error codes are listed in [Error reference](./api.md#errors)
 ```
 
 That produces relationships like:
 
 ```text
-README.md ----[Quickstart]----> quickstart.md
-README.md ----[API Docs]-----> api.md
-quickstart.md --[README]-----> README.md
-quickstart.md --[API Docs]---> api.md
+README.md ----[Quickstart]--------> quickstart.md
+README.md ----[API Docs]----------> api.md
+quickstart.md --[README]----------> README.md
+quickstart.md --[API Docs]--------> api.md
+quickstart.md --[Error reference]-> api.md
 ```
+
+`README.md` and `quickstart.md` link to each other, so their two relations are drawn as two separate curves. `quickstart.md` has two relations to `api.md`, **API Docs** and **Error reference**, and each is drawn as its own curve with its own label. The `#errors` part is ignored, so the second link still points to `api.md`.
 
 ## Interface layout
 
@@ -143,7 +164,7 @@ The graph view has these parts:
 
 ### Title bar
 
-The title bar shows **Graph** and how many files and relations are currently visible, for example **42 files · 57 relations**, plus the number of missing files when there are any. On the right are **Search** and **Refresh file index**.
+The title bar shows **Graph** and how many files and relations are currently visible, for example **42 files · 57 relations**, plus the number of missing files when there are any. On the right are the search button (**Search files or relations…**) and **Refresh file index**. While you search, the search field takes their place.
 
 ### Main canvas
 
@@ -151,7 +172,7 @@ The canvas displays nodes and relations and supports free panning and zooming.
 
 ### Zoom controls
 
-The lower-left corner has **Zoom out**, the current zoom level, **Zoom in**, and **Fit to view**. Click the zoom level to return to 100%.
+The lower-left corner has **Zoom out**, the current zoom level, **Zoom in**, and **Fit to view**. Click the zoom level (**Reset zoom**) to return to 100%.
 
 ### Graph controls
 
@@ -159,14 +180,24 @@ The lower-right corner has three panels:
 
 - **Filters** for file types, relation types, and isolated files
 - **Color legend** for the colors in use, with counts
-- **Display** for colors, labels, directional flow, edge opacity, and the layout
+- **Display** for colors, labels, directional flow, edge opacity, line width, and the layout
 
 ### Details panel
 
-Selecting a file or a relation opens a details panel in the upper-right corner.
+Selecting a file or a relation opens a details panel in the upper-right corner. What it shows is described under [Basic interaction](#basic-interaction).
+
+### File names and relation labels
+
+In the desktop app, names are placed so that they stay readable:
+
+- A file's name sits beside its dot, on the side away from its neighbors. Around a selected file, the names of related files fan out away from it. Names never overlap each other, and they keep clear of the dots wherever there is room.
+- Long names are shortened in the middle and keep their ending. Hover over a file to see its full name.
+- More names appear as you zoom in, files with the most connections first. While a file is selected, only it, its related files, and search matches are named.
+- Relation labels are smaller and quieter than file names, and appear at the middle of their line. The relation under the pointer and the selected relation always show their label. Other relation labels appear from 110% zoom, where the line is long enough to hold them, but not between two files that both have more than four connections. While a file is selected, only its relations are labeled.
+- A relation label that only repeats the name of one of its files is left out, and the same label is shown only once around a file.
 
 <Tip>
-  The graph adds detail as you zoom in: more file labels appear, busiest files first, then relation labels, and the nodes grow and show an icon for their file type.
+  The graph adds detail as you zoom in: more file names, then relation labels. Between 90% and 150% zoom the dots grow and show an icon for their file type; from 150% on they keep that size on screen.
 </Tip>
 
 ## File type recognition
@@ -204,11 +235,22 @@ You can also color nodes by community instead. See [Display settings](#display-s
 
 <AccordionGroup>
   <Accordion title="Click a node" icon="mouse-pointer" defaultOpen>
-    Clicking a node selects it, highlights its relations, fades the rest of the graph, and opens its details: **Open file**, **Locate in graph**, and its links under **References** and **Referenced by**. Click a related file in the list to move to its details, and use the back arrow to return.
+    Clicking a node selects it, highlights its relations, fades the rest of the graph, and opens its details:
+
+    - **References** and **Referenced by**, each with its count, list the files it links to and the files that link to it
+    - Click a file in the list to move to that file's details, or click **View relation details** (the link icon) next to it to see the relation
+    - When the file has more than 10 relations, a **Search related files or relations…** field filters the list. Long lists show 50 rows at a time, with **Show more** below them
+    - **Open file** and **Locate in graph** are at the bottom
+
+    Use the back arrow (**Back to previous details**) to return to the details you came from, and **Close details** to close the panel. If the current filters hide the selected item, the panel offers **Adjust filters to show this item**.
   </Accordion>
 
   <Accordion title="Double-click a node" icon="hand-pointer">
     Double-click opens the matching file in the editor.
+  </Accordion>
+
+  <Accordion title="Hover over a node" icon="eye">
+    Hovering over a node shows its full name and brings its relations forward.
   </Accordion>
 
   <Accordion title="Drag a node" icon="arrows-alt">
@@ -220,11 +262,11 @@ You can also color nodes by community instead. See [Display settings](#display-s
 
 <AccordionGroup>
   <Accordion title="Click a relation" icon="link">
-    Clicking a relation selects it, highlights the line, shows its label, and opens its details: the relation type and its **Source** and **Target** files, each with a button to open it.
+    Clicking a relation selects it, highlights the line and its two files, shows its label, and opens its details. The title is the link text, followed by the relation type. Below it, the source file comes first, then an arrow, then the target file. Click a file's name to see its details, or the button next to it to open the file.
   </Accordion>
 
   <Accordion title="Hover for label details" icon="tag">
-    Hover over a relation to highlight it and show its link text as a tooltip.
+    Hover over a relation to highlight it, show its label on the canvas, and see its link text as a tooltip.
   </Accordion>
 </AccordionGroup>
 
@@ -232,25 +274,25 @@ You can also color nodes by community instead. See [Display settings](#display-s
 
 ### How to search
 
-1. Click **Search** in the title bar, or press `/`
-2. Enter part of a file name, a folder, or link text
-3. Choose a result with the mouse, or with `↑`, `↓`, and `Enter`
+1. Click the search button in the title bar, or press `Cmd/Ctrl + F` or `/`
+2. Type part of a file name, a folder, or link text
+3. The graph keeps only what matches, and the matching text is highlighted in file names
 
-Choosing a result selects it and opens its details. Click **Locate in graph** to center it in the view.
+Press `Esc` or click **Close search** to close the field and show the whole graph again.
 
-### Search scope
+### What search matches
 
 <AccordionGroup>
-  <Accordion title="File search" icon="circle-nodes">
-    Search by file name or by a folder in its path, for example `README` or `projects`.
+  <Accordion title="Files" icon="circle-nodes">
+    A file matches when its path in the workspace contains the text, so you can search by file name or by a folder, for example `README` or `projects`.
   </Accordion>
 
-  <Accordion title="Relation search" icon="link">
-    Search by link text or by the paths of the linked files.
+  <Accordion title="Relations" icon="link">
+    A relation matches when its link text or its relation type contains the text, for example `PDF Card`. A matching relation stays visible together with its two files. Relations between two matching files stay visible as well.
   </Accordion>
 </AccordionGroup>
 
-Search covers the whole graph, including items that the current filters hide, and shows up to 30 results. If you choose a hidden item, the details panel offers **Adjust filters to show this item**.
+Search works within the current filters: files and relations that **Filters** or **Color legend** hide stay hidden. Matching text is highlighted only while **Show file and relation labels** is on. If nothing matches, the view says **No matching files or relations**; click **Clear search** to empty the field.
 
 ## Filtering
 
@@ -264,7 +306,7 @@ Use filters to narrow the graph down to the content that matters for the current
 - **Reset filters**, to show everything again
 
 <Tip>
-  Each type shows how many files or relations it has, and you can turn several types off at once. The **Filters** button shows how many are hidden. In **Color legend**, clicking a file type also shows or hides it.
+  Each type shows how many files or relations it has, and you can turn several types off at once. The **Filters** button shows how many are hidden. In **Color legend**, clicking a file type also shows or hides it, and **All files** shows every type again.
 </Tip>
 
 <Warning>
@@ -275,23 +317,27 @@ Use filters to narrow the graph down to the content that matters for the current
 
 ### Display settings
 
-Open **Display** in the lower-right corner.
+Open **Display** in the lower-right corner. Zditor saves these settings and uses them for every graph.
 
 <AccordionGroup>
   <Accordion title="Color" icon="palette">
-    **By file type** colors each node by its type. **By community** colors groups of files that link closely to each other. Communities are found automatically from the links; the **Color legend** lists them, largest first, named after their most connected file. Files without links are grouped as **Ungrouped**. Click a community in the legend to show only that community.
+    **By file type** colors each node by its type. **By community** colors groups of files that link closely to each other. The **File types** and **Communities** tabs of **Color legend** switch between the two as well. Communities are found automatically from the links; the **Color legend** lists them, largest first, named after their most connected file. Files without links are grouped as **Ungrouped**. Click a community in the legend to show only that community.
   </Accordion>
 
   <Accordion title="Show file and relation labels" icon="text-size">
-    Shows or hides the names of files and the link text of relations. On by default.
+    Shows or hides the names of files and the labels of relations. On by default. With labels off, hovering over a file still shows its name.
   </Accordion>
 
   <Accordion title="Show directional flow" icon="arrow-right">
-    Animates the direction of the selected relations, or of all relations of the selected file. On by default.
+    Animates the direction of the selected relation, or of all relations of the selected file. On by default.
   </Accordion>
 
   <Accordion title="Edge opacity" icon="minus">
     Sets how strongly relation lines are drawn, from 5% to 80%. The default is 28%.
+  </Accordion>
+
+  <Accordion title="Line width" icon="pen-ruler">
+    Sets the thickness of relation lines, from 0.5 px to 4 px. The default is 1 px.
   </Accordion>
 </AccordionGroup>
 
@@ -299,7 +345,7 @@ Open **Display** in the lower-right corner.
 
 <AccordionGroup>
   <Accordion title="Pause layout / Resume layout" icon="pause">
-    Stops or restarts the layout. The layout also stops by itself once the graph settles.
+    Stops or restarts the layout. The layout also stops by itself once the graph settles. A paused layout is remembered: graphs open with the layout paused until you choose **Resume layout**.
   </Accordion>
 
   <Accordion title="Reset layout and pinned positions" icon="arrows-rotate">
@@ -308,8 +354,27 @@ Open **Display** in the lower-right corner.
 </AccordionGroup>
 
 <Note>
-  **Resume layout** sets the nodes moving again until they settle, and so does dragging a node while the layout is not paused. Filters and display settings belong to the graph tab and are not saved when you close it.
+  **Resume layout** sets the nodes moving again until they settle, and so does dragging a node while the layout is not paused. While the graph tab stays open, switching to another tab and back brings the graph back as you left it, with the same view, filters, search, selection, and node positions. Closing the tab clears all of this; only the display settings are kept.
 </Note>
+
+## On iPhone, iPad, and Android
+
+The graph is also available on iPhone, iPad, and Android, where it is drawn natively. Files, relations, filters, the color legend, display settings, and details work as described above.
+
+To open it, tap **Switch view** in the workspace and choose **Graph** under **View**. On iPad, **Graph** is also in the sidebar. As on the desktop, each workspace has one graph tab. On iPhone and iPad, the graph opens from the saved file index and checks for file changes in the background.
+
+| Gesture | What it does |
+| --- | --- |
+| Tap a file or a relation | Selects it and opens its details |
+| Double-tap a file | Opens the file |
+| Pinch | Zooms in or out |
+| Drag | Moves the view, or moves the file under your finger |
+
+On a phone, the header has **Refresh file index** and **More Options**, which holds **Search files or relations…** and the zoom commands. The bottom toolbar has **Fit to view** at one end and **Filters**, **Color legend**, and **Display** at the other. On iPad, these controls are in the header.
+
+Search on a phone or tablet lists matching files and relations instead of filtering the graph: type a file name, a path, or link text, and up to 30 results appear. Choosing one resets the filters, selects the item, and brings it into view.
+
+Selecting a file opens its details in a sheet, with **Open file** and **Locate in graph**, **References** and **Referenced by**, and the related files. A relation's details show its source and target files under **Source → Target**, and its relation type.
 
 ## Statistics
 
@@ -387,11 +452,11 @@ The graph reports these numbers:
 
 <AccordionGroup>
   <Accordion title="Why is the graph empty?" icon="question">
-    The graph indexes `.md` files in local workspaces. Make sure a local workspace is open, that your notes end in `.md`, and that they are not in hidden or ignored folders, then click **Refresh file index**. If the view says **No files match these filters**, choose **Reset filters**.
+    The graph indexes `.md` files in local workspaces. Make sure a local workspace is open, that your notes end in `.md`, and that they are not in hidden or ignored folders, then click **Refresh file index**. If the view says **No files match these filters**, choose **Reset filters**. If it says **No matching files or relations**, choose **Clear search**.
   </Accordion>
 
   <Accordion title="Why are some nodes outside the visible canvas?" icon="question">
-    Click **Fit to view**, zoom out, or search for the file and click **Locate in graph**.
+    Click **Fit to view** or zoom out. With a file or relation selected, **Locate in graph** brings it into view.
   </Accordion>
 
   <Accordion title="How do I reset pinned node positions?" icon="question">
@@ -399,11 +464,15 @@ The graph reports these numbers:
   </Accordion>
 
   <Accordion title="Why does double-click not open the file?" icon="question">
-    The file may not exist: missing files are drawn as hollow, dashed circles and cannot be opened. Also make sure you did not drag the node between the clicks.
+    The file may not exist: missing files are drawn as hollow circles with a red dashed outline and cannot be opened. Also make sure you did not drag the node between the clicks.
+  </Accordion>
+
+  <Accordion title="Why doesn't a relation show its label?" icon="question">
+    Relation labels appear from 110% zoom, and only where the line has room for them. Hover over the relation or select it to see its label at any zoom. A relation without link text has no label.
   </Accordion>
 
   <Accordion title="Why do relations overlap?" icon="question">
-    Zoom in, select the file first, or drag the nodes farther apart. Lowering **Edge opacity** also makes busy areas easier to read.
+    Zoom in, select the file first, or drag the nodes farther apart. Lowering **Edge opacity** or **Line width** also makes busy areas easier to read.
   </Accordion>
 
   <Accordion title="Can I export or share the graph?" icon="question">
@@ -417,12 +486,12 @@ The graph reports these numbers:
 
 ## Keyboard shortcuts
 
-Click the canvas first so the graph has keyboard focus.
+`Cmd/Ctrl + F` works whenever the graph tab is active. For the other keys, click the canvas first so the graph has keyboard focus.
 
 | Shortcut | What it does |
 | --- | --- |
-| `/` | Open search |
-| `Esc` | Clear the current node or relation selection |
+| `Cmd/Ctrl + F` or `/` | Open search |
+| `Esc` | In the search field, close search. On the canvas, clear the current node or relation selection |
 | `+` or `=` | Zoom in |
 | `-` | Zoom out |
 | `Enter` | Open the selected file |
@@ -431,5 +500,5 @@ Click the canvas first so the graph has keyboard focus.
 ## Technical notes
 
 <Note>
-  The graph is drawn with your graphics card, and its layout is calculated in the background so that it does not hold up editing. If your system is set to reduce motion, the layout starts paused and the directional flow is not animated. If the graph cannot be drawn, the view shows **Unable to load the graph. Please retry.** with a **Retry** button.
+  The graph is drawn with your graphics card, and its layout is calculated in the background so that it does not hold up editing. In very large graphs, with 2,500 or more files or a great many relations, node positions are redrawn at most 12 times a second while the layout settles, so panning, zooming, and hovering stay responsive. If your system is set to reduce motion, the layout starts paused and the directional flow is not animated. If the graph cannot be drawn, the view shows **Unable to load the graph. Please retry.** with a **Retry** button.
 </Note>

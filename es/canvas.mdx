@@ -1,0 +1,274 @@
+---
+title: "Guía del lienzo"
+description: "Dibuja en lienzos de Excalidraw, convierte notas en mapas mentales, inserta lienzos en notas y preséntalos como diapositivas."
+icon: "shapes"
+---
+
+El lienzo de Zditor está basado en Excalidraw. Un lienzo es un archivo `.excalidraw` de tu espacio de trabajo en el que puedes dibujar formas, flechas y trazos a mano alzada, añadir tarjetas creadas a partir de tus notas y organizarlas como mapa lógico, mapa mental u organigrama. Puedes insertar un lienzo en una nota Markdown, presentarlo como diapositivas y exportarlo como imagen, PPTX o PDF.
+
+## Descripción general
+
+<CardGroup cols={2}>
+  <Card title="Herramientas de dibujo" icon="pen">
+    Formas, flechas, líneas, dibujo a mano alzada, texto, notas adhesivas, marcos e imágenes, la mayoría con un atajo de una sola tecla.
+  </Card>
+
+  <Card title="De nota a lienzo" icon="diagram-project">
+    Abre el lienzo que corresponde a una nota o genera a partir de ella un mapa mental nuevo.
+  </Card>
+
+  <Card title="Organizar lienzo" icon="sitemap">
+    Organiza las tarjetas como mapa lógico, mapa mental u organigrama, y cambia su estilo con un tema de lienzo.
+  </Card>
+
+  <Card title="Materiales" icon="shapes">
+    Inserta componentes de nodo, elementos gráficos, plantillas PPT y elementos gráficos que hayas guardado tú.
+  </Card>
+
+  <Card title="Lienzos en notas" icon="file-lines">
+    Muestra un lienzo dentro de una nota Markdown como vista previa de solo lectura.
+  </Card>
+
+  <Card title="Presentaciones" icon="person-chalkboard">
+    Convierte los marcos en diapositivas, preséntalas y expórtalas a PPTX o PDF.
+  </Card>
+</CardGroup>
+
+## Archivos de lienzo
+
+| Archivo | Qué es |
+| --- | --- |
+| `.excalidraw` | Un lienzo. El filtro **Excalidraw** del árbol de archivos muestra solo los lienzos. |
+| `.excalidrawlib` | Una biblioteca de elementos gráficos, que lee **Importar biblioteca** y escribe **Exportar biblioteca**. |
+| `.zditor-style.json` | Un tema de lienzo, que lee **Importar tema…** y escribe **Exportar tema**. |
+| Bloque de código `excalidraw` | El JSON de un lienzo dentro de una nota Markdown, que se muestra como lienzo. |
+
+## Crear un lienzo
+
+- **En el árbol de archivos.** Crea un archivo nuevo y escribe `excalidraw` en el campo de la extensión, o añade `.excalidraw` a tu lista de extensiones en **Ajustes → Personal → General → Tipos de archivo**. Un archivo `.excalidraw` vacío se abre como un lienzo en blanco. Consulta la [guía del árbol de archivos](/es/file-tree).
+- **Desde una pestaña de agente.** En el escritorio, el menú **Crear** (el botón **+** de la parte superior de una pestaña de agente) tiene **Nuevo lienzo**. Abre un lienzo temporal. Pulsa Cmd+S (Ctrl+S en Windows y Linux) para guardarlo como archivo `.excalidraw`, que se llama `new-canvas.excalidraw` salvo que cambies el nombre; después, la pestaña muestra el archivo guardado. Si antes cierras la pestaña, Zditor pregunta **¿Guardar el archivo?** con **Guardar** y **No guardar**.
+
+Un archivo de lienzo se guarda solo poco después de cada cambio. Cmd+S o Ctrl+S lo guarda al instante.
+
+## La ventana del lienzo
+
+### Barra de título
+
+En el escritorio, los botones del lienzo están en la barra de título:
+
+- **Deshacer** y **Rehacer**
+- Un botón de búsqueda, que abre **Buscar** en la barra lateral del lienzo
+- **Actualizar**, que vuelve a cargar el lienzo
+- **Organizar lienzo**, que se describe en [Tarjetas y Organizar lienzo](#tarjetas-y-organizar-lienzo)
+- **Biblioteca**, que abre los materiales en la barra lateral
+- **Menú**, con los comandos del editor para abrir un archivo, guardar, vaciar el lienzo y pasar al modo de vista, y **Modo lápiz** para dibujar con un lápiz
+- **Exportar**, con **Imagen PNG**, **Imagen SVG**, **Copiar imagen** y **Copiar SVG**
+- **Presentaciones**
+
+**Barra lateral del documento** abre la barra lateral con tres pestañas: **Buscar** busca texto en el lienzo, **Chat** inicia una conversación con el agente con el lienzo adjunto y **Materiales** contiene la biblioteca. Cmd+F o Ctrl+F abre **Buscar**.
+
+### Barra de herramientas de dibujo
+
+La barra de herramientas de dibujo muestra las herramientas más usadas. **Más** contiene las demás y las que no caben cuando la ventana es estrecha. **Mantener la herramienta activa** deja seleccionada la herramienta actual después de dibujar, para que puedas dibujar varias formas seguidas.
+
+| Herramienta | Tecla |
+| --- | --- |
+| **Desplazar** | `H` |
+| **Selección** | `V` |
+| **Rectángulo** | `R` |
+| **Rombo** | `D` |
+| **Elipse** | `O` |
+| **Flecha** | `A` |
+| **Línea** | `L` |
+| **Dibujar** | `P` |
+| **Texto** | `T` |
+| **Nota adhesiva** | `N` |
+| **Goma de borrar** | `E` |
+| **Imagen** | `9` |
+| **Marco** | `F` |
+| **Rellenar** | `B` |
+| **Láser** | `K` |
+| **Mantener la herramienta activa** | `Q` |
+
+**Más** también tiene **Lazo**, **Forma automática** e **Incrustar**.
+
+### Propiedades
+
+**Propiedades** abre un panel junto al lienzo. Con objetos seleccionados, muestra su estilo, como los colores, el relleno, el trazo, las esquinas, las puntas de flecha, el texto y la opacidad. Sin nada seleccionado, define el **Color del lienzo**, activa o desactiva **Mostrar cuadrícula** y **Ajustar a los objetos**, y define la **Opacidad de los objetos nuevos** para lo que dibujes a continuación.
+
+Los colores del lienzo no siguen el tema claro u oscuro de Zditor: un lienzo se ve igual en los dos.
+
+### Barra de herramientas de selección
+
+Al seleccionar objetos, aparece junto a ellos una barra de herramientas con botones para duplicar y eliminar, **Capas** para mover los objetos hacia delante o hacia atrás, **Alinear y distribuir** y **Más**, que contiene los comandos del editor como agrupar, bloquear, voltear y añadir a la biblioteca. En una tarjeta, **Editar contenido** edita su contenido, y en un objeto suelto, **Enlace** le añade un enlace.
+
+### Zoom
+
+Los botones de la parte inferior reducen y amplían el zoom y muestran el nivel de zoom. **Ajustar** encaja todo el dibujo en la vista.
+
+## Biblioteca y materiales
+
+**Biblioteca** abre la pestaña **Materiales** de la barra lateral, con tres secciones:
+
+- **Componentes**: componentes de nodo, tarjetas para contenido como tablas, código, notas y avisos
+- **Elementos gráficos**: los elementos gráficos que has descargado y **Mis elementos gráficos**, los que has guardado tú
+- **Plantillas PPT**: diseños de diapositiva editables. Cada una se inserta como una diapositiva de la presentación.
+
+Las secciones solo muestran los materiales que hay en tu dispositivo. **Más materiales** abre **Ajustes → Personal → Materiales**, donde puedes descargar más después de iniciar sesión. Los materiales descargados funcionan sin conexión.
+
+Para guardar un elemento gráfico propio, selecciónalo y usa el comando del editor para añadirlo a la biblioteca, en el menú **Más** de la barra de herramientas de selección. Aparece en **Mis elementos gráficos**. **Importar biblioteca** añade elementos gráficos desde un archivo `.excalidrawlib`, y **Exportar biblioteca** guarda los tuyos como `library.excalidrawlib`.
+
+## Tarjetas y Organizar lienzo
+
+Las tarjetas son los objetos del lienzo creados a partir de contenido Markdown: las tarjetas en las que se convierte una nota y los componentes de nodo de la biblioteca. Selecciona una tarjeta y haz clic en **Editar contenido** para editar su contenido como Markdown. Al guardar se actualiza la tarjeta, y puedes deshacerlo. En **Propiedades**, una tarjeta también tiene ajustes como su plantilla, el tamaño de letra, el margen interior y el **Ancho del nodo**.
+
+**Organizar lienzo** coloca las tarjetas y cambia su estilo:
+
+1. En **Estructura del mapa**, elige **Mapa lógico** (de izquierda a derecha), **Mapa mental** (del centro hacia fuera) u **Organigrama** (de arriba abajo). Activa **Solo nodos seleccionados** para organizar solo las tarjetas seleccionadas.
+2. Define el **Espaciado entre tarjetas**, de 0 a 1000 px.
+3. En **Temas de lienzo**, elige **Conservar aspecto actual** o uno de tus temas instalados.
+4. Revisa la vista previa y los **Detalles de la organización** y haz clic en **Aplicar**.
+
+El cambio se puede deshacer. Si lo aplicas a todo el lienzo, además se encaja en la vista y se recuerdan el diseño y el tema para la próxima vez que conviertas una nota en lienzo.
+
+La lista de temas solo muestra los temas que hay en tu dispositivo. **Temas de lienzo en línea** abre la página de materiales para descargar más. **Guardar aspecto actual** convierte el aspecto del lienzo en un tema nuevo, **Editar tema de lienzo** modifica uno que hayas creado, e **Importar tema…** y **Exportar tema** leen y escriben archivos `.zditor-style.json`.
+
+## Lienzos en notas Markdown
+
+### Insertar un lienzo
+
+- En una nota, escribe `/`, elige **Lienzo** en **Multimedia** y selecciona un archivo `.excalidraw`. Como un archivo arrastrado desde el gestor de archivos, se guarda en el lugar definido en **Ajustes → Integraciones → Imágenes y subidas**.
+- Arrastra un archivo `.excalidraw` desde el gestor de archivos. Un archivo arrastrado desde el árbol de archivos llega como adjunto: abre su menú **Más** y elige **Convertir en lienzo**. Consulta [Acciones rápidas](/es/quick-actions).
+- En el código Markdown, escribe un enlace con `|mode=excalidraw` después de la ruta. El texto del enlace se convierte en la leyenda:
+
+```markdown
+[Project plan](diagrams/plan.excalidraw|mode=excalidraw)
+```
+
+### La vista previa insertada
+
+La nota muestra el lienzo como una vista previa de solo lectura con su leyenda debajo. Selecciónala para ver su barra de herramientas:
+
+- **Ajustar** encaja el dibujo en la vista previa y **Actualizar** la vuelve a cargar.
+- **Abrir archivo de lienzo** abre el lienzo en su propia pestaña para editarlo.
+- **Subir lienzo** lo sustituye por otro archivo `.excalidraw`, y **Editar ruta del lienzo** cambia la ruta a la que apunta.
+- **Editar leyenda** cambia la leyenda y **Arrastrar** mueve el bloque.
+- En el escritorio, **Abrir con la aplicación predeterminada**, **Mostrar en la carpeta** y **Copiar ruta del archivo** actúan sobre el propio archivo.
+- **Más opciones** tiene **Copiar nodo**, **Duplicar nodo** y **Eliminar**.
+
+### JSON de lienzo en un bloque de código
+
+Un bloque de código cuyo lenguaje es `excalidraw` muestra su JSON como un lienzo. Selecciona el bloque y haz clic en **Ajustar** para encajar el dibujo en la vista.
+
+## Convertir una nota en un lienzo
+
+En una nota Markdown, en el escritorio:
+
+- **Modo lienzo**, en la barra de título, abre el lienzo de la nota: `notes.excalidraw`, junto a `notes.md`. Si aún no existe, Zditor convierte la nota en un lienzo nuevo con ese nombre y lo abre.
+- **Más acciones → Generar nuevo mapa mental** siempre crea un lienzo nuevo, llamado `notes.mindmap.excalidraw`, después `notes.mindmap-2.excalidraw`, y así sucesivamente. Nunca sobrescribe un archivo existente.
+
+La conversión incluye los cambios sin guardar. Un título de primer nivel al principio de la nota se convierte en el centro del mapa; si no lo hay, lo es el nombre del archivo. Los títulos se convierten en ramas, y el contenido que hay debajo de ellos, en tarjetas.
+
+Ambos usan el diseño y el tema de lienzo que aplicaste por última vez con **Organizar lienzo** a un lienzo entero, o que elegiste en [Ajustes](#ajustes). De forma predeterminada, es un mapa mental con el tema **Estándar**.
+
+## Presentar
+
+Abre **Presentaciones**. Cada marco del lienzo es una diapositiva; un lienzo sin marcos se muestra como una sola diapositiva.
+
+- **Nueva diapositiva** añade un marco vacío de 16:9, de 1600 × 900, a la derecha de tu dibujo.
+- **Crear a partir de la selección**, o **Crear a partir de todo el lienzo** si no hay nada seleccionado, coloca un marco de 16:9 alrededor del contenido sin moverlo.
+- En **Diapositivas**, arrastra una diapositiva para cambiar su orden, o pulsa Alt+↑ o Alt+↓. Puedes renombrar la diapositiva seleccionada y usar **Subir**, **Bajar** o **Eliminar diapositiva**. Al eliminar una diapositiva se eliminan su marco y todo lo que contiene; Deshacer los recupera. **Editar en el lienzo** te lleva a la diapositiva en el lienzo.
+- **Presentar** muestra las diapositivas de una en una. Usa **Diapositiva anterior** y **Diapositiva siguiente**, las teclas de abajo o desliza el dedo en una pantalla táctil. **Pantalla completa** ocupa toda la pantalla y **Salir de la presentación** vuelve a la lista.
+
+| Tecla | Acción |
+| --- | --- |
+| `→`, `↓`, `Page Down` o `Space` | Diapositiva siguiente |
+| `←`, `↑` o `Page Up` | Diapositiva anterior |
+| `Home` / `End` | Primera o última diapositiva |
+| `Esc` | Salir de la presentación |
+
+**Exportar PPTX** y **Exportar PDF** guardan las diapositivas en un archivo con el nombre del lienzo. Cada diapositiva del PPTX es una imagen de alta resolución, y el lienzo en sí sigue siendo editable. En el escritorio y en Android eliges dónde guardar el archivo; en iPhone y iPad se abre la hoja para compartir. Un lienzo de solo lectura se puede igualmente previsualizar, presentar y exportar.
+
+## Exportar imágenes
+
+**Exportar**, en la barra de título, ofrece:
+
+- **Imagen PNG** e **Imagen SVG**, que guardan el lienzo como archivo; en el escritorio se abre un cuadro de diálogo para guardar
+- **Copiar imagen**, que copia una imagen PNG en el portapapeles
+- **Copiar SVG**, que copia el código SVG como texto
+
+Las imágenes exportadas llevan la marca de Zditor. Los miembros Plus y Pro pueden quitarla con **Marca de agua en imágenes compartidas** en **Ajustes → Personal → Cuenta**.
+
+## Ajustes
+
+Los ajustes del lienzo están en **Ajustes → Editor → Editor de Excalidraw**, que se llama **Lienzo** en iPhone, iPad y Android.
+
+- **Tipos de letra.** Los tipos de letra opcionales del lienzo se descargan una vez y después funcionan sin conexión: Excalifont, Xiaolai (escritura a mano en chino, japonés y coreano para Excalifont), Nunito, Cascadia, Comic Shanns y Lilita One. Haz clic en **Descargar tipo de letra** y después en **Usar como predeterminado** para usarlo en los lienzos nuevos.
+- **Tipo de letra predeterminado.** El tipo de letra de los lienzos nuevos: **Sistema** o uno que hayas descargado.
+- **Valores predeterminados del lienzo.** **Tema predeterminado** y **Diseño predeterminado** se usan cuando una nota se convierte en lienzo y cuando organizas un lienzo. Los lienzos existentes conservan su tema y su diseño.
+
+Si un lienzo usa tipos de letra que no has descargado, muestra **Algunos tipos de letra de este lienzo aún no se han descargado.** con **Descargar tipos de letra que faltan**.
+
+## Trabajar con el agente
+
+El agente integrado puede trabajar con los lienzos de tu espacio de trabajo. Puedes pedirle que:
+
+- Convierta una nota Markdown en un lienzo, eligiendo qué partes se convierten en tarjetas, sus plantillas y posiciones, y un mapa lógico, un mapa mental, un organigrama o una disposición manual
+- Lea un lienzo, incluidos los cambios sin guardar, y te muestre en el chat una imagen de todo el lienzo o de una parte
+- Añada, edite, mueva, cambie de tamaño, conecte o elimine tarjetas, las organice y cambie el estilo del lienzo con un tema
+- Revise una disposición en busca de tarjetas superpuestas y de conectores que las atraviesen
+- Inserte elementos gráficos y plantillas PPT que hayas descargado
+- Vuelva a convertir un lienzo en Markdown y lo guarde como archivo `.md`
+- Diseñe componentes de nodo, elementos gráficos, plantillas PPT y temas de lienzo, y los guarde en tu biblioteca
+
+Qué esperar:
+
+- En un lienzo abierto, cada lote de cambios del agente es un solo paso de deshacer.
+- Crear un lienzo nunca sobrescribe uno existente.
+- Leer, revisar y obtener imágenes de los lienzos no requiere aprobación. Crear o modificar lienzos, escribir archivos Markdown y guardar materiales siguen el **Modo de permisos** del agente.
+- La pestaña **Chat** de la barra lateral del lienzo inicia una conversación con el lienzo adjunto.
+- Las habilidades integradas `zditor-excalidraw` y `zditor-canvas-design` guían este trabajo.
+
+Consulta la [guía del agente](/es/agent-guide) para conocer los modos de permisos y las habilidades.
+
+## En iPhone, iPad y Android
+
+Los lienzos funcionan en iPhone, iPad y Android con barras de herramientas nativas.
+
+En iPhone y en los teléfonos Android, la barra de herramientas inferior tiene **Seleccionar**, **Dibujar**, **Herramientas** (formas, texto, marcos, el láser y más), **Goma de borrar**, **Desplazar lienzo** y Deshacer. Su menú **Más** contiene **Propiedades**, **Ajustar a la pantalla**, **Componentes de nodo**, **Organizar lienzo**, **Biblioteca**, **Presentaciones** y **Zoom**. Al seleccionar objetos, la barra pasa a mostrar **Herramientas de dibujo** (volver), **Propiedades**, **Editar contenido** en las tarjetas, duplicar, eliminar y **Más**.
+
+El menú **…** de la cabecera tiene Rehacer, **Zoom**, **Modo de solo lectura** o **Modo de edición**, **Presentaciones**, los materiales, **Agente** para un chat temporal, **Modo lápiz**, **Mantener la herramienta activa**, **Importar lienzo…**, **Guardar** cuando hay cambios por guardar, **Exportar** con los cuatro formatos, **Actualizar** y vaciar el lienzo. En **Modo de solo lectura**, la barra de herramientas inferior conserva **Zoom**, **Ajustar a la pantalla**, **Modo de edición** y **Presentaciones**.
+
+En iPad, las herramientas flotan en las esquinas del lienzo: las herramientas de dibujo arriba, con **Más** agrupado en **Formas**, **Herramientas** e **Insertar**; el zoom y **Ajustar a la pantalla**, abajo a la izquierda, y una barra de herramientas junto a la selección. La cabecera tiene **Agente**, Deshacer, **Presentaciones** y **Exportar**.
+
+Para crear un lienzo en iPad, usa el botón **+** de la parte superior del espacio de trabajo y elige **Excalidraw**, o mantén pulsado **+** en la vista general de pestañas y elige **Nuevo lienzo**. En las tabletas Android, el menú de pestaña nueva tiene la misma opción.
+
+En una nota Markdown, el menú **…** tiene **Lienzo**, con **Modo lienzo** y **Generar nuevo mapa mental**.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Dónde se guarda mi lienzo?" icon="question">
+    Un lienzo es el archivo `.excalidraw` que abriste, y se guarda solo poco después de cada cambio. Un lienzo creado con **Nuevo lienzo** es temporal hasta que lo guardas con Cmd+S o Ctrl+S, o eliges **Guardar** al cerrar su pestaña.
+  </Accordion>
+
+  <Accordion title="¿Por qué no puedo dibujar en un lienzo insertado?" icon="question">
+    La vista previa de una nota es de solo lectura. Haz clic en **Abrir archivo de lienzo** en su barra de herramientas para editar el lienzo en su propia pestaña.
+  </Accordion>
+
+  <Accordion title="«Modo lienzo» abrió un lienzo antiguo en lugar de volver a convertir mi nota" icon="question">
+    **Modo lienzo** abre el archivo `.excalidraw` existente de la nota cuando lo hay. Para volver a convertir la nota, usa **Más acciones → Generar nuevo mapa mental**, que siempre crea un lienzo nuevo.
+  </Accordion>
+
+  <Accordion title="¿Por qué «Organizar lienzo» dice que no hay nodos que organizar?" icon="question">
+    **Organizar lienzo** trabaja con tarjetas: el contenido convertido a partir de notas y los componentes de nodo. No mueve las formas ni las líneas que hayas dibujado tú.
+  </Accordion>
+
+  <Accordion title="¿Por qué el lienzo usa un tipo de letra distinto del que esperaba?" icon="question">
+    Puede que el lienzo use un tipo de letra que no está descargado en este dispositivo. Hasta que lo esté, el texto en ese tipo de letra se muestra con un tipo de letra del sistema. Haz clic en **Descargar tipos de letra que faltan** o descarga el tipo de letra en **Ajustes → Editor → Editor de Excalidraw**.
+  </Accordion>
+
+  <Accordion title="¿Las diapositivas cambian mi lienzo?" icon="question">
+    Las diapositivas son marcos del lienzo. Crear una diapositiva a partir de un contenido lo rodea con un marco sin moverlo. Eliminar una diapositiva elimina su marco y el contenido que hay dentro, algo que puedes deshacer.
+  </Accordion>
+</AccordionGroup>

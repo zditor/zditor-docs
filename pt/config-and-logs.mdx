@@ -20,12 +20,21 @@ O Zditor guarda as configurações e os outros dados do app em uma pasta com o n
 | Windows | `%APPDATA%\com.zditor.ai` | `%LOCALAPPDATA%\com.zditor.ai\logs` |
 | Linux | `~/.local/share/com.zditor.ai` | `~/.local/share/com.zditor.ai/logs` |
 
-A pasta de configuração guarda suas configurações, a configuração de modelos do agente, as habilidades que você adiciona para todos os espaços de trabalho, as conversas do agente e os dados das conexões salvas, incluindo senhas, chaves e tokens.
+A pasta de configuração guarda:
 
-O log atual é `zditor.log`. Quando ele cresce, o Zditor começa um novo e renomeia o arquivo antigo para `zditor_` seguido da data e da hora. O Zditor exclui esses logs antigos quando eles passam de 30 dias.
+- suas configurações
+- os provedores de LLM, de conversa por voz e de geração de imagens do agente, incluindo as chaves API deles, e seus servidores MCP
+- as habilidades que você adiciona para todos os espaços de trabalho
+- as conversas do agente e os anexos delas
+- os instantâneos de recuperação e o histórico dos documentos
+- as cópias locais dos espaços de trabalho remotos e as fontes que você importa
+- sua sessão na conta Zditor
+- os dados das conexões salvas, incluindo senhas, chaves e tokens
+
+O log atual é `zditor.log`. Quando ele chega a cerca de 40 KB, o Zditor começa um novo e renomeia o arquivo antigo para `zditor_` seguido da data e da hora. Ao iniciar, o Zditor exclui os logs antigos que têm mais de 30 dias.
 
 <Tip>
-  Para abrir rapidamente o log atual, clique no ícone do Zditor na barra de menus (macOS) ou na bandeja do sistema (Windows e Linux) e escolha **Open log file**.
+  Para abrir rapidamente o log atual, clique no ícone do Zditor na barra de menus (macOS) ou na bandeja do sistema (Windows e Linux) e escolha **Abrir arquivo de log**.
 </Tip>
 
 ## Abrir os diretórios rapidamente
@@ -60,13 +69,17 @@ O log atual é `zditor.log`. Quando ele cresce, o Zditor começa um novo e renom
 
 ## Sugestões de backup
 
-1. Feche o Zditor por completo antes de copiar o diretório de configuração, para evitar conflitos de gravação de arquivos. Fechar a janela pode deixar o Zditor rodando em segundo plano; escolha **Quit zditor** no ícone dele na barra de menus ou na bandeja do sistema.
+1. Feche o Zditor por completo antes de copiar o diretório de configuração, para evitar conflitos de gravação de arquivos. Fechar a última janela deixa o Zditor rodando em segundo plano, a menos que **Encerrar ao fechar a última janela** esteja ativado em **Ajustes → Pessoal → Geral**; escolha **Encerrar zditor** no ícone dele na barra de menus ou na bandeja do sistema.
 2. Os logs servem principalmente para resolver problemas e em geral não precisam de backups completos de longo prazo.
 3. Faça backup do diretório de configuração antes de atualizar ou reinstalar.
-4. Mantenha as cópias do diretório de configuração em sigilo, porque ele contém as credenciais das conexões salvas. Ao relatar um problema, envie os arquivos de log, e não o diretório de configuração.
+4. Mantenha as cópias do diretório de configuração em sigilo, porque ele contém suas conversas, suas chaves API e as credenciais das conexões salvas. Ao relatar um problema, envie os arquivos de log, e não o diretório de configuração.
 
 <Tip>
-  Para ver quanto espaço os dados do app do Zditor ocupam e limpar caches, abra **Settings → Personal → Storage & data** no app para desktop.
+  Com o Plus ou o Pro, **Ajustes → Pessoal → Sincronização** faz backups criptografados dos seus dados, incluindo as conversas do agente quando **Conversas do agente** está selecionado.
+</Tip>
+
+<Tip>
+  Para ver quanto espaço os dados do app do Zditor ocupam e limpar caches, abra **Ajustes → Pessoal → Armazenamento e dados** (**Armazenamento** no iPhone, no iPad e no Android).
 </Tip>
 
 ## Perguntas frequentes
@@ -88,6 +101,6 @@ echo $XDG_DATA_HOME
 
 Se a saída estiver vazia, o Zditor usa `~/.local/share`. No macOS e no Windows, nenhuma variável de ambiente altera esses caminhos; use os da tabela.
 
-### Por que também existe uma pasta em ~/.config no Linux?
+### Por que também existem pastas em ~/.config e ~/.cache no Linux?
 
-O Zditor salva o tamanho e a posição da janela em `~/.config/com.zditor.ai` (ou em `XDG_CONFIG_HOME`, se você a tiver definido). Todo o resto fica em `~/.local/share/com.zditor.ai`.
+O Zditor salva o tamanho e a posição da janela, e se ela está maximizada ou em tela cheia, em `~/.config/com.zditor.ai` (ou em `XDG_CONFIG_HOME`, se você a tiver definido). Ele guarda caches, como a foto da sua conta, em `~/.cache/com.zditor.ai` (ou em `XDG_CACHE_HOME`). Todo o resto fica em `~/.local/share/com.zditor.ai`.

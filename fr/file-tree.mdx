@@ -8,20 +8,20 @@ L’arborescence des fichiers de la barre latérale est l’un des éléments es
 
 ## Présentation de l’interface
 
-L’arborescence des fichiers correspond au panneau **Files** de la barre latérale. Cliquez sur l’icône de dossier en haut de la barre de navigation, à gauche, pour l’afficher. Sans filtre actif, elle affiche tous les fichiers et dossiers de l’espace de travail, y compris ceux dont le nom commence par un point.
+L’arborescence des fichiers correspond au panneau **Fichiers** de la barre latérale. Cliquez sur l’icône de dossier en haut de la barre de navigation, à gauche, pour l’afficher. Sans filtre actif, elle affiche tous les fichiers et dossiers de l’espace de travail, y compris ceux dont le nom commence par un point.
 
 ### Barre d’outils supérieure
 
 Le haut de l’arborescence affiche le nom de l’espace de travail actuel. Cliquez dessus pour changer d’espace de travail (voir [Gestion des espaces de travail](#gestion-des-espaces-de-travail)). À côté se trouvent trois boutons :
 
-- **New File** crée un fichier à la racine de l’espace de travail
-- **New Folder** crée un dossier à la racine de l’espace de travail
-- **More** ouvre un menu contenant :
-  - **Filter**, pour n’afficher que certains types de fichiers
-  - **Refresh**, pour analyser à nouveau l’espace de travail
-  - **Collapse**, pour replier tous les dossiers dépliés
-  - **Clear clipboard**, pour annuler un copier ou un couper en attente (affiché uniquement lorsqu’un élément a été copié ou coupé)
-  - **Open Folder**, pour ouvrir l’espace de travail dans le gestionnaire de fichiers de votre système
+- **Nouveau fichier** crée un fichier à la racine de l’espace de travail
+- **Nouveau dossier** crée un dossier à la racine de l’espace de travail
+- **Plus** ouvre un menu contenant :
+  - **Filtrer**, pour n’afficher que certains types de fichiers
+  - **Actualiser**, pour analyser à nouveau l’espace de travail
+  - **Replier**, pour replier tous les dossiers dépliés
+  - **Vider le presse-papiers**, pour annuler un copier ou un couper en attente (affiché uniquement lorsqu’un élément a été copié ou coupé)
+  - **Ouvrir le dossier**, pour ouvrir l’espace de travail dans le gestionnaire de fichiers de votre système
 
 Une fine barre de progression apparaît sous la barre d’outils pendant que l’arborescence se charge, s’actualise ou importe des fichiers.
 
@@ -46,7 +46,7 @@ La barre en bas du panneau comporte trois parties :
   </Accordion>
 
   <Accordion title="Menus contextuels" icon="bars">
-    - Faites un clic droit sur un fichier pour accéder à des actions comme **Open in Right Split**, **Rename** et **Copy**
+    - Faites un clic droit sur un fichier pour accéder à des actions comme **Ouvrir dans le volet de droite**, **Renommer** et **Copier**
     - Faites un clic droit sur un dossier pour y créer des éléments ou y coller
     - Faites un clic droit dans la zone vide sous la liste pour ouvrir le menu de la racine de l’espace de travail
   </Accordion>
@@ -56,12 +56,16 @@ La barre en bas du panneau comporte trois parties :
 
 Cliquez sur un fichier ou un dossier pour le sélectionner. L’élément sélectionné est mis en évidence.
 
+### Fichiers sans aperçu
+
+Lorsque vous ouvrez un fichier dont Zditor ne peut pas afficher d’aperçu, son onglet affiche le nom du fichier, son chemin et **Aperçu indisponible**. Dans un espace de travail local sous macOS, Windows ou Linux, l’onglet comporte aussi un bouton **Ouvrir avec l’app par défaut** et un bouton **Afficher dans le dossier**. Sous macOS, une application (`.app`) dispose à la place d’un bouton **Ouvrir l’application**, qui la lance.
+
 ### Renommer
 
 <AccordionGroup>
   <Accordion title="Comment renommer" icon="pen">
-    1. Faites un clic droit sur un fichier ou un dossier et choisissez **Rename**
-    2. Ou survolez l’élément, cliquez sur son bouton **…** et choisissez **Rename**
+    1. Faites un clic droit sur un fichier ou un dossier et choisissez **Renommer**
+    2. Ou survolez l’élément, cliquez sur son bouton **…** et choisissez **Renommer**
     3. Appuyez sur `Enter` pour valider ou sur `Esc` pour annuler. Cliquer ailleurs valide aussi le nouveau nom.
   </Accordion>
 </AccordionGroup>
@@ -76,7 +80,7 @@ Cliquez sur un fichier ou un dossier pour le sélectionner. L’élément sélec
 
 <AccordionGroup>
   <Accordion icon="plus" title="Méthode 1 : barre d’outils supérieure">
-    Cliquez sur **New File** ou **New Folder** dans la barre d’outils pour créer l’élément à la racine de l’espace de travail.
+    Cliquez sur **Nouveau fichier** ou **Nouveau dossier** dans la barre d’outils pour créer l’élément à la racine de l’espace de travail.
   </Accordion>
 
   <Accordion icon="folder-plus" title="Méthode 2 : boutons au survol">
@@ -87,7 +91,7 @@ Cliquez sur un fichier ou un dossier pour le sélectionner. L’élément sélec
   </Accordion>
 
   <Accordion icon="computer-mouse" title="Méthode 3 : menu du clic droit">
-    Faites un clic droit sur le dossier cible, ou dans la zone vide sous la liste pour la racine de l’espace de travail, et choisissez **New File** ou **New Folder**.
+    Faites un clic droit sur le dossier cible, ou dans la zone vide sous la liste pour la racine de l’espace de travail, et choisissez **Nouveau fichier** ou **Nouveau dossier**.
   </Accordion>
 </AccordionGroup>
 
@@ -97,12 +101,12 @@ Lorsque vous créez un fichier, Zditor affiche un champ pour le nom suivi d’un
 - Saisissez une extension de votre liste à la fin du nom, comme `notes.txt`, pour passer à celle-ci
 - Appuyez sur `→` à la fin du nom pour passer dans le champ de l’extension
 
-Vous pouvez changer l’extension par défaut et la liste des extensions dans **Settings → Personal → General → File types**.
+Vous pouvez changer l’extension par défaut et la liste des extensions dans **Réglages → Personnel → Général → Types de fichiers**.
 
 ### Supprimer des fichiers et des dossiers
 
 1. Faites un clic droit sur le fichier ou le dossier cible
-2. Choisissez **Delete**
+2. Choisissez **Supprimer**
 
 Si le fichier, ou un élément du dossier, est ouvert dans un onglet, Zditor vous demande d’abord s’il faut fermer ces onglets et supprimer. Sinon, l’élément est supprimé immédiatement.
 
@@ -114,18 +118,18 @@ Si le fichier, ou un élément du dossier, est ouvert dans un onglet, Zditor vou
 
 <AccordionGroup>
   <Accordion icon="copy" title="Copier">
-    1. Faites un clic droit sur un fichier ou un dossier et choisissez **Copy**
-    2. L’élément reçoit un contour jaune et une étiquette **Copy**
+    1. Faites un clic droit sur un fichier ou un dossier et choisissez **Copier**
+    2. L’élément reçoit un contour doré et une étiquette **Copier**
   </Accordion>
 
   <Accordion icon="scissors" title="Couper">
-    1. Faites un clic droit sur un fichier ou un dossier et choisissez **Cut**
-    2. L’élément reçoit un contour bleu canard et une étiquette **Cut**
+    1. Faites un clic droit sur un fichier ou un dossier et choisissez **Couper**
+    2. L’élément reçoit un contour bleu canard et une étiquette **Couper**
   </Accordion>
 
   <Accordion icon="paste" title="Coller">
     1. Faites un clic droit sur le dossier de destination, ou dans la zone vide sous la liste pour la racine de l’espace de travail
-    2. Choisissez **Paste**
+    2. Choisissez **Coller**
     3. L’élément est copié ou déplacé à cet emplacement
   </Accordion>
 </AccordionGroup>
@@ -138,22 +142,22 @@ Si le fichier, ou un élément du dossier, est ouvert dans un onglet, Zditor vou
 
 ### Filtres par type de fichier
 
-Ouvrez **More → Filter** dans la barre d’outils supérieure pour n’afficher que certains types de fichiers :
+Ouvrez **Plus → Filtrer** dans la barre d’outils supérieure pour n’afficher que certains types de fichiers :
 
 | Filtre | Affiche |
 | --- | --- |
-| **All** | Tous les fichiers et dossiers |
+| **Tout** | Tous les fichiers et dossiers |
 | **Markdown** | `.md`, `.mdx`, `.markdown` |
 | **Documents** | `.pdf`, `.doc`, `.docx`, `.txt`, `.csv`, `.xls`, `.xlsx`, `.ppt`, `.pptx` |
-| **Assets** | Les images, les vidéos et les fichiers audio |
+| **Médias** | Les images, les vidéos et les fichiers audio |
 | **Code** | Les fichiers source, web et de configuration, comme `.ts`, `.js`, `.py`, `.json`, `.yaml`, `.html` et `.css` |
 | **Excalidraw** | Les fichiers de canevas (`.excalidraw`) |
-| **Hidden** | Les fichiers et dossiers dont le nom commence par un point |
-| **Other** | Les fichiers qui n’entrent dans aucune des catégories ci-dessus |
+| **Masqués** | Les fichiers et dossiers dont le nom commence par un point |
+| **Autres** | Les fichiers qui n’entrent dans aucune des catégories ci-dessus |
 
-Vous pouvez activer plusieurs filtres à la fois. Choisir **All** désactive les autres. Lorsqu’un filtre est actif, l’élément **Filter** indique combien de types sont sélectionnés, et le bouton **More** affiche un point.
+Vous pouvez activer plusieurs filtres à la fois. Choisir **Tout** désactive les autres. Lorsqu’un filtre est actif, l’élément **Filtrer** indique combien de types sont sélectionnés, et le bouton **Plus** affiche un point.
 
-Les dossiers restent toujours dans la liste pour que vous puissiez atteindre les fichiers correspondants qu’ils contiennent. Les éléments dont le nom commence par un point sont masqués dès qu’un filtre est actif, sauf si **Hidden** fait partie des filtres sélectionnés.
+Les dossiers restent toujours dans la liste pour que vous puissiez atteindre les fichiers correspondants qu’ils contiennent. Les éléments dont le nom commence par un point sont masqués dès qu’un filtre est actif, sauf si **Masqués** fait partie des filtres sélectionnés.
 
 ### Options de tri
 
@@ -161,17 +165,17 @@ Cliquez sur le bouton **⋮** de la barre inférieure. Les boutons de tri se tro
 
 #### Mode de tri
 
-- **Sort alphabetically** trie par nom
-- **Sort by creation time** trie selon la date de création de chaque fichier
-- **Sort by modification time** trie selon la date de dernière modification de chaque fichier
+- **Trier par ordre alphabétique** trie par nom
+- **Trier par date de création** trie selon la date de création de chaque fichier
+- **Trier par date de modification** trie selon la date de dernière modification de chaque fichier
 
 #### Sens du tri
 
-- Le bouton fléché bascule entre **Sort ascending** et **Sort descending**
+- Le bouton fléché bascule entre **Ordre croissant** et **Ordre décroissant**
 
 #### Regroupement des dossiers
 
-- **Group by folder** place les dossiers au-dessus des fichiers
+- **Regrouper par dossier** place les dossiers au-dessus des fichiers
 
 Par défaut, l’arborescence est triée par ordre alphabétique croissant, avec les dossiers regroupés en premier. Les éléments dont le nom commence par un point sont listés avant les autres.
 
@@ -207,61 +211,61 @@ Les fichiers et les dossiers disposent de menus contextuels complets. Vous pouve
 
 | Élément | Effet |
 | --- | --- |
-| **Open** | Ouvre le fichier dans le volet de gauche |
-| **Open in Right Split** | Ouvre le fichier dans le volet de droite |
-| **Rename** | Renomme le fichier |
-| **Copy** | Copie le fichier dans le presse-papiers |
-| **Cut** | Coupe le fichier dans le presse-papiers |
-| **Paste** | Indisponible sur les fichiers ; collez plutôt dans un dossier ou à la racine de l’espace de travail |
-| **Open in Folder** | Affiche le fichier dans le gestionnaire de fichiers de votre système |
-| **Copy File Path** | Copie le chemin complet du fichier dans le presse-papiers |
-| **Save As** | Enregistre une copie du fichier à l’emplacement de votre choix sur cet ordinateur |
-| **Delete** | Supprime le fichier |
+| **Ouvrir** | Ouvre le fichier dans le volet de gauche |
+| **Ouvrir dans le volet de droite** | Ouvre le fichier dans le volet de droite |
+| **Renommer** | Renomme le fichier |
+| **Copier** | Copie le fichier dans le presse-papiers |
+| **Couper** | Coupe le fichier dans le presse-papiers |
+| **Coller** | Indisponible sur les fichiers ; collez plutôt dans un dossier ou à la racine de l’espace de travail |
+| **Afficher dans le dossier** | Affiche le fichier dans le gestionnaire de fichiers de votre système |
+| **Copier le chemin du fichier** | Copie le chemin complet du fichier dans le presse-papiers |
+| **Enregistrer sous** | Enregistre une copie du fichier à l’emplacement de votre choix sur cet ordinateur |
+| **Supprimer** | Supprime le fichier |
 
 ### Menu contextuel d’un dossier
 
-Les menus des dossiers proposent **Rename**, **Copy**, **Cut**, **Paste**, **Open in Folder**, **Copy File Path** et **Delete**, ainsi que :
+Les menus des dossiers proposent **Renommer**, **Copier**, **Couper**, **Coller**, **Afficher dans le dossier**, **Copier le chemin du fichier** et **Supprimer**, ainsi que :
 
 | Élément | Effet |
 | --- | --- |
-| **New File** | Crée un fichier dans ce dossier |
-| **New Folder** | Crée un sous-dossier |
+| **Nouveau fichier** | Crée un fichier dans ce dossier |
+| **Nouveau dossier** | Crée un sous-dossier |
 
 ### Menu contextuel de la racine
 
 Faites un clic droit dans la zone vide de l’arborescence pour ouvrir le menu de la racine de l’espace de travail :
 
-- **New File** et **New Folder** pour créer des éléments à la racine
-- **Paste** pour coller à la racine l’élément copié ou coupé
-- **Refresh** pour analyser à nouveau l’espace de travail
-- **Collapse All** pour replier les dossiers dépliés
-- **Open in Folder** pour ouvrir l’espace de travail dans le gestionnaire de fichiers de votre système
-- **Copy File Path** pour copier le chemin de l’espace de travail
+- **Nouveau fichier** et **Nouveau dossier** pour créer des éléments à la racine
+- **Coller** pour coller à la racine l’élément copié ou coupé
+- **Actualiser** pour analyser à nouveau l’espace de travail
+- **Tout replier** pour replier les dossiers dépliés
+- **Afficher dans le dossier** pour ouvrir l’espace de travail dans le gestionnaire de fichiers de votre système
+- **Copier le chemin du fichier** pour copier le chemin de l’espace de travail
 
 ## Gestion des espaces de travail
 
-Un espace de travail est le dossier dont l’arborescence affiche les fichiers. Dans un onglet vide, vous pouvez aussi choisir **Open Workspace** pour ouvrir un dossier existant, ou **New Workspace** pour créer un dossier vide et l’ouvrir.
+Un espace de travail est le dossier dont l’arborescence affiche les fichiers. Dans un onglet Agent sur ordinateur, le menu **Créer** (le bouton **+** en haut de l’onglet) propose aussi **Ouvrir un espace de travail**, pour ouvrir un dossier existant, et **Nouvel espace de travail**, pour créer un dossier vide et l’ouvrir.
 
 ### Changer d’espace de travail
 
 1. Cliquez sur le nom de l’espace de travail en haut de l’arborescence
-2. Choisissez un espace de travail dans le menu, ou choisissez **Open Directory** pour sélectionner un dossier dans le sélecteur de dossiers du système
+2. Choisissez un espace de travail dans le menu, ou choisissez **Ouvrir un dossier** pour sélectionner un dossier dans le sélecteur de dossiers du système
 3. Zditor charge le nouvel espace de travail
 
-Si des onglets Agent sont ouverts, Zditor vous demande de confirmer le changement, car leurs connexions à l’espace de travail actuel se ferment. Vos onglets et l’historique des sessions sont conservés et se reconnectent lorsque vous revenez à cet espace de travail.
+Si des onglets Agent sont ouverts, Zditor vous demande de confirmer le changement, car leurs connexions à l’espace de travail actuel se ferment et les tâches de l’agent en cours sont interrompues. Vos onglets et l’historique des sessions sont conservés et se reconnectent lorsque vous revenez à cet espace de travail.
 
 <Tip>
-  Chaque espace de travail peut avoir sa propre fenêtre. Choisissez **Open Folder in New Window…**, ou cliquez sur un espace de travail dans le menu en maintenant `Cmd` (`Ctrl` sous Windows et Linux), pour l’ouvrir dans une nouvelle fenêtre. Si un espace de travail est déjà ouvert dans une autre fenêtre, le choisir amène cette fenêtre au premier plan.
+  Sur ordinateur, chaque espace de travail peut avoir sa propre fenêtre. Lorsqu’un espace de travail est ouvert, le menu des espaces de travail propose aussi **Ouvrir le dossier dans une nouvelle fenêtre…**, qui ouvre le dossier choisi dans une nouvelle fenêtre. Si vous choisissez un espace de travail déjà ouvert dans une autre fenêtre, Zditor vous l’indique et propose **Aller à la fenêtre**.
 </Tip>
 
 ### Espaces de travail distants
 
-Les espaces de travail ne sont pas forcément sur cet ordinateur. Ajoutez une connexion dans **Settings → Integrations → Connections** :
+Les espaces de travail ne sont pas forcément sur cet ordinateur. Ajoutez une connexion dans **Réglages → Intégrations → Connexions** :
 
 - Les stockages **S3**, les serveurs **WebDAV** et les dossiers situés sur des hôtes **SSH** apparaissent dans leurs propres groupes, dans le menu des espaces de travail et dans le panneau **⋮**.
-- Une connexion **Git** conserve un clone local du dépôt et l’ouvre comme n’importe quel autre dossier.
+- Une connexion **Git** conserve un clone local du dépôt et l’ouvre comme n’importe quel autre dossier. C’est aussi le cas d’un dépôt que vous clonez depuis un compte **GitHub** avec **Cloner et ouvrir**.
 
-Dans les espaces de travail S3, WebDAV et SSH, **Open in Folder** n’est pas disponible, et l’arborescence ne s’actualise pas d’elle-même lorsque des fichiers changent sur le serveur. Utilisez **Refresh** pour voir les derniers fichiers.
+Dans les espaces de travail S3, WebDAV et SSH, **Afficher dans le dossier** n’est pas disponible, et l’arborescence ne s’actualise pas d’elle-même lorsque des fichiers changent sur le serveur. Utilisez **Actualiser** pour voir les derniers fichiers.
 
 ### Dossiers récents
 
@@ -277,7 +281,7 @@ Le menu des espaces de travail liste vos dossiers locaux récents. Le panneau **
   </Accordion>
 </AccordionGroup>
 
-La liste conserve jusqu’à cinq dossiers, et les dossiers épinglés y restent toujours. Au démarrage, Zditor rouvre le dernier espace de travail utilisé ; pour démarrer sans espace de travail, désactivez **Reopen previous workspace** dans **Settings → Personal → General**.
+La liste conserve jusqu’à cinq dossiers, et les dossiers épinglés y restent toujours. Au démarrage, Zditor rouvre le dernier espace de travail utilisé ; pour démarrer sans espace de travail, désactivez **Rouvrir le dernier espace de travail** dans **Réglages → Personnel → Général**.
 
 ### Actualisation automatique
 
@@ -290,7 +294,7 @@ Dans un espace de travail local, l’arborescence surveille la racine de l’esp
 
 <CardGroup cols={2}>
   <Card title="Côte à côte" icon="bolt">
-    Utilisez **Open in Right Split** pour lire un fichier pendant que vous en modifiez un autre.
+    Utilisez **Ouvrir dans le volet de droite** pour lire un fichier pendant que vous en modifiez un autre.
   </Card>
 
   <Card title="Déplacer par couper-coller" icon="layer-group">
@@ -298,7 +302,7 @@ Dans un espace de travail local, l’arborescence surveille la racine de l’esp
   </Card>
 
   <Card title="Copier des chemins" icon="clipboard">
-    Utilisez **Copy File Path** lorsque vous devez partager un chemin de fichier ou y faire référence ailleurs.
+    Utilisez **Copier le chemin du fichier** lorsque vous devez partager un chemin de fichier ou y faire référence ailleurs.
   </Card>
 </CardGroup>
 
@@ -306,7 +310,7 @@ Dans un espace de travail local, l’arborescence surveille la racine de l’esp
 
 <AccordionGroup>
   <Accordion title="Pourquoi certains fichiers manquent-ils dans l’arborescence ?" icon="question">
-    Vérifiez si un filtre par type de fichier est actif : le bouton **More** affiche alors un point. Remettez **More → Filter** sur **All**. Tant qu’un autre filtre est actif, les fichiers et dossiers dont le nom commence par un point restent masqués, sauf si vous sélectionnez aussi **Hidden**.
+    Vérifiez si un filtre par type de fichier est actif : le bouton **Plus** affiche alors un point. Remettez **Plus → Filtrer** sur **Tout**. Tant qu’un autre filtre est actif, les fichiers et dossiers dont le nom commence par un point restent masqués, sauf si vous sélectionnez aussi **Masqués**.
   </Accordion>
 
   <Accordion title="Pourquoi le glisser-déposer ne fonctionne-t-il pas ?" icon="question">
@@ -314,14 +318,14 @@ Dans un espace de travail local, l’arborescence surveille la racine de l’esp
   </Accordion>
 
   <Accordion title="Comment retrouver rapidement les fichiers modifiés récemment ?" icon="question">
-    Dans le panneau **⋮**, choisissez **Sort by modification time** et réglez le sens du tri sur décroissant.
+    Dans le panneau **⋮**, choisissez **Trier par date de modification** et réglez le sens du tri sur décroissant.
   </Accordion>
 
   <Accordion title="Puis-je ouvrir plusieurs fichiers à la fois ?" icon="question">
-    Oui. Chaque fichier s’ouvre dans son propre onglet lorsque vous cliquez dessus. Utilisez **Open in Right Split** pour afficher deux fichiers côte à côte.
+    Oui. Chaque fichier s’ouvre dans son propre onglet lorsque vous cliquez dessus. Utilisez **Ouvrir dans le volet de droite** pour afficher deux fichiers côte à côte. Lorsque vous revenez à un onglet Markdown ou de code, sa position de défilement, sa sélection, son historique d’annulation et ses modifications non enregistrées sont tels que vous les avez laissés.
   </Accordion>
 
-  <Accordion title="Pourquoi Open in Folder est-il indisponible ?" icon="question">
+  <Accordion title="Pourquoi « Afficher dans le dossier » est-il indisponible ?" icon="question">
     Les espaces de travail S3, WebDAV et SSH ne sont pas sur cet ordinateur : il n’y a donc pas de dossier local à afficher dans le gestionnaire de fichiers de votre système.
   </Accordion>
 </AccordionGroup>

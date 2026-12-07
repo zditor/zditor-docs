@@ -14,7 +14,7 @@ Zditor ha un visualizzatore PDF integrato per leggere e annotare. Puoi disegnare
 
 <CardGroup cols={2}>
   <Card title="Strumenti di annotazione" icon="pen">
-    Penna, evidenziatore, gomma, linea, rettangolo, lazo, laser ed evidenziazione di area, ciascuno con una scorciatoia di una lettera.
+    Penna, evidenziatore, gomma, linea, rettangolo, laccio, laser ed evidenziazione di area, ciascuno con una scorciatoia di una lettera.
   </Card>
 
   <Card title="Evidenziazioni di area" icon="vector-square">
@@ -34,7 +34,7 @@ Zditor ha un visualizzatore PDF integrato per leggere e annotare. Puoi disegnare
   </Card>
 
   <Card title="Supporto dell’agente" icon="robot">
-    Il Native Agent integrato può leggere, cercare e annotare i PDF del tuo spazio di lavoro.
+    L’agente integrato può leggere, cercare e annotare i PDF del tuo spazio di lavoro.
   </Card>
 </CardGroup>
 
@@ -65,36 +65,36 @@ Nell’app desktop, il visualizzatore PDF ha quattro aree.
 
 La barra del titolo sopra il PDF contiene:
 
-- **Undo** e **Redo** a sinistra
-- **Print**, **Search**, **Bookmarks**, **Layers** e **Clear Page** a destra
+- **Annulla** e **Ripristina** a sinistra
+- **Stampa**, **Cerca**, **Segnalibri**, **Livelli** e **Cancella annotazioni della pagina** a destra
 
-Quando la scheda è stretta, **Bookmarks**, **Layers** e **Clear Page** passano in un menu **More**. Durante la ricerca, il campo di ricerca prende il posto di questi pulsanti.
+Quando la scheda è stretta, **Segnalibri**, **Livelli** e **Cancella annotazioni della pagina** passano in un menu **Altro**. Durante la ricerca, il campo di ricerca prende il posto di questi pulsanti.
 
 ### Barra degli strumenti di annotazione
 
 Una barra degli strumenti arrotondata fluttua sopra la parte alta delle pagine. Da sinistra a destra contiene:
 
-- **Keep tool active** (mantieni attivo lo strumento)
+- **Mantieni strumento attivo**
 - Gli strumenti di annotazione
 - Sei colori
-- Il cursore **Width** (spessore)
-- **Stroke Parameters** (parametri del tratto)
+- Il cursore **Spessore**
+- **Parametri del tratto**
 
-Quando la scheda è troppo stretta per contenere tutto, il cursore dello spessore e poi i colori passano nel pulsante dei parametri del tratto, che allora mostra il colore attuale e si chiama **Brush settings**. Se ancora non basta, gli strumenti passano in un menu **More**, a partire da quelli usati meno spesso come **Laser** e **Line**. Il menu mostra la lettera della scorciatoia di ogni strumento.
+Quando la scheda è troppo stretta per contenere tutto, il cursore dello spessore e poi i colori passano nel pulsante dei parametri del tratto, che allora mostra il colore attuale e si chiama **Impostazioni del pennello**. Se ancora non basta, gli strumenti passano in un menu **Altro**, a partire da quelli usati meno spesso come **Laser** e **Linea**. Il menu mostra la lettera della scorciatoia di ogni strumento.
 
 ### Controlli di zoom e pagina
 
-Nell’angolo in basso a sinistra si trovano **Zoom Out**, la percentuale di zoom, **Zoom In** e il numero della pagina corrente.
+Nell’angolo in basso a sinistra si trovano **Riduci**, la percentuale di zoom, **Ingrandisci** e il numero della pagina corrente.
 
 ### Barra laterale sinistra
 
-**Bookmarks**, **Layers** e **Search** aprono una barra laterale a sinistra delle pagine, che mostra uno di questi contenuti:
+**Segnalibri**, **Livelli** e **Cerca** aprono una barra laterale a sinistra delle pagine, che mostra uno di questi contenuti:
 
 - I segnalibri del PDF
 - I livelli, con l’elenco delle evidenziazioni di area
 - I risultati della ricerca
 
-Fai di nuovo clic su **Bookmarks** o **Layers** per chiuderla.
+Fai di nuovo clic su **Segnalibri** o **Livelli** per chiuderla.
 
 ## Strumenti di annotazione
 
@@ -102,9 +102,9 @@ Scegli uno strumento nella barra degli strumenti di annotazione, oppure premi la
 
 ### Selezione
 
-Scorciatoia: `V`. Lo strumento Select seleziona e sposta le annotazioni invece di disegnare. Un PDF si apre con questo strumento attivo.
+Scorciatoia: `V`. Lo strumento Selezione seleziona e sposta le annotazioni invece di disegnare. Un PDF si apre con questo strumento attivo.
 
-Con lo strumento Select puoi:
+Con lo strumento Selezione puoi:
 
 - Fare clic su un tratto per selezionarlo, e fare clic sui tratti tenendo premuto `Shift` per aggiungerli alla selezione o toglierli
 - Trascinare un tratto selezionato, o un punto qualsiasi all’interno di una selezione, per spostarlo
@@ -114,19 +114,19 @@ Un clic in uno spazio vuoto annulla la selezione.
 
 ### Penna
 
-Scorciatoia: `P`. La penna serve per disegnare a mano libera: note scritte a mano, cerchi, frecce e tracciati di ogni tipo. Scegli uno dei sei colori e regola **Width**.
+Scorciatoia: `P`. La penna serve per disegnare a mano libera: note scritte a mano, cerchi, frecce e tracciati di ogni tipo. Scegli uno dei sei colori e regola **Spessore**.
 
-**Stroke Parameters** definisce la forma di ogni tratto:
+**Parametri del tratto** definisce la forma di ogni tratto:
 
-- **Pressure sensitivity**: varia lo spessore in base alla pressione della penna. Non ha effetto con il mouse.
-- **Smoothing**: ammorbidisce il contorno di ogni tratto
-- **Stabilization**: fa seguire la linea alla penna con un leggero ritardo, così i tratti veloci risultano più stabili
-- **Taper Start** e **Taper End**: assottigliano il tratto fino a una punta all’inizio o alla fine
-- **Cap Start** e **Cap End**: arrotondano l’inizio o la fine di un tratto non assottigliato
-- **Reset**: ripristina i parametri del tratto predefiniti
+- **Sensibilità alla pressione**: varia lo spessore in base alla pressione della penna. Non ha effetto con il mouse.
+- **Smussatura**: ammorbidisce il contorno di ogni tratto
+- **Stabilizzazione**: fa seguire la linea alla penna con un leggero ritardo, così i tratti veloci risultano più stabili
+- **Assottigliamento iniziale** e **Assottigliamento finale**: assottigliano il tratto fino a una punta all’inizio o alla fine
+- **Estremità iniziale** ed **Estremità finale**: arrotondano l’inizio o la fine di un tratto non assottigliato
+- **Reimposta**: ripristina i parametri del tratto predefiniti
 
 <Tip>
-  Spessore e parametri del tratto si applicano ai nuovi tratti; quelli esistenti mantengono le impostazioni con cui sono stati disegnati. Zditor ricorda le tue scelte come impostazioni di disegno predefinite, che puoi impostare anche in **Settings → Editor → PDF Editor**.
+  Spessore e parametri del tratto si applicano ai nuovi tratti; quelli esistenti mantengono le impostazioni con cui sono stati disegnati. Zditor ricorda le tue scelte come impostazioni di disegno predefinite, che puoi impostare anche in **Impostazioni → Editor → Editor PDF**.
 </Tip>
 
 ### Evidenziatore
@@ -142,7 +142,7 @@ Scorciatoia: `M`. Anche l’evidenziatore funziona a mano libera, ma si comporta
 Scorciatoia: `E`. Trascina la gomma sui tratti che vuoi rimuovere.
 
 - Rimuove per intero ogni tratto che tocca lungo il suo percorso, comprese linee e rettangoli
-- La sua dimensione segue l’impostazione **Width**
+- La sua dimensione segue l’impostazione **Spessore**
 - I tratti scompaiono mentre trascini e la modifica viene salvata quando rilasci
 - Agisce sui tratti di tutti i livelli visibili
 
@@ -154,17 +154,17 @@ Scorciatoia: `E`. Trascina la gomma sui tratti che vuoi rimuovere.
 
 Per annotazioni più strutturate, usa:
 
-- **Line** (`L`) per tracciare un segmento dritto dal punto in cui premi a quello in cui rilasci
-- **Rectangle** (`R`) per tracciare il contorno di un riquadro tra due angoli opposti
+- **Linea** (`L`) per tracciare un segmento dritto dal punto in cui premi a quello in cui rilasci
+- **Rettangolo** (`R`) per tracciare il contorno di un riquadro tra due angoli opposti
 
-Dopo averne disegnato uno, Zditor torna a **Select** con la nuova forma selezionata, così puoi spostarla subito. Per disegnarne diversi di fila, attiva **Keep tool active**.
+Dopo averne disegnato uno, Zditor torna a **Selezione** con la nuova forma selezionata, così puoi spostarla subito. Per disegnarne diversi di fila, attiva **Mantieni strumento attivo**.
 
-### Lazo
+### Laccio
 
 Scorciatoia: `S`. Traccia un anello attorno ai tratti per selezionarli. Viene selezionato ogni tratto con almeno un punto all’interno dell’anello. Puoi poi usare la barra degli strumenti di selezione o trascinare la selezione, come descritto in [Selezione e operazioni di gruppo](#selezione-e-operazioni-di-gruppo).
 
 <Tip>
-  Il lazo seleziona solo i tratti, non le evidenziazioni di area né il testo del PDF.
+  Il laccio seleziona solo i tratti, non le evidenziazioni di area né il testo del PDF.
 </Tip>
 
 ### Laser
@@ -175,35 +175,35 @@ Scorciatoia: `K`. Il laser è un puntatore temporaneo per presentazioni, lezioni
 - Nei dati delle annotazioni non viene salvato nulla
 - Passando a un altro strumento, la scia scompare subito
 
-### Spostamento
+### Mano
 
 Scorciatoia: `H`. Trascina per scorrere le pagine in qualsiasi direzione invece di annotare. È particolarmente utile dopo aver ingrandito.
 
 ### Mantenere attivo lo strumento
 
-Scorciatoia: `Q`. Dopo che hai disegnato una linea, un rettangolo o un’evidenziazione di area, Zditor normalmente torna a **Select**. Con **Keep tool active** attivo, lo strumento resta selezionato. Penna, evidenziatore, gomma, lazo, laser e spostamento restano sempre attivi.
+Scorciatoia: `Q`. Dopo che hai disegnato una linea, un rettangolo o un’evidenziazione di area, Zditor normalmente torna a **Selezione**. Se attivi **Mantieni strumento attivo**, lo strumento resta selezionato. Penna, evidenziatore, gomma, laccio, laser e mano restano sempre attivi.
 
 ### Scorciatoie da tastiera
 
 | Tasto | Azione |
 | --- | --- |
 | `V` | Selezione |
-| `H` | Spostamento |
+| `H` | Mano |
 | `P` | Penna |
 | `M` | Evidenziatore |
 | `A` | Evidenziazione di area |
 | `E` | Gomma |
 | `L` | Linea |
 | `R` | Rettangolo |
-| `S` | Lazo |
+| `S` | Laccio |
 | `K` | Laser |
-| `Q` | Attiva o disattiva **Keep tool active** |
+| `Q` | Attiva o disattiva **Mantieni strumento attivo** |
 | `Cmd/Ctrl + Z` | Annulla |
 | `Shift + Cmd/Ctrl + Z` | Ripeti (su Windows e Linux funziona anche `Ctrl + Y`) |
 | `Delete` o `Backspace` | Elimina i tratti selezionati |
 | `Cmd/Ctrl + F` | Cerca nel PDF |
 
-Le lettere degli strumenti e i tasti per annullare e ripetere funzionano dopo che hai fatto clic nel visualizzatore PDF, e mai mentre stai scrivendo in un campo.
+Le lettere degli strumenti e i tasti per annullare e ripetere funzionano dopo che hai fatto clic nel visualizzatore PDF, e mai mentre stai scrivendo in un campo. Tutte queste scorciatoie agiscono solo sul PDF della scheda attiva.
 
 ## Evidenziazioni di area
 
@@ -212,8 +212,8 @@ Le evidenziazioni di area sono il tipo di annotazione più strutturato del visua
 ### Creare un’evidenziazione di area
 
 <Steps>
-  <Step title="Passa allo strumento Area Highlight">
-    Scegli **Area Highlight** nella barra degli strumenti di annotazione, oppure premi `A`.
+  <Step title="Passa allo strumento Evidenziazione di area">
+    Scegli **Evidenziazione di area** nella barra degli strumenti di annotazione, oppure premi `A`.
   </Step>
 
   <Step title="Trascina un rettangolo sul PDF">
@@ -225,32 +225,32 @@ Le evidenziazioni di area sono il tipo di annotazione più strutturato del visua
   </Step>
 
   <Step title="Conferma">
-    Fai clic su **Confirm** o premi `Cmd/Ctrl + Enter` per salvare l’evidenziazione nel livello attivo. **Cancel** o `Esc` la annullano.
+    Fai clic su **Conferma** o premi `Cmd/Ctrl + Enter` per salvare l’evidenziazione nel livello attivo. **Annulla** o `Esc` la annullano.
   </Step>
 </Steps>
 
-Dopo la conferma, Zditor torna a **Select** con la nuova evidenziazione selezionata, a meno che **Keep tool active** non sia attivo. Un’evidenziazione con un commento mostra un piccolo punto nell’angolo in alto a destra.
+Dopo la conferma, Zditor torna a **Selezione** con la nuova evidenziazione selezionata, a meno che tu non abbia attivato **Mantieni strumento attivo**. Un’evidenziazione con un commento mostra un piccolo punto nell’angolo in alto a destra.
 
 ### Modificare un’evidenziazione di area
 
-#### Con lo strumento Select
+#### Con lo strumento Selezione
 
-Fai clic su un’evidenziazione per mostrarne la card, con titolo e commento. Fai clic su **Edit Annotation** (la matita) o sul testo della card per aprire l’editor, oppure su **Delete Annotation** (il cestino) per eliminare l’evidenziazione. Si apre anche la barra laterale dei livelli, con l’evidenziazione segnalata nell’elenco delle annotazioni.
+Fai clic su un’evidenziazione per mostrarne la card, con titolo e commento. Fai clic su **Modifica annotazione** (la matita) o sul testo della card per aprire l’editor, oppure su **Elimina annotazione** (il cestino) per eliminare l’evidenziazione. Si apre anche la barra laterale dei livelli, con l’evidenziazione segnalata nell’elenco delle annotazioni.
 
-#### Con lo strumento Area Highlight
+#### Con lo strumento Evidenziazione di area
 
 Fai clic su un’evidenziazione esistente per aprirne direttamente l’editor.
 
 #### Nell’editor
 
 - Un nuovo colore si applica subito
-- Dopo aver cambiato titolo o commento, fai clic su **Save** o premi `Cmd/Ctrl + Enter`
-- **Close** o `Esc` chiudono l’editor senza salvare titolo e commento
+- Dopo aver cambiato titolo o commento, fai clic su **Salva** o premi `Cmd/Ctrl + Enter`
+- **Chiudi** o `Esc` chiudono l’editor senza salvare titolo e commento
 - Il cestino elimina l’evidenziazione
 
 ### Spostare e ridimensionare un’evidenziazione di area
 
-Con lo strumento Select, trascina un’evidenziazione per spostarla. Un’evidenziazione selezionata mostra una maniglia a ogni angolo; trascinane una per ridimensionarla.
+Con lo strumento Selezione, trascina un’evidenziazione per spostarla. Un’evidenziazione selezionata mostra una maniglia a ogni angolo; trascinane una per ridimensionarla.
 
 Mentre l’editor è aperto, attorno al riquadro compaiono otto maniglie:
 
@@ -264,18 +264,18 @@ Così puoi ridimensionare con precisione invece di eliminare e ridisegnare.
 
 Puoi rimuovere un’evidenziazione:
 
-- Facendo clic su **Delete Annotation** nella sua card
+- Facendo clic su **Elimina annotazione** nella sua card
 - Facendo clic sul cestino nel suo editor
-- Facendo clic su **Delete Annotation** accanto a essa nell’elenco delle annotazioni della barra laterale dei livelli
-- Facendo clic su di essa con il pulsante destro mentre è attivo lo strumento Area Highlight
+- Facendo clic su **Elimina annotazione** accanto a essa nell’elenco delle annotazioni della barra laterale dei livelli
+- Facendo clic su di essa con il pulsante destro mentre è attivo lo strumento Evidenziazione di area
 
 Un’evidenziazione eliminata si può recuperare annullando l’operazione.
 
 ### Miniature delle evidenziazioni
 
-Quando salvi un’evidenziazione di area, Zditor cattura un’immagine della zona e la salva nella posizione scelta in **Settings → Editor → PDF Editor → Highlight thumbnails**. La stessa scelta è disponibile in **Settings → Integrations → Image hosting & uploads**. La posizione può essere una cartella locale oppure uno spazio di archiviazione compatibile con S3, WebDAV o GitHub che hai configurato.
+Quando salvi un’evidenziazione di area, Zditor cattura un’immagine della zona e la salva nella posizione scelta in **Impostazioni → Editor → Editor PDF → Miniature delle evidenziazioni**. La stessa scelta è disponibile in **Impostazioni → Integrazioni → Hosting e caricamento immagini**. La posizione può essere una cartella locale oppure uno spazio di archiviazione compatibile con S3, WebDAV o GitHub che hai configurato.
 
-Se a un’evidenziazione manca la miniatura, passa il puntatore su di essa nell’elenco delle annotazioni della barra laterale dei livelli e fai clic su **Regenerate missing thumbnails**.
+Se a un’evidenziazione manca la miniatura, passa il puntatore su di essa nell’elenco delle annotazioni della barra laterale dei livelli e fai clic su **Rigenera le miniature mancanti**.
 
 ## Citare card PDF nel Markdown
 
@@ -285,6 +285,8 @@ Quando digiti `@` in un documento Markdown, Zditor apre un elenco di riferimenti
 
 - I file Markdown del tuo spazio di lavoro
 - I PDF che hai annotato
+
+Ogni file dell’elenco mostra la cartella in cui si trova, e l’elenco cerca i file nuovi e rinominati ogni volta che si apre.
 
 Quando scegli un PDF con evidenziazioni di area, Zditor apre un menu di secondo livello con due tipi di voci:
 
@@ -323,13 +325,13 @@ Una card PDF mostra il titolo dell’evidenziazione, se ce l’ha, e il nome del
 
 Fai clic su una card PDF per selezionarla e aprirne la barra degli strumenti, che collega la tua scrittura al PDF originale:
 
-- **ASK AI**: apre la card nell’agente, insieme a pagina, titolo e commento dell’evidenziazione
+- **Chiedi all’IA**: apre la card nell’agente, insieme a pagina, titolo e commento dell’evidenziazione
 - **Il nome del file PDF**: apre il PDF, scorre fino all’evidenziazione e la seleziona
-- **Open with Default App**, **Open Containing Folder** e **Copy File Path**: agiscono sul file PDF (app desktop)
+- **Apri con l’app di default**, **Apri cartella superiore** e **Copia percorso del file**: agiscono sul file PDF (app desktop)
 - Il numero di pagina dell’evidenziazione
-- **Edit Title**: cambia il titolo che questa card mostra nella nota
-- **Refresh**: ricarica dettagli e miniatura dell’evidenziazione
-- **More Options**: mostra pagina, titolo, commento e miniatura dell’evidenziazione. Fai clic sulla miniatura per vederla a grandezza piena.
+- **Modifica titolo**: cambia il titolo che questa card mostra nella nota
+- **Aggiorna**: ricarica dettagli e miniatura dell’evidenziazione
+- **Altre opzioni**: mostra pagina, titolo, commento e miniatura dell’evidenziazione. Fai clic sulla miniatura per vederla a grandezza piena.
 
 Una card PDF, quindi, non è solo un riferimento statico: puoi scrivere a partire dalla nota di sintesi in Markdown e tornare al PDF di origine ogni volta che devi verificare il contesto originale.
 
@@ -345,23 +347,36 @@ Questo schema è utile quando:
 
 ## Gestione dei livelli
 
-I livelli sono uno degli strumenti principali per organizzare le annotazioni PDF. Fai clic su **Layers** nella barra del titolo per aprirli nella barra laterale. Ogni PDF parte con un **Default Layer**.
+I livelli sono uno degli strumenti principali per organizzare le annotazioni PDF. Fai clic su **Livelli** nella barra del titolo per aprirli nella barra laterale. Ogni PDF parte con un **Livello di default**, mostrato nella lingua dell’app finché non lo rinomini.
+
+### L’elenco dei livelli
+
+Ogni livello ha una riga, che mostra:
+
+- Un segno di spunta, se è il livello attivo
+- Il nome del livello
+- Alla fine della riga, quanti elementi sono disegnati nel livello, contando tratti ed evidenziazioni di area. Un livello nascosto mostra lì invece un occhio barrato, e il suo nome appare attenuato.
+
+Quando passi il puntatore su una riga, o la raggiungi con la tastiera, il conteggio lascia il posto ai pulsanti della riga: **Elimina livello** (il cestino), **Rinomina livello** (la matita) e **Nascondi livello** o **Mostra livello** (l’occhio). **Elimina livello** compare un attimo dopo il puntatore, così un clic veloce su una riga sceglie soltanto il livello.
+
+L’elenco dei livelli scorre in modo indipendente. Quando il PDF ha evidenziazioni di area, occupa al massimo metà della barra laterale, lasciando spazio all’elenco **Annotazioni** sottostante.
 
 ### Azioni disponibili sui livelli
 
 Nella barra laterale dei livelli puoi:
 
-- Fare clic su **Add Layer** (il segno più) per creare un livello, che diventa il livello attivo
+- Fare clic su **Aggiungi livello** (il segno più) per creare un livello, che diventa il livello attivo
 - Fare clic su un livello per renderlo attivo. Un clic su un livello nascosto lo rende anche di nuovo visibile.
-- Fare doppio clic sul nome di un livello per rinominarlo. `Enter` conferma ed `Esc` annulla.
-- Passare il puntatore su un livello e fare clic sull’occhio per nasconderlo o mostrarlo
-- Passare il puntatore su un livello e fare clic sul cestino per eliminarlo. L’ultimo livello rimasto non si può eliminare.
+- Rinominare un livello facendo doppio clic sul suo nome, facendo clic su **Rinomina livello** o premendo `F2` su un nome selezionato. `Enter` conferma, `Esc` annulla e un clic altrove mantiene il nuovo nome.
+- Spostarti tra i nomi dei livelli con `↑` e `↓`
+- Fare clic sull’occhio per nascondere o mostrare un livello
+- Fare clic su **Elimina livello** per eliminare un livello. L’ultimo livello rimasto non si può eliminare, quindi la sua riga non ha il pulsante di eliminazione.
 
 <Warning>
   Eliminando un livello si eliminano anche i tratti e le evidenziazioni di area salvati in quel livello. Finché il PDF è aperto, puoi recuperarli annullando l’operazione.
 </Warning>
 
-Sotto i livelli, l’elenco **Annotations** mostra ogni evidenziazione di area con pagina, livello, titolo e commento. Fai clic su una voce per passare alla sua pagina.
+Sotto i livelli, l’elenco **Annotazioni** mostra ogni evidenziazione di area con pagina, livello, titolo e commento. Fai clic su una voce per passare alla sua pagina. Passa il puntatore su un’evidenziazione per mostrare **Rigenera le miniature mancanti** (solo quando le manca la miniatura) ed **Elimina annotazione**.
 
 ### Che cosa significa livello attivo
 
@@ -370,9 +385,9 @@ Il livello attivo determina:
 - Dove vengono creati i nuovi tratti
 - Dove vengono create le nuove evidenziazioni di area
 - Dove finiscono i tratti incollati
-- Quali tratti rimuove **Clear Page**
+- Quali tratti rimuove **Cancella annotazioni della pagina**
 
-La gomma, il lazo e lo strumento Select agiscono su tutti i livelli visibili. Se nascondi il livello attivo, diventa attivo il primo livello visibile.
+La gomma, il laccio e lo strumento Selezione agiscono su tutti i livelli visibili. Se nascondi il livello attivo, diventa attivo il primo livello visibile. Se tutti i livelli sono nascosti, quando inizi a disegnare il livello attivo torna visibile.
 
 ### Visibilità dei livelli
 
@@ -390,15 +405,15 @@ Ogni livello si può nascondere o mostrare in modo indipendente. Quando un livel
 
 ## Selezione e operazioni di gruppo
 
-Dopo che hai selezionato dei tratti con lo strumento Select o con il lazo, Zditor mostra una barra degli strumenti verticale a sinistra della selezione.
+Dopo che hai selezionato dei tratti con lo strumento Selezione o con il laccio, Zditor mostra una barra degli strumenti verticale a sinistra della selezione.
 
 Le azioni disponibili comprendono:
 
-- **Delete**
-- **Copy**
-- **Cut**
-- **Paste**, che compare dopo una copia o un taglio. Aggiunge i tratti copiati a questa pagina, leggermente sfalsati, nel livello attivo.
-- **Move to Layer**, che compare quando il PDF ha più di un livello
+- **Elimina**
+- **Copia**
+- **Taglia**
+- **Incolla**, che compare dopo una copia o un taglio. Aggiunge i tratti copiati a questa pagina, leggermente sfalsati, nel livello attivo.
+- **Sposta nel livello**, che compare quando il PDF ha più di un livello
 
 Puoi anche trascinare all’interno della selezione per spostare insieme i tratti selezionati.
 
@@ -406,7 +421,7 @@ Copia e taglia conservano i tratti per incollarli nello stesso PDF; non usano gl
 
 ### Scorciatoia per eliminare
 
-Con lo strumento Select o con il lazo, se ci sono tratti selezionati, puoi premere:
+Con lo strumento Selezione o con il laccio, se ci sono tratti selezionati, puoi premere:
 
 - `Delete`
 - `Backspace`
@@ -417,32 +432,32 @@ per rimuoverli.
 
 ### Annullare e ripetere
 
-**Undo** e **Redo** si trovano nella barra del titolo. Ripercorrono ogni modifica alle annotazioni del PDF, su tutte le pagine e tutti i livelli:
+**Annulla** e **Ripristina** si trovano nella barra del titolo. Ripercorrono ogni modifica alle annotazioni del PDF, su tutte le pagine e tutti i livelli:
 
 - Disegnare, cancellare, spostare, incollare ed eliminare tratti, e spostarli in un altro livello
 - Creare, modificare, spostare, ridimensionare ed eliminare evidenziazioni di area
 - Aggiungere, rinominare, nascondere, mostrare ed eliminare livelli
-- **Clear Page**
+- **Cancella annotazioni della pagina**
 - Le modifiche che l’agente apporta mentre il PDF è aperto
 
 La cronologia dura finché il PDF resta aperto. Quando riapri il PDF, la cronologia riparte da zero.
 
 ### Cancellare la pagina corrente
 
-**Clear Page** (il cestino nella barra del titolo, o in **More** quando la scheda è stretta) rimuove tutti i tratti:
+**Cancella annotazioni della pagina** (il cestino nella barra del titolo, o in **Altro** quando la scheda è stretta) rimuove tutti i tratti:
 
 - Della pagina corrente, quella indicata dal numero di pagina in basso a sinistra
 - Del livello attivo
 
 <Warning>
-  **Clear Page** agisce solo sui tratti: le evidenziazioni di area e i tratti degli altri livelli restano. Puoi recuperare i tratti cancellati annullando l’operazione.
+  **Cancella annotazioni della pagina** agisce solo sui tratti: le evidenziazioni di area e i tratti degli altri livelli restano. Puoi recuperare i tratti cancellati annullando l’operazione.
 </Warning>
 
 ## Segnalibri, ricerca e navigazione
 
 ### Segnalibri del PDF
 
-Se il PDF contiene un proprio sommario o dei segnalibri, fai clic su **Bookmarks** nella barra del titolo per mostrarli nella barra laterale.
+Se il PDF contiene un proprio sommario o dei segnalibri, fai clic su **Segnalibri** nella barra del titolo per mostrarli nella barra laterale.
 
 Puoi:
 
@@ -450,11 +465,11 @@ Puoi:
 - Fare clic su un segnalibro per andare alla sua pagina, indicata accanto al titolo
 - Vedere la pagina corrente riflessa nella barra laterale: il suo segnalibro è evidenziato
 
-Un PDF senza sommario mostra **No bookmarks**.
+Un PDF senza sommario mostra **Nessun segnalibro**.
 
 ### Cercare nel testo e nei commenti delle annotazioni
 
-Fai clic su **Search** nella barra del titolo o premi `Cmd/Ctrl + F`. Il campo di ricerca prende il posto dei pulsanti della barra del titolo e i risultati si aprono nella barra laterale.
+Fai clic su **Cerca** nella barra del titolo o premi `Cmd/Ctrl + F`. Il campo di ricerca prende il posto dei pulsanti della barra del titolo e i risultati si aprono nella barra laterale.
 
 La ricerca nel PDF non riguarda solo il testo del documento: cerca anche nei commenti delle evidenziazioni di area.
 
@@ -483,7 +498,7 @@ Ci sono due tipi di risultato:
 
 Nel visualizzatore PDF puoi:
 
-- Usare **Zoom In** e **Zoom Out** in basso a sinistra
+- Usare **Ingrandisci** e **Riduci** in basso a sinistra
 - Fare clic sulla percentuale di zoom per adattare la pagina alla larghezza del visualizzatore
 - Usare il gesto di pizzico sul trackpad di un Mac
 - Scorrere tenendo premuto `Ctrl`
@@ -492,7 +507,7 @@ Nel visualizzatore PDF puoi:
 
 ### Stampa
 
-**Print** nella barra del titolo stampa tutte le pagine del PDF con le annotazioni dei livelli visibili. I livelli nascosti non vengono stampati.
+**Stampa** nella barra del titolo stampa tutte le pagine del PDF con le annotazioni dei livelli visibili. I livelli nascosti non vengono stampati.
 
 ### Modalità scura
 
@@ -502,9 +517,49 @@ Quando Zditor usa un aspetto scuro, le pagine del PDF vengono invertite per una 
   L’inversione si applica solo alle pagine del PDF. Le annotazioni sono disegnate su uno strato separato sopra le pagine e mantengono i loro colori.
 </Tip>
 
+## Su iPhone, iPad e Android
+
+Su iPhone, iPad e Android, i PDF usano lo stesso file di annotazioni e gli stessi strumenti, livelli ed evidenziazioni di area dell’app desktop. I controlli si trovano nelle barre degli strumenti, nei menu e nei pannelli del sistema.
+
+### Barra degli strumenti
+
+Sul telefono, la barra degli strumenti in basso ha i controlli di annotazione a un’estremità e quelli della pagina all’altra:
+
+| Controllo | Cosa fa |
+| --- | --- |
+| **Strumenti** | Mostra lo strumento attuale e apre un menu con **Mano**, **Selezione**, **Laccio**, **Laser**, **Penna**, **Evidenziatore**, **Evidenziazione di area**, **Gomma**, **Linea** e **Rettangolo** |
+| **Modalità penna** | Permette di disegnare solo con uno stilo |
+| **Impostazioni del pennello** | Apre la tavolozza di disegno |
+| **Annulla** | Annulla l’ultima modifica |
+| Il conteggio delle pagine, ad esempio `3 / 12` | Apre **Vai alla pagina**: digita un numero di pagina e tocca **Vai** |
+
+Il menu **Altro** nell’intestazione contiene **Ripristina** (quando c’è qualcosa da ripristinare), **Zoom** con la percentuale attuale (**Ingrandisci**, **Riduci** e **Adatta alla larghezza**), **Cerca…**, **Segnalibri** (quando il PDF ha un sommario), **Livelli**, **Mantieni strumento attivo**, **Aggiorna** (per caricare di nuovo il PDF) e **Cancella annotazioni della pagina**.
+
+Su iPad, **Strumenti**, **Modalità penna**, **Impostazioni del pennello**, **Annulla**, il conteggio delle pagine e **Adatta alla larghezza** si trovano nell’intestazione, accanto ad **Altro**.
+
+### Disegno
+
+**Impostazioni del pennello** apre la tavolozza di disegno con penna, evidenziatore, gomma, laccio, colore e spessore, e passa alla penna se è attivo un altro tipo di strumento. Il menu della tavolozza contiene anche **Annulla**, **Disegna con il dito**, **Impostazioni avanzate del tratto** e **Nascondi strumenti di disegno**.
+
+**Impostazioni avanzate del tratto** apre un pannello con **Modalità penna**, **Colore**, **Spessore**, i **Parametri del tratto**, **Estremità iniziale**, **Estremità finale** e **Reimposta**. Le modifiche si applicano mentre le fai, così puoi provare colori e spessori tenendo aperto il pannello.
+
+Con **Modalità penna** attiva, disegna solo uno stilo come Apple Pencil, e i tocchi del palmo vengono ignorati. **Disegna con il dito** è l’interruttore opposto: mentre è attivo, **Modalità penna** è disattivata e disegna anche il dito.
+
+### Livelli, segnalibri e ricerca
+
+- **Livelli** apre un pannello con una riga per livello. Come su desktop, una riga mostra un segno di spunta sul livello attivo, il nome e quanti elementi vi sono disegnati. Tocca una riga per rendere attivo quel livello, oppure l’occhio alla sua estremità per nascondere o mostrare il livello; un livello nascosto appare attenuato e il suo occhio è barrato. Il menu di ogni riga contiene **Nascondi livello** o **Mostra livello**, **Rinomina livello** ed **Elimina livello**, e **Aggiungi livello** si trova in cima al pannello. Sotto i livelli, **Annotazioni** elenca le evidenziazioni di area: toccane una per selezionarla e andare alla sua pagina, oppure usa il suo menu per **Rigenera le miniature mancanti** ed **Elimina annotazione**.
+- **Segnalibri** elenca il sommario del PDF, con la voce della pagina corrente evidenziata. Tocca una voce per andare alla sua pagina.
+- **Cerca…** apre un campo di ricerca con il numero di risultati e i pulsanti per il risultato precedente e successivo, ed elenca le corrispondenze. Su iPhone, il campo di ricerca e le pagine si trovano sotto l’intestazione.
+
+### Selezionare le annotazioni
+
+Con **Selezione**, tocca un’evidenziazione di area per mostrare una piccola barra degli strumenti con il suo titolo (o **Modifica annotazione**), **Elimina annotazione** e **Chiudi**. Tocca il titolo per aprire l’editor, cambia titolo, commento o colore e tocca **Salva**. Dopo che hai disegnato una nuova evidenziazione di area, si apre lo stesso editor con **Conferma** e **Annulla**.
+
+I tratti selezionati hanno una barra degli strumenti con le stesse azioni dell’app desktop: **Elimina**, **Copia**, **Taglia**, **Incolla** e **Sposta nel livello**.
+
 ## Lavorare con l’agente
 
-Il Native Agent integrato può lavorare con qualsiasi PDF del tuo spazio di lavoro, che sia aperto in una scheda o no. Puoi chiedergli di:
+L’agente integrato può lavorare con qualsiasi PDF del tuo spazio di lavoro, che sia aperto in una scheda o no. Puoi chiedergli di:
 
 - Leggere un PDF pagina per pagina, insieme al sommario e alle tue evidenziazioni esistenti
 - Trovare un passaggio
@@ -515,12 +570,12 @@ Il Native Agent integrato può lavorare con qualsiasi PDF del tuo spazio di lavo
 Cosa aspettarsi:
 
 - Le nuove annotazioni finiscono in un livello chiamato **Agent**, a meno che all’agente non venga chiesto di usare uno dei tuoi livelli: così puoi nascondere o eliminare il suo lavoro in un solo passaggio
-- Se il PDF è aperto, le modifiche dell’agente compaiono subito e **Undo** annulla ogni gruppo di modifiche in un solo passaggio
+- Se il PDF è aperto, le modifiche dell’agente compaiono subito e con **Annulla** ogni gruppo di modifiche si annulla in un solo passaggio
 - Per ogni evidenziazione che crea, l’agente riceve un link pronto a una card PDF, così può citare l’evidenziazione in una nota Markdown
-- Le miniature delle evidenziazioni dell’agente vengono create mentre il PDF è aperto. Per quelle create a PDF chiuso, apri il PDF e usa **Regenerate missing thumbnails** nell’elenco delle annotazioni.
-- Leggere, cercare e guardare le pagine non richiede approvazione. Aggiungere, modificare o eliminare annotazioni segue la **Permission mode** dell’agente.
+- Le miniature delle evidenziazioni dell’agente vengono create mentre il PDF è aperto. Per quelle create a PDF chiuso, apri il PDF e usa **Rigenera le miniature mancanti** nell’elenco delle annotazioni.
+- Leggere, cercare e guardare le pagine non richiede approvazione. Aggiungere, modificare o eliminare annotazioni segue la **Modalità permessi** dell’agente.
 
-Per collegare l’agente a un servizio IA, apri **Settings → AI → Agents**.
+Per collegare l’agente a un servizio IA, apri **Impostazioni → IA → LLM**.
 
 ## Note sulle prestazioni
 
@@ -530,6 +585,8 @@ L’elenco delle pagine visualizza solo le pagine attorno all’area visibile:
 - Le altre pagine sono sostituite da segnaposto che mantengono l’altezza di scorrimento
 
 Così si riduce il costo di rendering, soprattutto con PDF lunghi, livelli di zoom elevati e schermi ad alta risoluzione.
+
+Quando una scheda PDF è in background, Zditor libera le pagine visualizzate per risparmiare memoria. Quando torni alla scheda, le pagine vengono ridisegnate nella stessa posizione di lettura, le stesse annotazioni restano selezionate e una ricerca aperta resta sul risultato che stavi guardando.
 
 La prima ricerca in un PDF legge il testo di tutte le pagine, quindi in un documento lungo può richiedere qualche istante. Le ricerche successive nello stesso PDF riutilizzano quel testo.
 
@@ -541,7 +598,7 @@ La prima ricerca in un PDF legge il testo di tutte le pagine, quindi in un docum
   </Accordion>
 
   <Accordion title="Perché alcune annotazioni non compaiono?" icon="question">
-    Per prima cosa controlla se il loro livello è nascosto nella barra laterale dei livelli. Un livello nascosto conserva i suoi dati, e le sue evidenziazioni di area compaiono comunque nell’elenco delle annotazioni. Ricorda inoltre che il livello attivo decide solo dove vanno le nuove annotazioni: i dati degli altri livelli sono ancora lì.
+    Per prima cosa controlla se il loro livello è nascosto nella barra laterale dei livelli: la riga di un livello nascosto mostra un occhio barrato. Un livello nascosto conserva i suoi dati, e le sue evidenziazioni di area compaiono comunque nell’elenco delle annotazioni. Ricorda inoltre che il livello attivo decide solo dove vanno le nuove annotazioni: i dati degli altri livelli sono ancora lì.
   </Accordion>
 
   <Accordion title="Perché la ricerca non trova le mie annotazioni scritte a mano?" icon="question">
@@ -549,11 +606,11 @@ La prima ricerca in un PDF legge il testo di tutte le pagine, quindi in un docum
   </Accordion>
 
   <Accordion title="E se una miniatura non è stata generata?" icon="question">
-    Apri il PDF e la barra laterale dei livelli, passa il puntatore sull’evidenziazione nell’elenco delle annotazioni e fai clic su **Regenerate missing thumbnails**. Se continua a non funzionare, controlla la posizione di archiviazione in **Settings → Editor → PDF Editor → Highlight thumbnails**.
+    Apri il PDF e la barra laterale dei livelli, passa il puntatore sull’evidenziazione nell’elenco delle annotazioni e fai clic su **Rigenera le miniature mancanti**. Se continua a non funzionare, controlla la posizione di archiviazione in **Impostazioni → Editor → Editor PDF → Miniature delle evidenziazioni**.
   </Accordion>
 
   <Accordion title="Cosa succede quando elimino un livello?" icon="question">
-    Eliminare un livello rimuove i tratti e le evidenziazioni di area salvati al suo interno. Finché il PDF è aperto, puoi recuperarli annullando l’operazione. Per conservare alcuni tratti, spostali prima in un altro livello con **Move to Layer**; le evidenziazioni di area non si possono spostare tra livelli.
+    Eliminare un livello rimuove i tratti e le evidenziazioni di area salvati al suo interno. Finché il PDF è aperto, puoi recuperarli annullando l’operazione. Per conservare alcuni tratti, spostali prima in un altro livello con **Sposta nel livello**; le evidenziazioni di area non si possono spostare tra livelli.
   </Accordion>
 
   <Accordion title="Posso annullare le modifiche dopo aver chiuso il PDF?" icon="question">

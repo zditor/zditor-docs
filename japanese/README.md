@@ -1,10 +1,59 @@
-# 6 冊の観察ノート
+<p align="center">
+  <a href="https://zditor.com/ja"><img src="../assets/zditor.png" width="64" height="64" alt="Zditor"></a>
+</p>
+<h1 align="center">Zditor ドキュメント</h1>
+<p align="center">
+  ローカルファイルを中心に、キャンバスとネイティブ Agent を使える Markdown エディタです。
+</p>
+<p align="center">
+  <a href="https://github.com/zditor/zditor-docs/actions/workflows/release.yml"><img alt="Build" src="https://github.com/zditor/zditor-docs/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://github.com/zditor/zditor-docs/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zditor/zditor-docs"></a>
+  <a href="https://github.com/zditor/zditor-docs/issues"><img alt="Issues" src="https://img.shields.io/github/issues/zditor/zditor-docs"></a>
+</p>
+<p align="center">
+  <a href="https://discord.gg/ney3J4r3M"><img src="../assets/social/discord.svg" height="28" alt="Discord"></a>
+  <a href="https://www.youtube.com/@SeeLeyWang"><img src="../assets/social/youtube.svg" height="28" alt="YouTube · @SeeLeyWang"></a>
+  <a href="https://x.com/zzzdlp"><img src="../assets/social/x.svg" height="28" alt="X · @zzzdlp"></a>
+  <a href="https://space.bilibili.com/1448262500/"><img src="../assets/social/bilibili.svg" height="28" alt="Bilibili · 哔哩哔哩"></a>
+  <a href="https://xhslink.com/o/AvAtVl4cFwp"><img src="../assets/social/xiaohongshu.svg" height="28" alt="小红书 · RedNote"></a>
+  <a href="https://zditor.com/wechat"><img src="../assets/social/wechat.svg" height="28" alt="微信 · WeChat"></a>
+</p>
+<p align="center">
+  <a href="../README.md">English</a> &nbsp;·&nbsp; <a href="../中文/README.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong> &nbsp;·&nbsp; <a href="../german/README.md">Deutsch</a>
+</p>
+<p align="center">
+  <a href="https://zditor.com/ja/docs"><strong>利用ガイド</strong></a> &nbsp;·&nbsp; <a href="https://zditor.com/ja/download"><strong>Zditor を入手</strong></a> &nbsp;·&nbsp; <a href="https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip"><strong>ワークスペースをダウンロード</strong></a>
+</p>
+<p align="center">
+  <a href="https://zditor.com/ja/docs/quickstart"><img src="../assets/workspace.webp" width="850" alt="Zditor で Markdown のソースと編集画面を並べた例"></a>
+</p>
 
-[ワークスペースをダウンロード](https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip) · [Zditor](https://zditor.com/ja/download) · [ヘルプ](https://zditor.com/ja/docs)
+## 目次
 
-解凍したフォルダを、共通の `assets` フォルダごと Zditor で開きます。ノートと同名のキャンバスを並べてみてください。イラスト、テーマ、キャンバスのスタイルを再利用するには、ノートのフォルダを丸ごとコピーします。
+[はじめに](#はじめに) · [機能別ガイドと作例](#機能別ガイドと作例) · [Agent と Remote](#agent-と-remote) · [6 冊の観察ノート](#6-冊の観察ノート) · [スキル](#スキル)
 
-[![雪線](手帳/雪線/images/ridge.png)](手帳/雪線/雪線.md)
+## はじめに
+
+1. [ZIP ファイル](https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip)をダウンロードして展開します。Zditor で `japanese` と `assets` が入った[フォルダを開きます](https://zditor.com/ja/docs/quickstart)。
+2. 下の表からノートを選び、同じ名前のキャンバスと並べて開きます。
+3. イラストやテーマ、キャンバスのスタイルを再利用するときは、ノートのフォルダごとコピーします。PDF や映画の画像を参照できるように、共通の `assets` は元の場所に残してください。
+
+## 機能別ガイドと作例
+
+| 機能 | オンラインガイド | ワークスペースのファイル |
+| --- | --- | --- |
+| **執筆** | [文字の書式](https://zditor.com/ja/docs/text-marks) · [変更履歴](https://zditor.com/ja/docs/revisions) | [注釈と修正](Zditor注釈と修正ガイド.md) |
+| **キャンバス** | [描画ツール](https://zditor.com/ja/docs/canvas) · [スライドの作成](https://zditor.com/ja/docs/writing-canvas) | [雪線](手帳/雪線/雪線.md) · [キャンバス](手帳/雪線/雪線.excalidraw) |
+| **論文を読む** | [PDF の注釈](https://zditor.com/ja/docs/pdf-annotations) · [数式の入力](https://zditor.com/ja/docs/math-formulas) | [論文ノート](Transformer論文解説.md) · [数式集](数学/README.md) |
+| **図とコード** | [Mermaid](https://zditor.com/ja/docs/mermaid) · [コードブロック](https://zditor.com/ja/docs/code-blocks) | [図の作例](Mermaid利用ガイド.md) · [コード例](コード例.md) |
+| **資料の整理** | [SuperTag](https://zditor.com/ja/docs/supertag) · [データビュー](https://zditor.com/ja/docs/data-views) | [映画リスト](鑑賞ガイド.md) · [タグの設定](SuperTag利用ガイド.md) |
+
+## Agent と Remote
+
+- [Agent](https://zditor.com/ja/docs/agent-guide) はワークスペースのファイルを扱えます。繰り返す作業には[スキル](https://zditor.com/ja/docs/agent-skills)を登録できます。
+- [Remote](https://zditor.com/ja/docs/remote) でパソコンに接続すると、別の端末からファイルを編集したり、Agent との会話を続けたりできます。接続中はパソコンをスリープさせず、Zditor を起動したままにしてください。
+
+## 6 冊の観察ノート
 
 | ノート | キャンバス | 試してみよう |
 | --- | --- | --- |
@@ -15,14 +64,29 @@
 | [夕暮れ](手帳/夕暮れ/夕暮れ.md) | [木版画](手帳/夕暮れ/夕暮れ.excalidraw) | 鶴を夕日の縁まで動かしてみます。 |
 | [新月](手帳/新月/新月.md) | [露光時間](手帳/新月/新月.excalidraw) | 三つのシャッタースピードを比べます。 |
 
-## ほかの作例
+## スキル
 
-- [注釈と修正](Zditor注釈と修正ガイド.md)
-- [論文ノート](Transformer論文解説.md)
-- [数式](数学/README.md)
-- [映画リスト](鑑賞ガイド.md)
-- [SuperTag](SuperTag利用ガイド.md)
-- [Mermaid](Mermaid利用ガイド.md)
-- [コード](コード例.md)
+| 実行環境 | Skills |
+| --- | --- |
+| Codex と Zditor Native Agent | `zditor-syntax`, `import-excel` |
+| Zditor Native Agent 専用 | `img-gen`, `music-gen`, `speech-gen`, `video-gen` |
 
-[ワークスペースに戻る](../README.md)
+<details>
+<summary>Git でクローンしてインストール</summary>
+
+スキルを使うにはリポジトリをクローンしてください。ワークスペースの ZIP にはドキュメントと素材が入っています。
+
+```sh
+git clone --depth 1 https://github.com/zditor/zditor-docs.git
+cd zditor-docs
+```
+
+**Zditor Native Agent** · `./scripts/install-skills.sh --target zditor`
+
+**Codex** · `./scripts/install-skills.sh --target codex`
+
+[インストール手順](https://github.com/zditor/zditor-docs/blob/main/AGENTS.md) · [manifest.json](https://github.com/zditor/zditor-docs/blob/main/skills/manifest.json)
+
+</details>
+
+[ドキュメントのトップへ](../README.md)

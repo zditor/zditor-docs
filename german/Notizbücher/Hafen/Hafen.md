@@ -31,6 +31,6 @@ Liest man die Kurve nach rechts ab, liegen 14 und 16 Uhr genau zu beiden Seiten 
 
 ## Wann die Wasserlinie am schnellsten wandert
 
-Ich dachte immer, am Tiefststand sähe man die Ebbe am deutlichsten. Doch zieht man im Diagramm jede Stunde eine Senkrechte, verlaufen die Abschnitte nahe dem Tiefpunkt fast waagerecht. ==Die Wasserlinie wandert am schnellsten, wenn sie die Mittellinie kreuzt.==
+Ich dachte immer, am Tiefststand sähe man die Ebbe am deutlichsten. Doch zieht man im Diagramm jede Stunde eine Senkrechte, verlaufen die Abschnitte nahe dem Tiefpunkt fast waagerecht. Die Wasserlinie wandert am schnellsten, wenn sie die Mittellinie kreuzt.
 
 Beim Zusammenpacken riss ich das Blatt mit der Formel heraus, faltete es zu einem schmalen Streifen und klemmte es zwischen die beiden Zeichnungen. Der halbe Wellenberg, der noch hervorschaute, fing genau eine Schaumkrone im Bild auf.

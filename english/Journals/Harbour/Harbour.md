@@ -31,6 +31,6 @@ Reading right along the curve, 14:00 and 16:00 fall squarely on opposite sides o
 
 ## When the Waterline Moves Fastest
 
-I used to think the ebb was easiest to see at dead low water. Yet ruling an hourly vertical across the graph leaves the curve nearly flat near the trough. ==The waterline moves fastest right as it crosses the midline.==
+I used to think the ebb was easiest to see at dead low water. Yet ruling an hourly vertical across the graph leaves the curve nearly flat near the trough. The waterline moves fastest right as it crosses the midline.
 
 Packing up my kit, I tore out the equation page, folded it into a narrow strip, and tucked it between the two drawings. The half-crest peeking out caught a curl of spray in the sketch.

@@ -23,6 +23,6 @@ Halte ich die vier Seiten gegen das Fenster, überlagern sich die flaumigen Umri
 
 ## Dem Weiß Raum lassen
 
-In meiner Palette ließ sich ein Fach mit hellem Grün nie ganz sauber waschen. Ich nahm ein wenig davon auf, zog die Farbe vom Ansatz des Blütenblatts nach außen und setzte kurz vor dem Rand ab. Das vordere Blatt zum Fenster lag im Gegenlicht, das innere hingegen leuchtete so hell, dass man die feinen Adern sah. ==Zwischen zweierlei Weiß liegt eine feine Linie Grün.==
+In meiner Palette ließ sich ein Fach mit hellem Grün nie ganz sauber waschen. Ich nahm ein wenig davon auf, zog die Farbe vom Ansatz des Blütenblatts nach außen und setzte kurz vor dem Rand ab. Das vordere Blatt zum Fenster lag im Gegenlicht, das innere hingegen leuchtete so hell, dass man die feinen Adern sah. Zwischen zweierlei Weiß liegt eine feine Linie Grün.
 
 Am Nachmittag kam Wind auf; ich ging hinunter und hob ein frisch gefallenes Blütenblatt auf. Erst flach auf dem Papier zeigte sich, wie dünn ich es morgens gemalt hatte. Es lag eine Weile dort, doch sein gewölbter Rand wollte sich nicht senken. Diesem kleinen Schatten nach zeichnete ich es noch einmal.

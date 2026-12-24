@@ -1,4 +1,4 @@
-# ==Schneegrenze==
+# Schneegrenze
 
 ![](images/field-notes.svg)
 
@@ -6,7 +6,7 @@
 
 > **Jenseits der Schneegrenze hört man das Echo der Berge.**
 
-Am Abend saß ich auf einem sonnenwarmen Flussstein und zeichnete die verschneiten Berge am anderen Ufer. Hinter dem Kiefernwald verbarg sich ein Wasserfall, dessen Rauschen durchs Tal hallte. Der Grat war rasch skizziert, doch die untere Schneekante radierte ich immer wieder nach. Von fern wirkt sie wie ==ein gerader weißer Saum==; auf dem Papier bog die Bleistiftspitze an jeder Rinne ab. Die besonnten Felswände schimmerten tiefblau, im Schatten hing das Schneeband fast bis an die Kiefernwipfel.
+Am Abend saß ich auf einem sonnenwarmen Flussstein und zeichnete die verschneiten Berge am anderen Ufer. Hinter dem Kiefernwald verbarg sich ein Wasserfall, dessen Rauschen durchs Tal hallte. Der Grat war rasch skizziert, doch die untere Schneekante radierte ich immer wieder nach. Von fern wirkt sie wie ein gerader weißer Saum; auf dem Papier bog die Bleistiftspitze an jeder Rinne ab. Die besonnten Felswände schimmerten tiefblau, im Schatten hing das Schneeband fast bis an die Kiefernwipfel.
 
 ## Wie hoch liegt die Nullgradgrenze?
 
@@ -16,7 +16,7 @@ $$
 \Large T(h) = 18 - 6h
 $$
 
-Links neben der Skizze trug ich eine Skala ab, von Meereshöhe aufwärts einen Kilometer pro Teilstrich. Neben den ersten schrieb ich 12 °C, neben den zweiten 6 °C, und einen Strich höher erreichte die Temperatur genau null Grad. Setzt man $T(h)=0$, ergibt sich $h=3$ – die Nullgradgrenze liegt also auf ==**3000 m**== Höhe.
+Links neben der Skizze trug ich eine Skala ab, von Meereshöhe aufwärts einen Kilometer pro Teilstrich. Neben den ersten schrieb ich 12 °C, neben den zweiten 6 °C, und einen Strich höher erreichte die Temperatur genau null Grad. Setzt man $T(h)=0$, ergibt sich $h=3$ – die Nullgradgrenze liegt also auf **3000 m** Höhe.
 
 |Höhe h (km) |Temperatur T (°C) |
 |:---:|:---:|

@@ -22,6 +22,6 @@ Only on the third placing did that moment on the bank come back to me. The bird 
 
 ## II. One Cut Left
 
-The lower-right corner of the block remained bare. At first I drew a whole stand of reeds, but on the proof they hemmed in the crane's flight path. In the end I kept only a few slender slanting stems, their plumes nodding slightly away from the line of the wings. ==The wind passed straight through that small gap.==
+The lower-right corner of the block remained bare. At first I drew a whole stand of reeds, but on the proof they hemmed in the crane's flight path. In the end I kept only a few slender slanting stems, their plumes nodding slightly away from the line of the wings. The wind passed straight through that small gap.
 
 The next day I brought a proof down to the embankment. Holding the sheet at arm's length, the old man said there had been a second crane last night. I asked where. He tapped the left edge of the paper and drew his finger half a foot out beyond it.

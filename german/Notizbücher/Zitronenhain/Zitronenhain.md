@@ -34,4 +34,4 @@ Ich w채hlte das hellste Gelb als Papiergrund und setzte den Text im tiefsten Gr�
 }
 ```
 
-Beim Abschied packte der Gastgeber die Zitronen in eine Papiert체te. Ich legte das Lesezeichen zur체ck zu der Illustration. Als ich das Buch nachts wieder aufschlug, waren die f체nf Farbfelder etwas nachgedunkelt, doch dort, wo meine Finger die Seitenecke gehalten hatten, hing noch ==ein herb-frischer Duft==.
+Beim Abschied packte der Gastgeber die Zitronen in eine Papiert체te. Ich legte das Lesezeichen zur체ck zu der Illustration. Als ich das Buch nachts wieder aufschlug, waren die f체nf Farbfelder etwas nachgedunkelt, doch dort, wo meine Finger die Seitenecke gehalten hatten, hing noch ein herb-frischer Duft.

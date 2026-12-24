@@ -22,6 +22,6 @@ Erst beim dritten Versuch fiel mir jener Augenblick am Damm wieder ein. Der Voge
 
 ## II. Der letzte Schnitt
 
-Rechts unten war der Druckstock noch leer. Zuerst hatte ich ein ganzes Schilffeld vorgezeichnet, doch im Probedruck versperrte es dem Kranich den Weg. Am Ende ließ ich nur ein paar schräge dünne Halme stehen, ihre Rispen leicht geneigt und gegen den Zug der Flügel versetzt. ==Durch diese kleine Lücke strich der Wind.==
+Rechts unten war der Druckstock noch leer. Zuerst hatte ich ein ganzes Schilffeld vorgezeichnet, doch im Probedruck versperrte es dem Kranich den Weg. Am Ende ließ ich nur ein paar schräge dünne Halme stehen, ihre Rispen leicht geneigt und gegen den Zug der Flügel versetzt. Durch diese kleine Lücke strich der Wind.
 
 Am nächsten Tag brachte ich einen Abzug zum Flussdamm. Der alte Mann hielt das Blatt auf Armlänge von sich und sagte, gestern Abend sei noch ein zweiter dort gewesen. Wo denn, fragte ich. Er tippte an den linken Papierrand und strich mit dem Finger eine Spanne weit darüber hinaus.

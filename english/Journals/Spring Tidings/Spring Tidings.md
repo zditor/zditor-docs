@@ -23,6 +23,6 @@ Holding all four sheets up to the window, the downy outlines blur into a pale cl
 
 ## Leaving Room for White
 
-One well in my palette holds a stain of pale green that never washes clean. I lifted a touch on my brush, drew it out from the base of the petal, and stopped just short of the rim. The petal nearer the window lies in shadow, while the inner one glows brightly enough to reveal its fine veins. ==Between two whites runs a thread of green.==
+One well in my palette holds a stain of pale green that never washes clean. I lifted a touch on my brush, drew it out from the base of the petal, and stopped just short of the rim. The petal nearer the window lies in shadow, while the inner one glows brightly enough to reveal its fine veins. Between two whites runs a thread of green.
 
 A breeze rose in the afternoon, and I went downstairs to pick up a freshly fallen petal. Only when I laid it flat on the page did I realise how thinly I had painted it that morning. It rested there for a while, its curled edge refusing to settle. Guided by that slight shadow, I drew it once more.

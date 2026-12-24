@@ -34,4 +34,4 @@ I chose the palest yellow for the paper ground and set the type in the deepest g
 }
 ```
 
-When I left, my host put the lemons in a paper bag, and I slipped the bookmark back into the illustration. Opening the book again that night, the five squares of wash had darkened slightly, yet where my thumb had pressed the corner lingered ==a crisp, bitter scent==.
+When I left, my host put the lemons in a paper bag, and I slipped the bookmark back into the illustration. Opening the book again that night, the five squares of wash had darkened slightly, yet where my thumb had pressed the corner lingered a crisp, bitter scent.

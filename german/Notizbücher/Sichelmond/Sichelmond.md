@@ -38,6 +38,6 @@ $$
 \int_{-\infty}^{\infty}\bar L_t(x)\,\mathrm{d}x=\int_{-\infty}^{\infty}L_0(x)\,\mathrm{d}x \tag{2}
 $$
 
-Das erklärt die matte goldene Linie der Langzeitbelichtung. ==Was die Spitze an Höhe verliert, breitet sich zu beiden Seiten aus.== Beschneidet man das Bild zu eng, wandert der Lichtfleck aus dem Rahmen, und die Fläche im Ausschnitt nimmt ab.
+Das erklärt die matte goldene Linie der Langzeitbelichtung. Was die Spitze an Höhe verliert, breitet sich zu beiden Seiten aus. Beschneidet man das Bild zu eng, wandert der Lichtfleck aus dem Rahmen, und die Fläche im Ausschnitt nimmt ab.
 
 Auf dem echten See erlischt ein Lichtreflex im Auf und Ab der Wellen plötzlich, und ein paar Schritte weiter blitzt der nächste auf. Beim nächsten Gang an den See richte ich das Objektiv auf das kleine Stück Wasser am Holzpfahl und mache erst eine Reihe kurzer Belichtungen – um zu sehen, wie viele einzelne Lichtpunkte diese goldene Linie eigentlich bilden.

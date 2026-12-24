@@ -1,10 +1,59 @@
-# 六本手记
+<p align="center">
+  <a href="https://zditor.com/zh"><img src="../assets/zditor.png" width="64" height="64" alt="Zditor"></a>
+</p>
+<h1 align="center">Zditor 使用文档</h1>
+<p align="center">
+  本地优先的 Markdown 编辑器，支持所见即所得、双向链接、画布和原生 Agent。
+</p>
+<p align="center">
+  <a href="https://github.com/zditor/zditor-docs/actions/workflows/release.yml"><img alt="Build" src="https://github.com/zditor/zditor-docs/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://github.com/zditor/zditor-docs/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zditor/zditor-docs"></a>
+  <a href="https://github.com/zditor/zditor-docs/issues"><img alt="Issues" src="https://img.shields.io/github/issues/zditor/zditor-docs"></a>
+</p>
+<p align="center">
+  <a href="https://discord.gg/ney3J4r3M"><img src="../assets/social/discord.svg" height="28" alt="Discord"></a>
+  <a href="https://www.youtube.com/@SeeLeyWang"><img src="../assets/social/youtube.svg" height="28" alt="YouTube · @SeeLeyWang"></a>
+  <a href="https://x.com/zzzdlp"><img src="../assets/social/x.svg" height="28" alt="X · @zzzdlp"></a>
+  <a href="https://space.bilibili.com/1448262500/"><img src="../assets/social/bilibili.svg" height="28" alt="Bilibili · 哔哩哔哩"></a>
+  <a href="https://xhslink.com/o/AvAtVl4cFwp"><img src="../assets/social/xiaohongshu.svg" height="28" alt="小红书 · RedNote"></a>
+  <a href="https://zditor.com/wechat"><img src="../assets/social/wechat.svg" height="28" alt="微信 · WeChat"></a>
+</p>
+<p align="center">
+  <a href="../README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="../japanese/README.md">日本語</a> &nbsp;·&nbsp; <a href="../german/README.md">Deutsch</a>
+</p>
+<p align="center">
+  <a href="https://zditor.com/zh/docs"><strong>使用手册</strong></a> &nbsp;·&nbsp; <a href="https://zditor.com/zh/download"><strong>下载 Zditor</strong></a> &nbsp;·&nbsp; <a href="https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip"><strong>下载工作区 ZIP</strong></a>
+</p>
+<p align="center">
+  <a href="https://zditor.com/zh/docs/quickstart"><img src="../assets/workspace.webp" width="850" alt="在 Zditor 里对照 Markdown 源码和排版效果"></a>
+</p>
 
-[下载工作区](https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip) · [下载 Zditor](https://zditor.com/zh/download) · [使用手册](https://zditor.com/zh/docs)
+## 目录
 
-解压后，在 Zditor 里打开整个文件夹，保留与「中文」同级的 `assets`。试试同时打开《雪线》和它的画布，在正文里改一句话，再到画布上移动一张卡片。
+[快速入门](#快速入门) · [功能指南与示例](#功能指南与示例) · [Agent 与 Remote](#agent-与-remote) · [六本手记](#六本手记) · [技能](#技能)
 
-[![雪线](手记/雪线/images/ridge.png)](手记/雪线/雪线.md)
+## 快速入门
+
+1. [下载工作区](https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip)并解压。在 Zditor 中[打开文件夹](https://zditor.com/zh/docs/quickstart)，选择同时包含「中文」和 `assets` 的那一层。
+2. 打开[《雪线》](手记/雪线/雪线.md)和[同名画布](手记/雪线/雪线.excalidraw)，对照正文和图解。每本手记都配有插图、文档主题和画布样式。
+3. 想沿用手记的排版，可以复制整本手记的文件夹。请保留原位置的 `assets`，论文和片单会用到其中的文件。
+
+## 功能指南与示例
+
+| 功能 | 在线指南 | 工作区文件 |
+| --- | --- | --- |
+| **写作** | [文本格式](https://zditor.com/zh/docs/text-marks) · [批注与修订](https://zditor.com/zh/docs/revisions) | [修订示例](Zditor注释与修订指南.md) |
+| **画布** | [绘图工具](https://zditor.com/zh/docs/canvas) · [将笔记做成幻灯片](https://zditor.com/zh/docs/writing-canvas) | [写作计划](阅读笔记与写作计划.md) · [提纲画布](阅读笔记与写作计划.excalidraw) |
+| **论文阅读** | [PDF 批注](https://zditor.com/zh/docs/pdf-annotations) · [数学公式](https://zditor.com/zh/docs/math-formulas) | [论文解读](Transformer论文解读.md) · [PDF](../assets/library/papers/attention.pdf) · [公式推导](数学/README.md) |
+| **图表与代码** | [Mermaid](https://zditor.com/zh/docs/mermaid) · [代码块](https://zditor.com/zh/docs/code-blocks) | [流程图](Mermaid使用指南.md) · [代码示例](代码示例.md) |
+| **资料管理** | [SuperTag](https://zditor.com/zh/docs/supertag) · [数据视图](https://zditor.com/zh/docs/data-views) | [观影指南](观影指南.md) · [标签设置](SuperTag使用指南.md) |
+
+## Agent 与 Remote
+
+- [Agent](https://zditor.com/zh/docs/agent-guide) 可以处理工作区里的文件。经常重复的操作可以写成[技能](https://zditor.com/zh/docs/agent-skills)。
+- 通过 [Remote 远程控制](https://zditor.com/zh/docs/remote)，可以在手机或平板上编辑电脑里的原文件，继续与 Agent 对话。连接期间请保持电脑唤醒并运行 Zditor。
+
+## 六本手记
 
 | 手记 | 画布 | 动手试试 |
 | --- | --- | --- |
@@ -15,13 +64,29 @@
 | [向晚](手记/向晚/向晚.md) | [木刻构图](手记/向晚/向晚.excalidraw) | 把白鹤移到红日边缘，看看画面有何变化。 |
 | [新月](手记/新月/新月.md) | [水面光迹](手记/新月/新月.excalidraw) | 对照三组曝光设置，比较月光的拖影。 |
 
-每本手记的文件夹里都有插图、文档主题和画布样式。想自己写一篇，可以先复制整本手记的文件夹，这样图片也会一起带走。
+## 技能
 
-## 继续探索
+| 运行环境 | Skills |
+| --- | --- |
+| Codex 和 Zditor 原生 Agent | `zditor-syntax`, `import-excel` |
+| 仅限 Zditor 原生 Agent | `img-gen`, `music-gen`, `speech-gen`, `video-gen` |
 
-- **阅读和写作**　用[批注与修订](Zditor注释与修订指南.md)给原文留一条建议，再把[读书笔记](阅读笔记与写作计划.md)整理成[写作提纲](阅读笔记与写作计划.excalidraw)。
-- **论文和公式**　对照[论文笔记](Transformer论文解读.md)与[带批注的 PDF](../assets/library/papers/attention.pdf)，参考[公式排版与推导](数学/README.md)。
-- **电影清单**　在[观影指南](观影指南.md)里选一部电影，跟着[SuperTag 指南](SuperTag使用指南.md)给自己的片单添一条记录。
-- **代码和图表**　打开[代码示例](代码示例.md)，或用 [Mermaid](Mermaid使用指南.md) 画一张流程图。
+<details>
+<summary>从 Git 仓库安装技能</summary>
 
-[返回工作区](../README.md)
+安装技能需要克隆仓库。工作区 ZIP 只包含文档和配套素材。
+
+```sh
+git clone --depth 1 https://github.com/zditor/zditor-docs.git
+cd zditor-docs
+```
+
+**Zditor Native Agent** · `./scripts/install-skills.sh --target zditor`
+
+**Codex** · `./scripts/install-skills.sh --target codex`
+
+[安装说明](https://github.com/zditor/zditor-docs/blob/main/AGENTS.md) · [manifest.json](https://github.com/zditor/zditor-docs/blob/main/skills/manifest.json)
+
+</details>
+
+[返回文档首页](../README.md)

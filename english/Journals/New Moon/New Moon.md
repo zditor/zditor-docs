@@ -38,6 +38,6 @@ $$
 \int_{-\infty}^{\infty}\bar L_t(x)\,\mathrm{d}x=\int_{-\infty}^{\infty}L_0(x)\,\mathrm{d}x \tag{2}
 $$
 
-That explains the faint golden thread in a long exposure. ==What is lost from the peak spreads out to either side.== Crop the frame too tightly, and once the spot leaves the view, the enclosed area naturally drops.
+That explains the faint golden thread in a long exposure. What is lost from the peak spreads out to either side. Crop the frame too tightly, and once the spot leaves the view, the enclosed area naturally drops.
 
 On a real lake, one glint snuffs out with a passing crest while another flares a few paces away. Next time I go down to the lake, I mean to train the lens on that small patch beside the pilings and shoot a burst of short exposures first, to see how many separate glints stitch together into that golden thread.

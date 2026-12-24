@@ -1,4 +1,4 @@
-# ==Snowline==
+# Snowline
 
 ![](images/field-notes.svg)
 
@@ -6,7 +6,7 @@
 
 > **Cross the snowline and hear the mountains echo.**
 
-At dusk, I sat on a sun-warmed boulder by the river and opened my sketchbook to the snowy peak opposite. Behind the pines hid a waterfall, its roar echoing down the valley. The ridge took only a few strokes, yet I rubbed out and redrew the snow's lower edge again and again. From a distance it seemed ==a neat white rim==; on paper, my pencil had to turn at every gully. Sunlit rock faces went deep blue, while snow in the shade hung almost to the pine tops.
+At dusk, I sat on a sun-warmed boulder by the river and opened my sketchbook to the snowy peak opposite. Behind the pines hid a waterfall, its roar echoing down the valley. The ridge took only a few strokes, yet I rubbed out and redrew the snow's lower edge again and again. From a distance it seemed a neat white rim; on paper, my pencil had to turn at every gully. Sunlit rock faces went deep blue, while snow in the shade hung almost to the pine tops.
 
 ## How High Is the Zero-Degree Line?
 
@@ -16,7 +16,7 @@ $$
 \Large T(h) = 18 - 6h
 $$
 
-Down the left edge of the sketch I ticked off a scale upwards from sea level, one division per kilometre. Beside the first tick I wrote 12 °C, beside the second 6 °C, and one division higher the temperature hit zero. Setting $T(h)=0$ gives $h=3$, placing the zero-degree line at ==**3,000 metres**==.
+Down the left edge of the sketch I ticked off a scale upwards from sea level, one division per kilometre. Beside the first tick I wrote 12 °C, beside the second 6 °C, and one division higher the temperature hit zero. Setting $T(h)=0$ gives $h=3$, placing the zero-degree line at **3,000 metres**.
 
 | Altitude h (km) | Temperature T (°C) |
 |:---:|:---:|

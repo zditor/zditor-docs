@@ -26,14 +26,37 @@ test('sample links and media resolve inside the workspace', () => {
     if (!file.endsWith('.md')) continue;
     const body = read(file).replace(/^```[^\n]*\n[\s\S]*?^```/gm, '');
     assert.doesNotMatch(body, /docs-assets\.zditor\.com|file:\/\/|\/Users\//, file);
+    assert.doesNotMatch(body, /(?<!=)==[^=\n]+==(?!=)|&#x20;/i, file);
     for (const [, ref] of body.matchAll(/\]\(([^)\n]+)\)/g)) {
       if (/^(https?:|#|mailto:)/.test(ref)) continue;
       if (/\.(md|excalidraw|pdf|png|webp|jpe?g|svg)(?:$|[|?#])|\/$/.test(ref)) checkPath(file, ref);
     }
-    for (const [, ref] of body.matchAll(/(?:value: "?|<img src=")([^"\n]+\.(?:webp|png|jpe?g|svg))"?/g)) checkPath(file, ref);
+    for (const [, ref] of body.matchAll(/(?:value: "?|<img\b[^>]*?\bsrc=")([^"\n]+\.(?:webp|png|jpe?g|svg))"?/g)) {
+      if (!ref.startsWith('https://')) checkPath(file, ref);
+    }
   }
   const sidecar = 'assets/library/papers/attention.pdf.zditor-pdf-annotation.json';
   for (const mark of JSON.parse(read(sidecar)).highlights) checkPath(sidecar, mark.thumbnail);
+});
+
+test('README navigation and community links work in each language', () => {
+  const pages = ['README.md', ...locales.map(dir => dir + '/README.md')];
+  const badges = ['discord', 'youtube', 'x', 'bilibili', 'xiaohongshu', 'wechat'];
+  const destinations = new Map();
+  for (const page of pages) {
+    const body = read(page);
+    for (const [, ref] of body.matchAll(/<a\s+href="([^"]+)"/g)) {
+      if (!ref.startsWith('https://')) checkPath(page, ref);
+    }
+    const found = [];
+    for (const [, url, icon] of body.matchAll(/<a href="(https:\/\/[^"]+)">\s*<img src="[^"]*assets\/social\/(\w+)\.svg"/g)) {
+      if (!destinations.has(icon)) destinations.set(icon, url);
+      assert.equal(url, destinations.get(icon), page + ' → ' + icon);
+      found.push(icon);
+    }
+    assert.deepEqual(found, badges, page);
+  }
+  assert.equal(new Set(destinations.values()).size, badges.length);
 });
 
 test('every journal has a matching local source, canvas, theme and style', () => {
@@ -44,7 +67,9 @@ test('every journal has a matching local source, canvas, theme and style', () =>
       assert.equal(JSON.parse(read(theme)).type, 'zditor/document-theme');
       const stem = theme.slice(0, -'.zditor-theme.json'.length);
       assert.equal(JSON.parse(read(stem + '.zditor-style.json')).type, 'zditor/canvas-style');
-      const scene = JSON.parse(read(stem + '.excalidraw'));
+      const canvas = read(stem + '.excalidraw');
+      assert.doesNotMatch(canvas, /"type":"highlight"/, stem);
+      const scene = JSON.parse(canvas);
       assert.equal(scene.type, 'excalidraw');
       const docs = Object.values(scene.zditorCanvas.documents);
       assert.equal(docs.length, 1);

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 94" width="1080" height="94" role="img">
+  <style>svg{color:#183761}@media(prefers-color-scheme:dark){svg{color:#b8d6ff}}</style>
+  <g fill="currentColor">
+    <path d="M38 4a30 30 0 1 0 23 40A30 30 0 0 1 38 4Z"/>
+    <path fill="#cd9232" d="M54 2Q56 19 71 20Q56 22 54 38Q52 22 36 20Q52 19 54 2"/>
+    <text x="96" y="47" font-family="Georgia,Times New Roman,serif" font-size="38" style="font-size:34px;letter-spacing:.08em">MONDLICHT-JOURNAL</text>
+    <text x="1076" y="46" text-anchor="end" font-family="Menlo,monospace" font-size="31" letter-spacing="5">№ 06</text>
+    <path d="M0 83H1080V86H0Z"/>
+    <path fill="#ca963e" d="M0 83H146V86H0Z"/>
+  </g>
+</svg>

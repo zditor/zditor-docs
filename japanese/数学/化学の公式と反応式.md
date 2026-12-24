@@ -18,7 +18,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/math/chemistry-formulas-cover.svg"
+  value: "../../assets/library/math/chemistry-formulas-cover.svg"
 col:
   type: array
   description:
@@ -38,7 +38,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../../assets/zditor.png"
 row:
   type: array
   description:

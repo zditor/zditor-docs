@@ -1,0 +1,201 @@
+{
+  "type": "zditor/document-theme",
+  "version": 1,
+  "name": "色彩手帖",
+  "description": "深緑の見出しに蜂蜜色の傍注。色見本表とコードブロックを淡いクリーム地に置き、デザインの配色を集めて比べるのに最適。",
+  "theme": {
+    "id": "field-citrus-study",
+    "key": "field-citrus-study",
+    "light": {
+      "paper": "#FFFBEE",
+      "surface": "#FFEAB5",
+      "raised": "#fffcf2",
+      "ink": "#4d4228",
+      "inkStrong": "#104B3D",
+      "muted": "#766c54",
+      "subtle": "#8b826b",
+      "border": "#decca5",
+      "borderStrong": "#bea367",
+      "accent": "#104B3D",
+      "marker": "#DF9C0B",
+      "highlight": "#FFCE24",
+      "swatch": "#104b3d",
+      "tones": {
+        "info": "#9a7220",
+        "note": "#427b69",
+        "tip": "#8b6822",
+        "warning": "#936326",
+        "error": "#a0443d"
+      },
+      "syntax": {
+        "comment": "#8b826b",
+        "keyword": "#205c4b",
+        "string": "#95570f",
+        "number": "#a4491f",
+        "definition": "#75430e",
+        "type": "#766c54",
+        "property": "#104b3d"
+      },
+      "heading": "#104B3D",
+      "borderSoft": "#eaddbc",
+      "accentHover": "#816323",
+      "accentSoft": "#f2e7cc",
+      "listMarker": "#d27b21",
+      "highlightInk": "#4d4228",
+      "checkbox": "#9a7220",
+      "checkboxCheck": "#fff9e6",
+      "codeSurface": "#F9F0C6",
+      "codeInline": "#ffedb6",
+      "codeInlineInk": "#104B3D",
+      "shadow": "none",
+      "revision": "#427b69",
+      "revisionUnderline": "#9a7220",
+      "chip": "#9a7220",
+      "translucent": {
+        "surface": "#fff4d7",
+        "raised": "#fffcf2",
+        "codeSurface": "#fff2cc",
+        "codeInline": "#ffedb6",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#A44C09"
+    },
+    "dark": {
+      "paper": "#26281e",
+      "surface": "#363526",
+      "raised": "#3d3b29",
+      "ink": "#e9e7df",
+      "inkStrong": "#f9d783",
+      "muted": "#bcbbb3",
+      "subtle": "#a5a49b",
+      "border": "#6c623f",
+      "borderStrong": "#ad985f",
+      "accent": "#f9d783",
+      "marker": "#a9d8b6",
+      "highlight": "#4c5b4a",
+      "swatch": "#f9d783",
+      "tones": {
+        "info": "#f9d783",
+        "note": "#a9d8b6",
+        "tip": "#f6da95",
+        "warning": "#e0bd79",
+        "error": "#eab0a4"
+      },
+      "syntax": {
+        "comment": "#a5a49b",
+        "keyword": "#f9d783",
+        "string": "#a9d8b6",
+        "number": "#c8dfca",
+        "definition": "#f9d783",
+        "type": "#bcbbb3",
+        "property": "#e9e7df"
+      },
+      "heading": "#f9d783",
+      "borderSoft": "#524d33",
+      "accentHover": "#f4dca0",
+      "accentSoft": "#413f2b",
+      "listMarker": "#a9d8b6",
+      "highlightInk": "#e9e7df",
+      "checkbox": "#f9d783",
+      "checkboxCheck": "#26281e",
+      "codeSurface": "#32332a",
+      "codeInline": "#393827",
+      "codeInlineInk": "#c8dfca",
+      "shadow": "none",
+      "revision": "#a9d8b6",
+      "revisionUnderline": "#f9d783",
+      "chip": "#f9d783",
+      "translucent": {
+        "surface": "#363526",
+        "raised": "#3d3b29",
+        "codeSurface": "#32332a",
+        "codeInline": "#393827",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#a9d8b6"
+    },
+    "typography": {
+      "body": "inherit",
+      "heading": "var(--zditor-document-font-family)",
+      "code": "var(--zditor-font-code, monospace)",
+      "cjk": "inherit",
+      "cjkHeading": "inherit",
+      "lineHeight": "1.76",
+      "letterSpacing": "0.006em",
+      "headingTracking": "0.03em",
+      "headingSizes": [
+        "2.56em",
+        "1.38em",
+        "1.24em",
+        "1.05em",
+        "0.94em",
+        "0.82em"
+      ],
+      "headingLineHeights": [
+        "1.22",
+        "1.35",
+        "1.4",
+        "1.45",
+        "1.45",
+        "1.45"
+      ],
+      "headingWeights": [
+        700,
+        650,
+        600,
+        550,
+        500,
+        500
+      ],
+      "label": {
+        "family": "var(--zditor-document-font-family)",
+        "size": "0.875em",
+        "weight": 600,
+        "tracking": "0",
+        "transform": "none",
+        "caps": "normal"
+      },
+      "codeLineHeight": 1.62,
+      "minorHeadings": [
+        {},
+        {
+          "muted": true,
+          "tracking": "0.06em"
+        },
+        {
+          "muted": true,
+          "tracking": "0.2em",
+          "transform": "uppercase"
+        }
+      ],
+      "measure": "32em",
+      "captionAlign": "center",
+      "codeInlineSize": "0.9em"
+    },
+    "shape": {
+      "radiusSmall": "7px",
+      "radiusMedium": "9px",
+      "radiusLarge": "11px",
+      "quoteBar": "3px",
+      "imageRadius": "0px",
+      "checkboxRadius": "4px"
+    },
+    "nodes": {
+      "heading": "marker",
+      "quote": "bar",
+      "bullet": "dot",
+      "task": "box",
+      "code": "panel",
+      "table": "card",
+      "callout": "tinted",
+      "divider": "dots",
+      "image": "plain",
+      "link": "accent",
+      "inlineCode": "plain",
+      "highlight": "marker"
+    },
+    "attachment": "outline"
+  }
+}

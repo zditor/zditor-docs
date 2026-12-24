@@ -1,0 +1,201 @@
+{
+  "type": "zditor/document-theme",
+  "version": 1,
+  "name": "版画札记",
+  "description": "朱砂与墨色，题字留宽，图注居中。短横引出木刻的三次试印。",
+  "theme": {
+    "id": "field-flight-study",
+    "key": "field-flight-study",
+    "light": {
+      "paper": "#F2EBDD",
+      "surface": "#eae2db",
+      "raised": "#f8f6f3",
+      "ink": "#44342B",
+      "inkStrong": "#AC3821",
+      "muted": "#585652",
+      "subtle": "#706d69",
+      "border": "#d0b9b1",
+      "borderStrong": "#b2877e",
+      "accent": "#AC3821",
+      "marker": "#AC3821",
+      "highlight": "#F4BC97",
+      "swatch": "#8e4d43",
+      "tones": {
+        "info": "#8e4d43",
+        "note": "#8e4d43",
+        "tip": "#7a463d",
+        "warning": "#936326",
+        "error": "#a0443d"
+      },
+      "syntax": {
+        "comment": "#706d69",
+        "keyword": "#8e4d43",
+        "string": "#8e4d43",
+        "number": "#5e3b35",
+        "definition": "#8e4d43",
+        "type": "#585652",
+        "property": "#2a2825"
+      },
+      "heading": "#422F26",
+      "borderSoft": "#dcccc5",
+      "accentHover": "#6e4139",
+      "accentSoft": "#e4d9d2",
+      "listMarker": "#8e4d43",
+      "highlightInk": "#2a2825",
+      "checkbox": "#8e4d43",
+      "checkboxCheck": "#f1eee7",
+      "codeSurface": "#e5e2db",
+      "codeInline": "#e8e0d8",
+      "codeInlineInk": "#5e3b35",
+      "shadow": "none",
+      "revision": "#8e4d43",
+      "revisionUnderline": "#8e4d43",
+      "chip": "#8e4d43",
+      "translucent": {
+        "surface": "#eae2db",
+        "raised": "#f8f6f3",
+        "codeSurface": "#e5e2db",
+        "codeInline": "#e8e0d8",
+        "shadow": "none",
+        "paperTint": 92
+      },
+      "ornament": "#AC3821"
+    },
+    "dark": {
+      "paper": "#261f1c",
+      "surface": "#362a25",
+      "raised": "#3e2f29",
+      "ink": "#e9e6de",
+      "inkStrong": "#ffac94",
+      "muted": "#bcb8b1",
+      "subtle": "#a5a09a",
+      "border": "#6e4e44",
+      "borderStrong": "#b17969",
+      "accent": "#ffac94",
+      "marker": "#e7bc8d",
+      "highlight": "#5e4d3d",
+      "swatch": "#ffac94",
+      "tones": {
+        "info": "#ffac94",
+        "note": "#e7bc8d",
+        "tip": "#fbb8a3",
+        "warning": "#e0bd79",
+        "error": "#eab0a4"
+      },
+      "syntax": {
+        "comment": "#a5a09a",
+        "keyword": "#ffac94",
+        "string": "#e7bc8d",
+        "number": "#e8d0b4",
+        "definition": "#ffac94",
+        "type": "#bcb8b1",
+        "property": "#e9e6de"
+      },
+      "heading": "#ffac94",
+      "borderSoft": "#543d35",
+      "accentHover": "#f8bfac",
+      "accentSoft": "#42312c",
+      "listMarker": "#e7bc8d",
+      "highlightInk": "#e9e6de",
+      "checkbox": "#ffac94",
+      "checkboxCheck": "#261f1c",
+      "codeSurface": "#322b28",
+      "codeInline": "#3a2c27",
+      "codeInlineInk": "#e8d0b4",
+      "shadow": "none",
+      "revision": "#e7bc8d",
+      "revisionUnderline": "#ffac94",
+      "chip": "#ffac94",
+      "translucent": {
+        "surface": "#362a25",
+        "raised": "#3e2f29",
+        "codeSurface": "#322b28",
+        "codeInline": "#3a2c27",
+        "shadow": "none",
+        "paperTint": 92
+      },
+      "ornament": "#e7bc8d"
+    },
+    "typography": {
+      "body": "inherit",
+      "heading": "var(--zditor-document-font-family)",
+      "code": "var(--zditor-font-code, monospace)",
+      "cjk": "inherit",
+      "cjkHeading": "inherit",
+      "lineHeight": "1.93",
+      "letterSpacing": "0.028em",
+      "headingTracking": "0.12em",
+      "headingSizes": [
+        "2.94em",
+        "1.40em",
+        "1.24em",
+        "1.05em",
+        "0.94em",
+        "0.82em"
+      ],
+      "headingLineHeights": [
+        "1.22",
+        "1.35",
+        "1.4",
+        "1.45",
+        "1.45",
+        "1.45"
+      ],
+      "headingWeights": [
+        650,
+        650,
+        600,
+        550,
+        500,
+        500
+      ],
+      "label": {
+        "family": "var(--zditor-document-font-family)",
+        "size": "0.875em",
+        "weight": 600,
+        "tracking": "0",
+        "transform": "none",
+        "caps": "normal"
+      },
+      "codeLineHeight": 1.62,
+      "minorHeadings": [
+        {},
+        {
+          "muted": true,
+          "tracking": "0.06em"
+        },
+        {
+          "muted": true,
+          "tracking": "0.2em",
+          "transform": "uppercase"
+        }
+      ],
+      "measure": "32em",
+      "captionAlign": "center",
+      "codeInlineSize": "0.9em"
+    },
+    "shape": {
+      "radiusSmall": "1px",
+      "radiusMedium": "1px",
+      "radiusLarge": "3px",
+      "quoteBar": "2px",
+      "imageRadius": "0px",
+      "checkboxRadius": "4px"
+    },
+    "nodes": {
+      "heading": "plain",
+      "quote": "bar",
+      "bullet": "dash",
+      "task": "box",
+      "code": "outline",
+      "table": "rows",
+      "callout": "tinted",
+      "divider": "brush",
+      "image": "plain",
+      "link": "accent",
+      "inlineCode": "plain",
+      "highlight": "underline"
+    },
+    "attachment": "outline"
+  }
+}

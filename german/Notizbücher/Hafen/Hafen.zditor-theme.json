@@ -1,0 +1,201 @@
+{
+  "type": "zditor/document-theme",
+  "version": 1,
+  "name": "Logbuch",
+  "description": "Überschriften in Seekartenblau, Skalenstriche und Randnotizen in warmem Orange geben Messzeiten, Formeln und Datentabellen ihren eigenen Platz.",
+  "theme": {
+    "id": "field-harbor-study",
+    "key": "field-harbor-study",
+    "light": {
+      "paper": "#F2F6F5",
+      "surface": "#e0eaee",
+      "raised": "#f6f9fa",
+      "ink": "#253d4b",
+      "inkStrong": "#12344A",
+      "muted": "#536772",
+      "subtle": "#6b7d87",
+      "border": "#afc7d1",
+      "borderStrong": "#749dae",
+      "accent": "#306c86",
+      "marker": "#B74D22",
+      "highlight": "#ffcf9a",
+      "swatch": "#306c86",
+      "tones": {
+        "info": "#306c86",
+        "note": "#9b7347",
+        "tip": "#2e637a",
+        "warning": "#936326",
+        "error": "#a0443d"
+      },
+      "syntax": {
+        "comment": "#6b7d87",
+        "keyword": "#306c86",
+        "string": "#9b7347",
+        "number": "#625949",
+        "definition": "#294d5f",
+        "type": "#536772",
+        "property": "#253d4b"
+      },
+      "heading": "#12344A",
+      "borderSoft": "#c6d7de",
+      "accentHover": "#2c5d73",
+      "accentSoft": "#d5e2e7",
+      "listMarker": "#b6542c",
+      "highlightInk": "#253d4b",
+      "checkbox": "#306c86",
+      "checkboxCheck": "#eef4f6",
+      "codeSurface": "#e2e9ec",
+      "codeInline": "#dde8ec",
+      "codeInlineInk": "#625949",
+      "shadow": "none",
+      "revision": "#9b7347",
+      "revisionUnderline": "#306c86",
+      "chip": "#306c86",
+      "translucent": {
+        "surface": "#e0eaee",
+        "raised": "#f6f9fa",
+        "codeSurface": "#e2e9ec",
+        "codeInline": "#dde8ec",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#B74D22"
+    },
+    "dark": {
+      "paper": "#12344A",
+      "surface": "#213644",
+      "raised": "#263c4a",
+      "ink": "#FCF6DF",
+      "inkStrong": "#B4E4E9",
+      "muted": "#b8bbba",
+      "subtle": "#9fa5a5",
+      "border": "#436372",
+      "borderStrong": "#6d9aab",
+      "accent": "#9dd9ed",
+      "marker": "#FF9159",
+      "highlight": "#58544d",
+      "swatch": "#9dd9ed",
+      "tones": {
+        "info": "#9dd9ed",
+        "note": "#f6be86",
+        "tip": "#acdceb",
+        "warning": "#e0bd79",
+        "error": "#eab0a4"
+      },
+      "syntax": {
+        "comment": "#9fa5a5",
+        "keyword": "#9dd9ed",
+        "string": "#f6be86",
+        "number": "#efd2b2",
+        "definition": "#cee2e5",
+        "type": "#b8bbba",
+        "property": "#e8e7e1"
+      },
+      "heading": "#FCF6DF",
+      "borderSoft": "#334e5c",
+      "accentHover": "#b5dde9",
+      "accentSoft": "#28404e",
+      "listMarker": "#f6be86",
+      "highlightInk": "#e8e7e1",
+      "checkbox": "#9dd9ed",
+      "checkboxCheck": "#172936",
+      "codeSurface": "#243440",
+      "codeInline": "#233946",
+      "codeInlineInk": "#efd2b2",
+      "shadow": "none",
+      "revision": "#f6be86",
+      "revisionUnderline": "#9dd9ed",
+      "chip": "#9dd9ed",
+      "translucent": {
+        "surface": "#213644",
+        "raised": "#263c4a",
+        "codeSurface": "#243440",
+        "codeInline": "#233946",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#f6be86"
+    },
+    "typography": {
+      "body": "inherit",
+      "heading": "var(--zditor-document-font-family)",
+      "code": "var(--zditor-font-code, monospace)",
+      "cjk": "inherit",
+      "cjkHeading": "inherit",
+      "lineHeight": "1.79",
+      "letterSpacing": "0.011em",
+      "headingTracking": "0.03em",
+      "headingSizes": [
+        "2.56em",
+        "1.38em",
+        "1.24em",
+        "1.05em",
+        "0.94em",
+        "0.82em"
+      ],
+      "headingLineHeights": [
+        "1.22",
+        "1.35",
+        "1.4",
+        "1.45",
+        "1.45",
+        "1.45"
+      ],
+      "headingWeights": [
+        700,
+        650,
+        600,
+        550,
+        500,
+        500
+      ],
+      "label": {
+        "family": "var(--zditor-document-font-family)",
+        "size": "0.875em",
+        "weight": 600,
+        "tracking": "0",
+        "transform": "none",
+        "caps": "normal"
+      },
+      "codeLineHeight": 1.62,
+      "minorHeadings": [
+        {},
+        {
+          "muted": true,
+          "tracking": "0.06em"
+        },
+        {
+          "muted": true,
+          "tracking": "0.2em",
+          "transform": "uppercase"
+        }
+      ],
+      "measure": "32em",
+      "captionAlign": "center",
+      "codeInlineSize": "0.9em"
+    },
+    "shape": {
+      "radiusSmall": "1px",
+      "radiusMedium": "3px",
+      "radiusLarge": "5px",
+      "quoteBar": "3px",
+      "imageRadius": "0px",
+      "checkboxRadius": "4px"
+    },
+    "nodes": {
+      "heading": "rule",
+      "quote": "bar",
+      "bullet": "dot",
+      "task": "box",
+      "code": "outline",
+      "table": "rows",
+      "callout": "tinted",
+      "divider": "line",
+      "image": "plain",
+      "link": "accent",
+      "inlineCode": "plain",
+      "highlight": "underline"
+    },
+    "attachment": "outline"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "type": "zditor/canvas-style",
+  "version": 1,
+  "style": {
+    "id": "user.gallery.magnolia",
+    "name": "Bloom Watch",
+    "version": 1,
+    "base": "clear",
+    "background": "#F9F7EB",
+    "branches": [
+      [
+        "#426746",
+        "#E5ECD9"
+      ],
+      [
+        "#A66D28",
+        "#FBEAC6"
+      ],
+      [
+        "#5E8267",
+        "#DFECE6"
+      ],
+      [
+        "#365843",
+        "#E5ECD9"
+      ]
+    ],
+    "fontFamily": 2,
+    "roughness": 0,
+    "rounded": true,
+    "gap": 92,
+    "roles": {
+      "root": {
+        "background": "#426746",
+        "foreground": "#FFFDF6",
+        "stroke": "#426746",
+        "headerBackground": "#E5ECD9",
+        "fontSize": 48,
+        "fontFamily": 2,
+        "padding": 21,
+        "maxColumnWidth": 380,
+        "roughness": 0,
+        "rounded": true,
+        "materialLayout": "paper",
+        "alternateBackground": "#F9F7EB"
+      },
+      "chapter": {
+        "fontSize": 36,
+        "padding": 18,
+        "roughness": 0,
+        "rounded": true,
+        "fontFamily": 2,
+        "materialLayout": "soft"
+      },
+      "body": {
+        "background": "#FFFDF6",
+        "foreground": "#365843",
+        "stroke": "#B4C7A7",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 30,
+        "padding": 16,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "materialLayout": "soft"
+      }
+    },
+    "materials": {
+      "table": {
+        "background": "#FFFDF6",
+        "foreground": "#365843",
+        "stroke": "#5E8267",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 31,
+        "fontFamily": 2,
+        "padding": 10,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": false,
+        "grid": "rows",
+        "lineNumbers": false,
+        "tableLayout": "ledger",
+        "materialLayout": "soft"
+      },
+      "code": {
+        "background": "#FFF9DE",
+        "foreground": "#365843",
+        "stroke": "#A66D28",
+        "headerBackground": "#FFEAB5",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 30,
+        "fontFamily": 3,
+        "padding": 19,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "rows",
+        "lineNumbers": false,
+        "codeLayout": "editor",
+        "materialLayout": "soft"
+      },
+      "blockquote": {
+        "background": "#FBEAC6",
+        "foreground": "#A66D28",
+        "stroke": "#A66D28",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 33,
+        "fontFamily": 2,
+        "padding": 20,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      },
+      "heading": {
+        "background": "transparent",
+        "foreground": "#426746",
+        "stroke": "transparent",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 36,
+        "fontFamily": 2,
+        "padding": 16,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      },
+      "paragraph": {
+        "background": "transparent",
+        "foreground": "#365843",
+        "stroke": "transparent",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 30,
+        "fontFamily": 2,
+        "padding": 12,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "plain"
+      },
+      "image": {
+        "background": "#FFFDF6",
+        "foreground": "#365843",
+        "stroke": "#B4C7A7",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 26,
+        "fontFamily": 2,
+        "padding": 9,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      },
+      "math_display": {
+        "background": "#FFFDF6",
+        "foreground": "#365843",
+        "stroke": "#5E8267",
+        "headerBackground": "#E5ECD9",
+        "alternateBackground": "#F9F7EB",
+        "fontSize": 34,
+        "fontFamily": 2,
+        "padding": 20,
+        "maxColumnWidth": 260,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      }
+    }
+  }
+}

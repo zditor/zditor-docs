@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/mermaid-guide-cover-nanobanana.jpg"
+  value: "../assets/library/guides/mermaid-guide-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -193,10 +193,10 @@ So SuperTag does not turn Markdown into a rigid spreadsheet. It keeps structured
 Use a normal link with `mode=supertag`:
 
 ```md
-[ClassicMovieEnglish](/english/movies/The%20Godfather.md|mode=supertag)
+[ClassicMovieEnglish](./movies/The%20Godfather.md|mode=supertag)
 ```
 
-Rendered example: [ClassicMovieEnglish](/english/movies/The%20Godfather.md|mode=supertag)
+Rendered example: [ClassicMovieEnglish](./movies/The%20Godfather.md|mode=supertag)
 
 The key part is not the link text. It is `mode=supertag`, which tells Zditor to render the target as a SuperTag node instead of a plain link.
 

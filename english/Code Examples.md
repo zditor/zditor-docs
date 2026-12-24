@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/code-examples-cover-nanobanana.jpg"
+  value: "../assets/library/guides/code-examples-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -66,7 +66,7 @@ This document shows common ways to write code examples in Zditor documents, incl
 
 ## Inline Code
 
-You can insert inline code directly in a paragraph, such as `const app = "zditor"`, `npm run dev`, `docs.zditor.com`, or `POST /api/documents`.
+You can insert inline code directly in a paragraph, such as `const app = "zditor"`, `npm run dev`, `zditor.com`, or `POST /api/documents`.
 
 Good candidates for inline code include:
 

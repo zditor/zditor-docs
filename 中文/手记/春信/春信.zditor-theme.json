@@ -1,0 +1,201 @@
+{
+  "type": "zditor/document-theme",
+  "version": 1,
+  "name": "植物图鉴",
+  "description": "苔绿小标题和居中图注，将物候观察按日期逐行排进三线表。",
+  "theme": {
+    "id": "field-magnolia-study",
+    "key": "field-magnolia-study",
+    "light": {
+      "paper": "#F9F7EB",
+      "surface": "#E5ECD9",
+      "raised": "#f4f7ee",
+      "ink": "#334934",
+      "inkStrong": "#365843",
+      "muted": "#546453",
+      "subtle": "#6c7a68",
+      "border": "#b1c2a7",
+      "borderStrong": "#7c9874",
+      "accent": "#426746",
+      "marker": "#81642B",
+      "highlight": "#DFE8BA",
+      "swatch": "#3e6738",
+      "tones": {
+        "info": "#3e6738",
+        "note": "#527647",
+        "tip": "#3a5e35",
+        "warning": "#936326",
+        "error": "#a0443d"
+      },
+      "syntax": {
+        "comment": "#6c7a68",
+        "keyword": "#3e6738",
+        "string": "#527647",
+        "number": "#3e5a39",
+        "definition": "#2f4a2e",
+        "type": "#546453",
+        "property": "#283b29"
+      },
+      "heading": "#365843",
+      "borderSoft": "#c5d2bb",
+      "accentHover": "#375933",
+      "accentSoft": "#d3ddc8",
+      "listMarker": "#527647",
+      "highlightInk": "#283b29",
+      "checkbox": "#3e6738",
+      "checkboxCheck": "#e9efde",
+      "codeSurface": "#dde4d3",
+      "codeInline": "#dae3cf",
+      "codeInlineInk": "#3e5a39",
+      "shadow": "none",
+      "revision": "#527647",
+      "revisionUnderline": "#3e6738",
+      "chip": "#3e6738",
+      "translucent": {
+        "surface": "#dce5d2",
+        "raised": "#f4f7ee",
+        "codeSurface": "#dde4d3",
+        "codeInline": "#dae3cf",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#81642B"
+    },
+    "dark": {
+      "paper": "#19291f",
+      "surface": "#253628",
+      "raised": "#2a3c2c",
+      "ink": "#e8e7df",
+      "inkStrong": "#b6d898",
+      "muted": "#b8bbb3",
+      "subtle": "#a0a59c",
+      "border": "#4d6347",
+      "borderStrong": "#7d996c",
+      "accent": "#b6d898",
+      "marker": "#f1ca95",
+      "highlight": "#585841",
+      "swatch": "#b6d898",
+      "tones": {
+        "info": "#b6d898",
+        "note": "#f1ca95",
+        "tip": "#c0dba6",
+        "warning": "#e0bd79",
+        "error": "#eab0a4"
+      },
+      "syntax": {
+        "comment": "#a0a59c",
+        "keyword": "#b6d898",
+        "string": "#f1ca95",
+        "number": "#edd8b9",
+        "definition": "#d7e2c7",
+        "type": "#b8bbb3",
+        "property": "#e8e7df"
+      },
+      "heading": "#d7e2c7",
+      "borderSoft": "#3a4e38",
+      "accentHover": "#c6ddaf",
+      "accentSoft": "#2d402f",
+      "listMarker": "#f1ca95",
+      "highlightInk": "#e8e7df",
+      "checkbox": "#b6d898",
+      "checkboxCheck": "#19291f",
+      "codeSurface": "#25342b",
+      "codeInline": "#27392a",
+      "codeInlineInk": "#edd8b9",
+      "shadow": "none",
+      "revision": "#f1ca95",
+      "revisionUnderline": "#b6d898",
+      "chip": "#b6d898",
+      "translucent": {
+        "surface": "#253628",
+        "raised": "#2a3c2c",
+        "codeSurface": "#25342b",
+        "codeInline": "#27392a",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#f1ca95"
+    },
+    "typography": {
+      "body": "inherit",
+      "heading": "var(--zditor-document-font-family)",
+      "code": "var(--zditor-font-code, monospace)",
+      "cjk": "inherit",
+      "cjkHeading": "inherit",
+      "lineHeight": "1.86",
+      "letterSpacing": "0.022em",
+      "headingTracking": "0.12em",
+      "headingSizes": [
+        "2.83em",
+        "1.40em",
+        "1.24em",
+        "1.05em",
+        "0.94em",
+        "0.82em"
+      ],
+      "headingLineHeights": [
+        "1.22",
+        "1.35",
+        "1.4",
+        "1.45",
+        "1.45",
+        "1.45"
+      ],
+      "headingWeights": [
+        650,
+        650,
+        600,
+        550,
+        500,
+        500
+      ],
+      "label": {
+        "family": "var(--zditor-document-font-family)",
+        "size": "0.875em",
+        "weight": 600,
+        "tracking": "0",
+        "transform": "none",
+        "caps": "normal"
+      },
+      "codeLineHeight": 1.62,
+      "minorHeadings": [
+        {},
+        {
+          "muted": true,
+          "tracking": "0.06em"
+        },
+        {
+          "muted": true,
+          "tracking": "0.2em",
+          "transform": "uppercase"
+        }
+      ],
+      "measure": "32em",
+      "captionAlign": "center",
+      "codeInlineSize": "0.9em"
+    },
+    "shape": {
+      "radiusSmall": "5px",
+      "radiusMedium": "7px",
+      "radiusLarge": "9px",
+      "quoteBar": "3px",
+      "imageRadius": "9px",
+      "checkboxRadius": "4px"
+    },
+    "nodes": {
+      "heading": "plain",
+      "quote": "soft",
+      "bullet": "dot",
+      "task": "box",
+      "code": "outline",
+      "table": "booktabs",
+      "callout": "tinted",
+      "divider": "fleuron",
+      "image": "plain",
+      "link": "accent",
+      "inlineCode": "plain",
+      "highlight": "marker"
+    },
+    "attachment": "outline"
+  }
+}

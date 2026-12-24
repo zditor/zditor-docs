@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 114" width="1060" height="114" role="img">
+  <style>
+    svg { color: #6d5697 }
+    @media (prefers-color-scheme: dark) { svg { color: #cbb7f4 } }
+  </style>
+  <g transform="translate(0 5)">
+    <circle cx="27" cy="27" r="27" fill="#785365"/>
+    <path d="M27 10V44M10 27H44M15 15L39 39M15 39L39 15" fill="none" stroke="#fff8f1" stroke-width="2"/>
+    <g fill="currentColor" font-family="Menlo, Consolas, monospace" font-size="32" font-weight="400">
+      <text x="80" y="38" style="font-size:34px;letter-spacing:.08em">FELDNOTIZEN</text>
+      <text x="1060" y="38" text-anchor="end" letter-spacing="3">№ 03</text>
+    </g>
+    <path d="M0 84H1060" fill="none" stroke="currentColor" stroke-opacity=".62" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,201 @@
+{
+  "type": "zditor/document-theme",
+  "version": 1,
+  "name": "Bergnotizen",
+  "description": "Indigoblau der Grate, Nebelviolett der Schattenhänge und Abendgold. Ein Feldnotizbuch mit Abschnittsziffern, Zitatlinien und handgezeichneten Randvermerken.",
+  "theme": {
+    "id": "snowline-journal",
+    "key": "snowline-journal",
+    "light": {
+      "paper": "#F1EEF7",
+      "surface": "#E7E3F0",
+      "raised": "#FCFBFE",
+      "ink": "#333246",
+      "inkStrong": "#684d92",
+      "muted": "#6D5697",
+      "subtle": "#8B7D9E",
+      "border": "#A395B8",
+      "borderStrong": "#806D99",
+      "accent": "#6D5697",
+      "marker": "#805568",
+      "highlight": "#ffdf91",
+      "swatch": "#68528F",
+      "tones": {
+        "info": "#7760a4",
+        "note": "#57888c",
+        "tip": "#57888c",
+        "warning": "#936326",
+        "error": "#a0443d"
+      },
+      "syntax": {
+        "comment": "#6D657A",
+        "keyword": "#6D5697",
+        "string": "#51603E",
+        "number": "#9E522D",
+        "definition": "#785365",
+        "type": "#505F68",
+        "property": "#40374f"
+      },
+      "heading": "#423064",
+      "borderSoft": "#D6CDE5",
+      "accentHover": "#59437F",
+      "accentSoft": "#E5DFEF",
+      "listMarker": "#785365",
+      "highlightInk": "#423064",
+      "checkbox": "#6D5697",
+      "checkboxCheck": "#F1EEF7",
+      "codeSurface": "#E6E5EE",
+      "codeInline": "#EAE4EE",
+      "codeInlineInk": "#80475d",
+      "shadow": "none",
+      "revision": "#505F68",
+      "revisionUnderline": "#6D5697",
+      "chip": "#6D5697",
+      "translucent": {
+        "surface": "#E7E3F0",
+        "raised": "#FCFBFE",
+        "codeSurface": "#E6E5EE",
+        "codeInline": "#EAE4EE",
+        "shadow": "none",
+        "paperTint": 84
+      },
+      "ornament": "#785365"
+    },
+    "dark": {
+      "paper": "#19182A",
+      "surface": "#24223A",
+      "raised": "#2B2942",
+      "ink": "#E9E6F1",
+      "inkStrong": "#E1CCFF",
+      "muted": "#BFB1D6",
+      "subtle": "#9e9da6",
+      "border": "#4a4b55",
+      "borderStrong": "#6e6d77",
+      "accent": "#CBB7F4",
+      "marker": "#E199AB",
+      "highlight": "#825c28",
+      "swatch": "#CBB7F4",
+      "tones": {
+        "info": "#c0b4d6",
+        "note": "#afc3ca",
+        "tip": "#afc3ca",
+        "warning": "#e0bd79",
+        "error": "#eab0a4"
+      },
+      "syntax": {
+        "comment": "#a2a1ab",
+        "keyword": "#CBBAEE",
+        "string": "#C1D8BB",
+        "number": "#F9C28B",
+        "definition": "#F1C4D6",
+        "type": "#afc3ca",
+        "property": "#f6f3fc"
+      },
+      "heading": "#D2BFF8",
+      "borderSoft": "#343540",
+      "accentHover": "#cbc1de",
+      "accentSoft": "#2b2a38",
+      "listMarker": "#E6B6C3",
+      "highlightInk": "#FFEFBE",
+      "checkbox": "#c0b4d6",
+      "checkboxCheck": "#1a1b26",
+      "codeSurface": "#232136",
+      "codeInline": "#352C41",
+      "codeInlineInk": "#F1C4D6",
+      "shadow": "none",
+      "revision": "#afc3ca",
+      "revisionUnderline": "#a1d8d4",
+      "chip": "#c0b4d6",
+      "translucent": {
+        "surface": "#24223A",
+        "raised": "#2B2942",
+        "codeSurface": "#232136",
+        "codeInline": "#352C41",
+        "shadow": "none",
+        "paperTint": 84
+      },
+      "ornament": "#E199AB"
+    },
+    "typography": {
+      "body": "inherit",
+      "heading": "var(--zditor-document-font-family)",
+      "code": "var(--zditor-font-code, monospace)",
+      "cjk": "inherit",
+      "cjkHeading": "inherit",
+      "lineHeight": "1.78",
+      "letterSpacing": "0.014em",
+      "headingTracking": "0.075em",
+      "headingSizes": [
+        "3.28em",
+        "1.48em",
+        "1.24em",
+        "1.05em",
+        "0.94em",
+        "0.82em"
+      ],
+      "headingLineHeights": [
+        "1.22",
+        "1.35",
+        "1.4",
+        "1.45",
+        "1.45",
+        "1.45"
+      ],
+      "headingWeights": [
+        700,
+        650,
+        600,
+        550,
+        500,
+        500
+      ],
+      "label": {
+        "family": "var(--zditor-document-font-family)",
+        "size": "0.875em",
+        "weight": 600,
+        "tracking": "0",
+        "transform": "none",
+        "caps": "normal"
+      },
+      "codeLineHeight": 1.62,
+      "minorHeadings": [
+        {},
+        {
+          "muted": true,
+          "tracking": "0.06em"
+        },
+        {
+          "muted": true,
+          "tracking": "0.2em",
+          "transform": "uppercase"
+        }
+      ],
+      "measure": "32em",
+      "captionAlign": "left",
+      "codeInlineSize": "0.9em"
+    },
+    "shape": {
+      "radiusSmall": "3px",
+      "radiusMedium": "5px",
+      "radiusLarge": "6px",
+      "quoteBar": "3px",
+      "imageRadius": "2px",
+      "checkboxRadius": "4px"
+    },
+    "nodes": {
+      "heading": "numbered",
+      "quote": "bar",
+      "bullet": "dash",
+      "task": "box",
+      "code": "outline",
+      "table": "booktabs",
+      "callout": "tinted",
+      "divider": "line",
+      "image": "plain",
+      "link": "accent",
+      "inlineCode": "plain",
+      "highlight": "underline"
+    },
+    "attachment": "outline"
+  }
+}

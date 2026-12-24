@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/code-examples-cover-nanobanana.jpg"
+  value: "../assets/library/guides/code-examples-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -66,7 +66,7 @@ Dieses Dokument zeigt typische Wege, Codebeispiele in Zditor-Dokumenten zu schre
 
 ## Inline Code
 
-Inline Code kann direkt im Fliesstext verwendet werden, zum Beispiel `const app = "zditor"`, `npm run dev`, `docs.zditor.com` oder `POST /api/documents`.
+Inline Code kann direkt im Fliesstext verwendet werden, zum Beispiel `const app = "zditor"`, `npm run dev`, `zditor.com` oder `POST /api/documents`.
 
 Geeignete Inhalte fuer Inline Code sind:
 

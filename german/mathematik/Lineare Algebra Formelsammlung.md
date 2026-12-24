@@ -13,7 +13,7 @@ avatar:
   type: asset
   description: 
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../../assets/zditor.png"
 description:
   type: text
   description: 
@@ -28,7 +28,7 @@ cover:
   type: asset
   description: 
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/math/math-formulas-cover.jpg"
+  value: "../../assets/library/math/math-formulas-cover.jpg"
 tags:
   type: text
   description: 

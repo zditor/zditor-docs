@@ -74,7 +74,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/movies/covers/%E5%94%90%E4%BA%BA%E8%A1%97.jpg"
+  value: "../../assets/library/movies/covers/唐人街.jpg"
 col:
   type: array
   description:

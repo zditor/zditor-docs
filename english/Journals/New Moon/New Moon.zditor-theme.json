@@ -1,0 +1,201 @@
+{
+  "type": "zditor/document-theme",
+  "version": 1,
+  "name": "Lunar Journal",
+  "description": "Indigo masthead with fine copper-gold rules. Compact headings, numbered sections, and three-rule tables built for photographic trials, derivations, and observation logs.",
+  "theme": {
+    "id": "field-nocturne-optics",
+    "key": "field-nocturne-optics",
+    "light": {
+      "paper": "#f5f6fb",
+      "surface": "#e8edf7",
+      "raised": "#f7f7fc",
+      "ink": "#25344a",
+      "inkStrong": "#1b4c87",
+      "muted": "#566781",
+      "subtle": "#687a92",
+      "border": "#a7b8cf",
+      "borderStrong": "#718caa",
+      "accent": "#254f86",
+      "marker": "#ac7121",
+      "highlight": "#ffda8c",
+      "swatch": "#193c70",
+      "tones": {
+        "info": "#254f86",
+        "note": "#ac7121",
+        "tip": "#254f86",
+        "warning": "#936326",
+        "error": "#a0443d"
+      },
+      "syntax": {
+        "comment": "#687a92",
+        "keyword": "#254f86",
+        "string": "#ac7121",
+        "number": "#6b5954",
+        "definition": "#102957",
+        "type": "#566781",
+        "property": "#25344a"
+      },
+      "heading": "#102957",
+      "borderSoft": "#d7dfea",
+      "accentHover": "#153561",
+      "accentSoft": "#dfe7f7",
+      "listMarker": "#ac7121",
+      "highlightInk": "#142b4e",
+      "checkbox": "#1b4c87",
+      "checkboxCheck": "#f0f0f9",
+      "codeSurface": "#ecf0f8",
+      "codeInline": "#e9eff9",
+      "codeInlineInk": "#224678",
+      "shadow": "none",
+      "revision": "#996021",
+      "revisionUnderline": "#1b4c87",
+      "chip": "#1b4c87",
+      "translucent": {
+        "surface": "#e8edf7",
+        "raised": "#f7f7fc",
+        "codeSurface": "#ecf0f8",
+        "codeInline": "#e9eff9",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#ac7121"
+    },
+    "dark": {
+      "paper": "#101c32",
+      "surface": "#222b41",
+      "raised": "#283149",
+      "ink": "#e1e8f4",
+      "inkStrong": "#adcfff",
+      "muted": "#b7b8b9",
+      "subtle": "#9ea0a4",
+      "border": "#4f5676",
+      "borderStrong": "#868ab5",
+      "accent": "#b6d6ff",
+      "marker": "#f6c973",
+      "highlight": "#64481d",
+      "swatch": "#b6d6ff",
+      "tones": {
+        "info": "#b6d6ff",
+        "note": "#f6c973",
+        "tip": "#b6d6ff",
+        "warning": "#e0bd79",
+        "error": "#eab0a4"
+      },
+      "syntax": {
+        "comment": "#9ea0a4",
+        "keyword": "#b6d6ff",
+        "string": "#f6c973",
+        "number": "#eddabc",
+        "definition": "#f5f4ec",
+        "type": "#b7b8b9",
+        "property": "#e1e8f4"
+      },
+      "heading": "#f5f4ec",
+      "borderSoft": "#3a415d",
+      "accentHover": "#d0d1f5",
+      "accentSoft": "#2c344d",
+      "listMarker": "#f6c973",
+      "highlightInk": "#e8e6e1",
+      "checkbox": "#c5c7ff",
+      "checkboxCheck": "#151e32",
+      "codeSurface": "#222a3d",
+      "codeInline": "#252d44",
+      "codeInlineInk": "#eddabc",
+      "shadow": "none",
+      "revision": "#f1ce9a",
+      "revisionUnderline": "#c5c7ff",
+      "chip": "#c5c7ff",
+      "translucent": {
+        "surface": "#222b41",
+        "raised": "#283149",
+        "codeSurface": "#222a3d",
+        "codeInline": "#252d44",
+        "shadow": "none",
+        "paperTint": 86
+      },
+      "ornament": "#f6c973"
+    },
+    "typography": {
+      "body": "inherit",
+      "heading": "var(--zditor-document-font-family)",
+      "code": "var(--zditor-font-code, monospace)",
+      "cjk": "inherit",
+      "cjkHeading": "inherit",
+      "lineHeight": "1.83",
+      "letterSpacing": "0.012em",
+      "headingTracking": "0.054em",
+      "headingSizes": [
+        "2.23em",
+        "1.32em",
+        "1.24em",
+        "1.05em",
+        "0.94em",
+        "0.82em"
+      ],
+      "headingLineHeights": [
+        "1.27",
+        "1.35",
+        "1.4",
+        "1.45",
+        "1.45",
+        "1.45"
+      ],
+      "headingWeights": [
+        700,
+        650,
+        600,
+        550,
+        500,
+        500
+      ],
+      "label": {
+        "family": "var(--zditor-document-font-family)",
+        "size": "0.875em",
+        "weight": 600,
+        "tracking": "0",
+        "transform": "none",
+        "caps": "normal"
+      },
+      "codeLineHeight": 1.62,
+      "minorHeadings": [
+        {},
+        {
+          "muted": true,
+          "tracking": "0.06em"
+        },
+        {
+          "muted": true,
+          "tracking": "0.2em",
+          "transform": "uppercase"
+        }
+      ],
+      "measure": "34em",
+      "captionAlign": "left",
+      "codeInlineSize": "0.9em"
+    },
+    "shape": {
+      "radiusSmall": "1px",
+      "radiusMedium": "2px",
+      "radiusLarge": "3px",
+      "quoteBar": "2px",
+      "imageRadius": "1px",
+      "checkboxRadius": "4px"
+    },
+    "nodes": {
+      "heading": "numbered",
+      "quote": "bar",
+      "bullet": "ring",
+      "task": "box",
+      "code": "outline",
+      "table": "booktabs",
+      "callout": "tinted",
+      "divider": "line",
+      "image": "plain",
+      "link": "accent",
+      "inlineCode": "plain",
+      "highlight": "underline"
+    },
+    "attachment": "outline"
+  }
+}

@@ -34,7 +34,7 @@ cover:
   description: ''
   label: Cover Image
   type: asset
-  value: https://docs-assets.zditor.com/v1/assets/movies/covers/%E5%94%90%E4%BA%BA%E8%A1%97.jpg
+  value: ../../assets/library/movies/covers/唐人街.jpg
 director:
   description: ''
   label: Director

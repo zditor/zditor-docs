@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/mermaid-guide-cover-nanobanana.jpg"
+  value: "../assets/library/guides/mermaid-guide-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -193,10 +193,10 @@ SuperTag は本文の書き方を縛りません。frontmatter が構造を担�
 通常のリンクに `mode=supertag` を付けます。
 
 ```md
-[ClassicMovieJapanese](/japanese/%E6%98%A0%E7%94%BB/%E3%82%B4%E3%83%83%E3%83%89%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B6%E3%83%BC.md|mode=supertag)
+[ClassicMovieJapanese](./%E6%98%A0%E7%94%BB/%E3%82%B4%E3%83%83%E3%83%89%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B6%E3%83%BC.md|mode=supertag)
 ```
 
-表示例: [ClassicMovieJapanese](/japanese/%E6%98%A0%E7%94%BB/%E3%82%B4%E3%83%83%E3%83%89%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B6%E3%83%BC.md|mode=supertag)
+表示例: [ClassicMovieJapanese](./%E6%98%A0%E7%94%BB/%E3%82%B4%E3%83%83%E3%83%89%E3%83%95%E3%82%A1%E3%83%BC%E3%82%B6%E3%83%BC.md|mode=supertag)
 
 重要なのはリンク文字列ではなく `mode=supertag` です。これにより、Zditor は通常リンクではなく SuperTag ノードとして描画します。
 

@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/code-examples-cover-nanobanana.jpg"
+  value: "../assets/library/guides/code-examples-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -226,5 +226,3 @@ This version uses an [API Gateway](the%20unified%20entry%20for%20auth%20and%20ro
 - [Code Examples](./Code%20Examples.md)
 - [SuperTag Guide](./SuperTag%20Guide.md)
 - [Mermaid Guide](./Mermaid%20Guide.md)
-
-

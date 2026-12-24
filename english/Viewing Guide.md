@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/movies/covers/%E6%95%99%E7%88%B6.jpg"
+  value: "../assets/library/movies/covers/教父.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -87,5 +87,3 @@ This checklist selects a subset of the English movie directory. Each item keeps 
 - If you want a war film first, start with [Apocalypse Now](./movies/Apocalypse%20Now.md|mode=supertag).
 - If you want New Hollywood noir, start with [Chinatown](./movies/Chinatown.md|mode=supertag).
 - If you want a lighter change of rhythm, start with [Singin' in the Rain](./movies/Singin'%20in%20the%20Rain.md|mode=supertag).
-
-

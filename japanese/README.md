@@ -1,117 +1,28 @@
----
-description:
-  type: text
-  description:
-  label: Description
-  value: "日本語ドキュメント入口 · 数学 · 映画 · コード例 · SuperTag · Mermaid · 注釈修正"
-author:
-  type: text
-  description:
-  label: Author
-  value: "SeeLey & Codex"
-cover:
-  type: asset
-  description:
-  label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/mermaid-guide-cover-nanobanana.jpg"
-col:
-  type: array
-  description:
-  label: Col
-  value: ["subject","title","description"]
-subject:
-  type: text
-  description:
-  label: Subject
-  value: "Japanese Docs"
-avatar:
-  type: asset
-  description:
-  label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
-tags:
-  type: text
-  description:
-  label: Tags
-  value: "日本語 · 索引 · ナビゲーション · 構文"
-title:
-  type: text
-  description:
-  label: Title
-  value: "日本語ドキュメント入口"
-display:
-  type: checkbox
-  description: display
-  label: プロパティを表示
-  value: false
-updated:
-  type: date
-  description:
-  label: Updated
-  value: "2026-04-21"
-warm:
-  type: checkbox
-  description: warm
-  label: 暖色
-  value: true
-row:
-  type: array
-  description:
-  label: Row
-  value: ["avatar","author","updated","tags"]
----
-# 日本語ドキュメント入口
+# 6 冊の観察ノート
 
-このディレクトリには、リポジトリ内の日本語ドキュメントをまとめています。現在は数学ドキュメント、映画データ、鑑賞ガイド、コード例、論文解説、Mermaid ガイド、SuperTag ガイド、注釈と修正のガイドが含まれています。
+[ワークスペースをダウンロード](https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip) · [Zditor](https://zditor.com/ja/download) · [ヘルプ](https://zditor.com/ja/docs)
 
-## ディレクトリ案内
+解凍したフォルダを、共通の `assets` フォルダごと Zditor で開きます。ノートと同名のキャンバスを並べてみてください。イラスト、テーマ、キャンバスのスタイルを再利用するには、ノートのフォルダを丸ごとコピーします。
 
-- [数学](./数学/)
-- [映画](./映画/)
-- [鑑賞ガイド](./鑑賞ガイド.md)
-- [コード例](./コード例.md)
-- [Transformer論文解説](./Transformer論文解説.md)
-- [SuperTag利用ガイド](./SuperTag利用ガイド.md)
-- [Zditor注釈と修正ガイド](./Zditor注釈と修正ガイド.md)
-- [Mermaid利用ガイド](./Mermaid利用ガイド.md)
+[![雪線](手帳/雪線/images/ridge.png)](手帳/雪線/雪線.md)
 
-## 数学ドキュメント
+| ノート | キャンバス | 試してみよう |
+| --- | --- | --- |
+| [雪線](手帳/雪線/雪線.md) | [山の気温](手帳/雪線/雪線.excalidraw) | 海面の気温が 21 °C のとき、気温が 0 °C になる高さを求めます。 |
+| [港](手帳/港/港.md) | [潮汐表](手帳/港/港.excalidraw) | 潮が最も速く引く時刻を探します。 |
+| [春の便り](手帳/春の便り/春の便り.md) | [白木蓮](手帳/春の便り/春の便り.excalidraw) | 最初の一輪が開いた日を記録します。 |
+| [レモン園](手帳/レモン園/レモン園.md) | [色見本](手帳/レモン園/レモン園.excalidraw) | しおりの CSS に使う色を二つ選びます。 |
+| [夕暮れ](手帳/夕暮れ/夕暮れ.md) | [木版画](手帳/夕暮れ/夕暮れ.excalidraw) | 鶴を夕日の縁まで動かしてみます。 |
+| [新月](手帳/新月/新月.md) | [露光時間](手帳/新月/新月.excalidraw) | 三つのシャッタースピードを比べます。 |
 
-- [数学公式解説](./数学/数学公式解説.md)
-- [統計学の公式解説](./数学/統計学の公式解説.md)
-- [線形代数の公式解説](./数学/線形代数の公式解説.md)
-- [古典物理学の公式解説](./数学/古典物理学の公式解説.md)
-- [化学の公式と反応式](./数学/化学の公式と反応式.md)
-- [深層学習の公式解説](./数学/深層学習の公式解説.md)
+## ほかの作例
 
-## コード例
+- [注釈と修正](Zditor注釈と修正ガイド.md)
+- [論文ノート](Transformer論文解説.md)
+- [数式](数学/README.md)
+- [映画リスト](鑑賞ガイド.md)
+- [SuperTag](SuperTag利用ガイド.md)
+- [Mermaid](Mermaid利用ガイド.md)
+- [コード](コード例.md)
 
-- [コード例](./コード例.md)
-
-## 論文解説
-
-- [Attention Is All You Need 論文解説](./Transformer論文解説.md)
-
-## SuperTag ガイド
-
-- [SuperTag利用ガイド](./SuperTag利用ガイド.md)
-
-## 編集とレビュー
-
-- [Zditor注釈と修正ガイド](./Zditor注釈と修正ガイド.md)
-
-## 映画ドキュメント
-
-- [ゴッドファーザー](./映画/ゴッドファーザー.md)
-- [市民ケーン](./映画/市民ケーン.md)
-- [裏窓](./映画/裏窓.md)
-- [サイコ](./映画/サイコ.md)
-- [鑑賞ガイド](./鑑賞ガイド.md)
-- [映画ディレクトリ全体を見る](./映画/)
-
-## 図表ガイド
-
-- [Mermaid利用ガイド](./Mermaid利用ガイド.md)
-
-!!! tip おすすめの読み順
-    初めてこのディレクトリを見る場合は、まず Mermaid 利用ガイド、SuperTag 利用ガイド、Zditor注釈と修正ガイドを読み、その後に数学ページを 1 つか 2 つ開き、Transformer 論文解説を見てから、最後に映画ディレクトリで構造化ドキュメントのまとまった実例を見るのがおすすめです。
+[ワークスペースに戻る](../README.md)

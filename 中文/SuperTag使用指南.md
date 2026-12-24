@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/mermaid-guide-cover-nanobanana.jpg"
+  value: "../assets/library/guides/mermaid-guide-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -100,7 +100,7 @@ genre:
 class:
   type: text
   label: class
-  value: "ClassicMovie"
+  value: "ClassicMovieChinese"
 ---
 ```
 
@@ -149,10 +149,10 @@ class:
 class:
   type: text
   label: class
-  value: "ClassicMovie"
+  value: "ClassicMovieChinese"
 ```
 
-这样，Zditor 就可以把所有 `ClassicMovie` 记录当成同一张“表”来理解。你以后新增一篇 [中文/电影/唐人街.md](./电影/唐人街.md) 这样的文档，只要沿用同样的 `class`，它就会自动进入这个类。
+这样，Zditor 就可以把所有 `ClassicMovieChinese` 记录当成同一张“表”来理解。你以后新增一篇 [中文/电影/唐人街.md](./电影/唐人街.md) 这样的文档，只要沿用同样的 `class`，它就会自动进入这个类。
 
 ## `col` 和 `row` 决定封面信息布局
 
@@ -195,10 +195,10 @@ SuperTag 不会限制正文写法。电影类最好的地方就在这里：front
 README 里已经有一个例子：
 
 ```md
-[ClassicMovie](/中文/电影/教父.md|mode=supertag)
+[ClassicMovieChinese](./电影/教父.md|mode=supertag)
 ```
 
-直接效果示例：[ClassicMovie](/中文/电影/教父.md|mode=supertag)
+直接效果示例：[ClassicMovieChinese](./电影/教父.md|mode=supertag)
 
 这种写法的重点不是链接文字本身，而是 `mode=supertag`。它表示这个链接按 SuperTag 方式展示，而不是普通文本链接。
 

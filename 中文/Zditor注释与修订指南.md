@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/code-examples-cover-nanobanana.jpg"
+  value: "../assets/library/guides/code-examples-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -228,5 +228,3 @@ row:
 - [代码示例](./代码示例.md)
 - [SuperTag使用指南](./SuperTag使用指南.md)
 - [Mermaid使用指南](./Mermaid使用指南.md)
-
-

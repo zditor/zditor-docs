@@ -13,7 +13,7 @@ cover:
   type: asset
   description:
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/mermaid-guide-cover-nanobanana.jpg"
+  value: "../assets/library/guides/mermaid-guide-cover-nanobanana.jpg"
 col:
   type: array
   description:
@@ -28,7 +28,7 @@ avatar:
   type: asset
   description:
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../assets/zditor.png"
 tags:
   type: text
   description:
@@ -193,10 +193,10 @@ SuperTag macht Markdown also nicht zu einer starren Tabelle. Es bringt strukturi
 Verwende einen normalen Link mit `mode=supertag`:
 
 ```md
-[ClassicMovieGerman](/german/filme/Der%20Pate.md|mode=supertag)
+[ClassicMovieGerman](./filme/Der%20Pate.md|mode=supertag)
 ```
 
-Darstellung direkt im Dokument: [ClassicMovieGerman](/german/filme/Der%20Pate.md|mode=supertag)
+Darstellung direkt im Dokument: [ClassicMovieGerman](./filme/Der%20Pate.md|mode=supertag)
 
 Entscheidend ist `mode=supertag`. Dadurch rendert Zditor das Ziel als SuperTag-Knoten und nicht als einfachen Link.
 

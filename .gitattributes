@@ -1,1 +1,9 @@
-# Media is hosted on R2. See docs/r2-assets.md.
+# Download ZIP is an editable workspace. Development tools stay in a clone.
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/AGENTS.md export-ignore
+/docs export-ignore
+/scripts export-ignore
+/skills export-ignore
+/assets/r2-manifest.json export-ignore

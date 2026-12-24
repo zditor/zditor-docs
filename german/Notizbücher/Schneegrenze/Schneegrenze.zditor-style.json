@@ -1,0 +1,185 @@
+{
+  "type": "zditor/canvas-style",
+  "version": 1,
+  "style": {
+    "id": "user.gallery.alpine",
+    "name": "Bergskizze",
+    "version": 1,
+    "base": "clear",
+    "background": "#F1EEF7",
+    "branches": [
+      [
+        "#695296",
+        "#E4DDF2"
+      ],
+      [
+        "#495F89",
+        "#DFE7F4"
+      ],
+      [
+        "#8D5065",
+        "#F2DFE6"
+      ],
+      [
+        "#286D6A",
+        "#DCEEE7"
+      ]
+    ],
+    "fontFamily": 2,
+    "roughness": 0,
+    "rounded": true,
+    "gap": 92,
+    "roles": {
+      "root": {
+        "background": "#5B4288",
+        "foreground": "#FFFFFE",
+        "stroke": "#5B4288",
+        "headerBackground": "#6D5697",
+        "fontSize": 48,
+        "fontFamily": 2,
+        "padding": 21,
+        "maxColumnWidth": 380,
+        "roughness": 0,
+        "rounded": true,
+        "materialLayout": "paper"
+      },
+      "chapter": {
+        "fontSize": 36,
+        "padding": 18,
+        "roughness": 0,
+        "rounded": true,
+        "fontFamily": 2,
+        "materialLayout": "soft"
+      },
+      "body": {
+        "background": "#FBFAFD",
+        "foreground": "#463C56",
+        "stroke": "#CCC3DC",
+        "headerBackground": "#E1DCEB",
+        "alternateBackground": "#E8E4F1",
+        "fontSize": 30,
+        "padding": 16,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "materialLayout": "soft"
+      }
+    },
+    "materials": {
+      "table": {
+        "background": "#FBFCFF",
+        "foreground": "#353964",
+        "stroke": "#6C76A6",
+        "headerBackground": "#DDE5F4",
+        "alternateBackground": "#E9E5F1",
+        "fontSize": 31,
+        "fontFamily": 2,
+        "padding": 10,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": false,
+        "grid": "rows",
+        "lineNumbers": false,
+        "tableLayout": "ledger",
+        "materialLayout": "soft"
+      },
+      "code": {
+        "background": "#FCFBFF",
+        "foreground": "#473C63",
+        "stroke": "#99759A",
+        "headerBackground": "#F0E1EB",
+        "alternateBackground": "#E9E5F1",
+        "fontSize": 30,
+        "fontFamily": 3,
+        "padding": 19,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "rows",
+        "lineNumbers": false,
+        "codeLayout": "editor",
+        "materialLayout": "soft"
+      },
+      "blockquote": {
+        "background": "#FBFAFD",
+        "foreground": "#694264",
+        "stroke": "#98728B",
+        "headerBackground": "#e6edf1",
+        "alternateBackground": "#f8fafc",
+        "fontSize": 33,
+        "fontFamily": 2,
+        "padding": 20,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      },
+      "heading": {
+        "background": "transparent",
+        "foreground": "#334155",
+        "stroke": "transparent",
+        "headerBackground": "#e6edf1",
+        "alternateBackground": "#f8fafc",
+        "fontSize": 36,
+        "fontFamily": 2,
+        "padding": 16,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      },
+      "paragraph": {
+        "background": "transparent",
+        "foreground": "#443859",
+        "stroke": "transparent",
+        "headerBackground": "#e6edf1",
+        "alternateBackground": "#f8fafc",
+        "fontSize": 30,
+        "fontFamily": 2,
+        "padding": 12,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "plain"
+      },
+      "image": {
+        "background": "#FBFAFD",
+        "foreground": "#6D5697",
+        "stroke": "#DDD5EF",
+        "headerBackground": "#e6edf1",
+        "alternateBackground": "#f8fafc",
+        "fontSize": 26,
+        "fontFamily": 2,
+        "padding": 9,
+        "maxColumnWidth": 300,
+        "roughness": 0,
+        "rounded": true,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      },
+      "math_display": {
+        "background": "#FFFDF9",
+        "foreground": "#534182",
+        "stroke": "#887AB0",
+        "headerBackground": "#e2e8f0",
+        "alternateBackground": "#f8fafc",
+        "fontSize": 34,
+        "fontFamily": 2,
+        "padding": 20,
+        "maxColumnWidth": 260,
+        "roughness": 0,
+        "rounded": false,
+        "grid": "all",
+        "lineNumbers": false,
+        "materialLayout": "paper"
+      }
+    }
+  }
+}

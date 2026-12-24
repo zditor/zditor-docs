@@ -23,7 +23,7 @@ avatar:
   type: asset
   description: 
   label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
+  value: "../../../assets/zditor.png"
 subject:
   type: text
   description: 
@@ -33,7 +33,7 @@ cover:
   type: asset
   description: 
   label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/math/math-formulas-cover.jpg"
+  value: "../../../assets/library/math/math-formulas-cover.jpg"
 author:
   type: text
   description: 
@@ -172,4 +172,3 @@ $$
 
 !!! warning Tabellenregel
     Tabellen eignen sich vor allem fuer kurze Formeln. Fuer Matrizen, Fallunterscheidungen oder laengere Herleitungen sind eigene Blockformeln klarer.
-

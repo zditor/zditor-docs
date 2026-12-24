@@ -1,128 +1,27 @@
----
-description:
-  type: text
-  description:
-  label: Description
-  value: "中文文档入口 · 数学 · 电影 · SuperTag · Mermaid · 注释修订"
-author:
-  type: text
-  description:
-  label: Author
-  value: "SeeLey & Codex"
-cover:
-  type: asset
-  description:
-  label: Cover Image
-  value: "https://docs-assets.zditor.com/v1/assets/guides/mermaid-guide-cover-nanobanana.jpg"
-col:
-  type: array
-  description:
-  label: Col
-  value: ["subject","title","description"]
-subject:
-  type: text
-  description:
-  label: Subject
-  value: "Chinese Docs"
-avatar:
-  type: asset
-  description:
-  label: Avatar
-  value: "https://docs-assets.zditor.com/v1/assets/nanobanana-avatar.svg"
-tags:
-  type: text
-  description:
-  label: Tags
-  value: "中文 · 索引 · 导航 · 语法"
-title:
-  type: text
-  description:
-  label: Title
-  value: "中文文档入口"
-display:
-  type: checkbox
-  description: display
-  label: 显示属性
-  value: false
-updated:
-  type: date
-  description:
-  label: Updated
-  value: "2026-04-23"
-warm:
-  type: checkbox
-  description: warm
-  label: 暖色调
-  value: true
-row:
-  type: array
-  description:
-  label: Row
-  value: ["avatar","author","updated","tags"]
----
-# 中文文档入口
+# 六本手记
 
-这个目录收纳仓库中的中文文档。目前主要分为数学文档、代码示例、论文解读、带分段音频的复盘分享、电影数据文档，以及几份面向 Zditor 写作的语法指南，例如 SuperTag、Mermaid、注释与修订。
+[下载工作区](https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip) · [下载 Zditor](https://zditor.com/zh/download) · [使用手册](https://zditor.com/zh/docs)
 
-## 目录导航
+解压后，在 Zditor 里打开整个文件夹，保留与「中文」同级的 `assets`。试试同时打开《雪线》和它的画布，在正文里改一句话，再到画布上移动一张卡片。
 
-- [数学](./数学/)
-- [代码示例](./代码示例.md)
-- [Transformer论文解读](./Transformer论文解读.md)
-- [Zditor复盘分享](./Zditor复盘分享.md)
-- [电影](./电影/)
-- [观影指南](./观影指南.md)
-- [SuperTag使用指南](./SuperTag使用指南.md)
-- [Zditor注释与修订指南](./Zditor注释与修订指南.md)
-- [Mermaid使用指南](./Mermaid使用指南.md)
+[![雪线](手记/雪线/images/ridge.png)](手记/雪线/雪线.md)
 
-## 数学文档
+| 手记 | 画布 | 动手试试 |
+| --- | --- | --- |
+| [雪线](手记/雪线/雪线.md) | [山间气温](手记/雪线/雪线.excalidraw) | 把山脚气温改成 21 °C，算出新的零度线。 |
+| [港湾](手记/港湾/港湾.md) | [潮汐表](手记/港湾/港湾.excalidraw) | 在潮汐曲线上找出落潮最快的时刻。 |
+| [春信](手记/春信/春信.md) | [白玉兰](手记/春信/春信.excalidraw) | 添一条花期记录，写下第一朵花开的日期。 |
+| [柠檬园](手记/柠檬园/柠檬园.md) | [五色色卡](手记/柠檬园/柠檬园.excalidraw) | 从色卡里挑两种颜色，改一改书签的 CSS。 |
+| [向晚](手记/向晚/向晚.md) | [木刻构图](手记/向晚/向晚.excalidraw) | 把白鹤移到红日边缘，看看画面有何变化。 |
+| [新月](手记/新月/新月.md) | [水面光迹](手记/新月/新月.excalidraw) | 对照三组曝光设置，比较月光的拖影。 |
 
-- [数学公式详解](./数学/数学公式详解.md)
-- [统计学公式详解](./数学/统计学公式详解.md)
-- [线性代数公式详解](./数学/线性代数公式详解.md)
-- [经典物理学公式详解](./数学/经典物理学公式详解.md)
-- [化学公式与反应详解](./数学/化学公式与反应详解.md)
-- [深度学习公式详解](./数学/深度学习公式详解.md)
-- [数学公式排版示例](./数学/示例/数学公式排版示例.md)
-- [公式推导示例](./数学/示例/公式推导示例.md)
+每本手记的文件夹里都有插图、文档主题和画布样式。想自己写一篇，可以先复制整本手记的文件夹，这样图片也会一起带走。
 
-## 代码示例
+## 继续探索
 
-- [代码示例](./代码示例.md)
+- **阅读和写作**　用[批注与修订](Zditor注释与修订指南.md)给原文留一条建议，再把[读书笔记](阅读笔记与写作计划.md)整理成[写作提纲](阅读笔记与写作计划.excalidraw)。
+- **论文和公式**　对照[论文笔记](Transformer论文解读.md)与[带批注的 PDF](../assets/library/papers/attention.pdf)，参考[公式排版与推导](数学/README.md)。
+- **电影清单**　在[观影指南](观影指南.md)里选一部电影，跟着[SuperTag 指南](SuperTag使用指南.md)给自己的片单添一条记录。
+- **代码和图表**　打开[代码示例](代码示例.md)，或用 [Mermaid](Mermaid使用指南.md) 画一张流程图。
 
-## 论文解读
-
-- [Attention Is All You Need 论文解读](./Transformer论文解读.md)
-
-## 复盘分享
-
-- [Zditor复盘分享](./Zditor复盘分享.md)
-
-## SuperTag 指南
-
-- [SuperTag使用指南](./SuperTag使用指南.md)
-
-## 编辑与批注指南
-
-- [Zditor注释与修订指南](./Zditor注释与修订指南.md)
-
-## 电影文档
-
-电影目录包含一组结构化电影文档，每部电影对应一个独立 Markdown 文件。
-
-示例入口：
-
-- [教父](./电影/教父.md)
-- [公民凯恩](./电影/公民凯恩.md)
-- [后窗](./电影/后窗.md)
-- [惊魂记](./电影/惊魂记.md)
-- [观影指南](./观影指南.md)
-- [浏览完整电影目录](./电影/)
-
-## 图表指南
-
-- [Mermaid使用指南](./Mermaid使用指南.md)
-
-!!! tip 使用建议
-    如果你是第一次浏览这个目录，建议先看 Mermaid 使用指南、SuperTag 使用指南、Zditor 注释与修订指南、数学文档示例和 Transformer 论文解读，再进入电影目录查看更完整的结构化内容组织方式。
+[返回工作区](../README.md)

@@ -25,7 +25,10 @@
   <a href="https://zditor.com/en/docs"><strong>User guide</strong></a> &nbsp;·&nbsp; <a href="https://zditor.com/en/download"><strong>Get Zditor</strong></a> &nbsp;·&nbsp; <a href="https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip"><strong>Download workspace ZIP</strong></a>
 </p>
 <p align="center">
-  <a href="https://zditor.com/en/docs/quickstart"><img src="assets/workspace.webp" width="850" alt="Markdown source and formatted text side by side in Zditor"></a>
+  <video src="https://github.com/user-attachments/assets/a06deb59-7c05-4b76-9573-3d4409b5a504" controls playsinline preload="metadata" width="850"></video>
+</p>
+<p align="center">
+  <sub>English audio and captions · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-be064713d9b1/Zditor-Snowline-EN-4K.mp4">Watch in 4K</a>
 </p>
 
 ## Contents

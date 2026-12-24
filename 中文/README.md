@@ -25,7 +25,10 @@
   <a href="https://zditor.com/zh/docs"><strong>使用手册</strong></a> &nbsp;·&nbsp; <a href="https://zditor.com/zh/download"><strong>下载 Zditor</strong></a> &nbsp;·&nbsp; <a href="https://github.com/zditor/zditor-docs/archive/refs/heads/main.zip"><strong>下载工作区 ZIP</strong></a>
 </p>
 <p align="center">
-  <a href="https://zditor.com/zh/docs/quickstart"><img src="../assets/workspace.webp" width="850" alt="在 Zditor 里对照 Markdown 源码和排版效果"></a>
+  <video src="https://github.com/user-attachments/assets/a06deb59-7c05-4b76-9573-3d4409b5a504" controls playsinline preload="metadata" width="850"></video>
+</p>
+<p align="center">
+  <sub>英文旁白与字幕 · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-be064713d9b1/Zditor-Snowline-EN-4K.mp4">观看 4K 版</a>
 </p>
 
 ## 目录

@@ -26,11 +26,11 @@
 </p>
 <div align="center">
 
-https://github.com/user-attachments/assets/a06deb59-7c05-4b76-9573-3d4409b5a504
+https://github.com/user-attachments/assets/50ecef36-c336-40a1-a1c3-af28963aa1c3
 
 </div>
 <p align="center">
-  <sub>Englische Tonspur und Untertitel · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-be064713d9b1/Zditor-Snowline-EN-4K.mp4">In 4K ansehen</a>
+  <sub>Ton und Untertitel auf Deutsch · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-118ec2811ed3/Zditor-Snowline-DE-4K.mp4">In 4K ansehen</a>
 </p>
 
 ## Inhalt

@@ -26,11 +26,11 @@
 </p>
 <div align="center">
 
-https://github.com/user-attachments/assets/a06deb59-7c05-4b76-9573-3d4409b5a504
+https://github.com/user-attachments/assets/417d4b81-5d46-4ad0-b831-af3a6e04c5fa
 
 </div>
 <p align="center">
-  <sub>英文旁白与字幕 · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-be064713d9b1/Zditor-Snowline-EN-4K.mp4">观看 4K 版</a>
+  <sub>中文旁白与字幕 · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-8e137eb3b540/Zditor-Snowline-ZH-4K.mp4">观看 4K 版</a>
 </p>
 
 ## 目录

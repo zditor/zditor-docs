@@ -59,6 +59,24 @@ test('README navigation and community links work in each language', () => {
   assert.equal(new Set(destinations.values()).size, badges.length);
 });
 
+test('each documentation homepage has its own inline tour and matching 4K edition', () => {
+  const tours = new Set();
+  for (const [page, language] of [
+    ['README.md', 'EN'],
+    ['中文/README.md', 'ZH'],
+    ['japanese/README.md', 'JA'],
+    ['german/README.md', 'DE'],
+  ]) {
+    const body = read(page);
+    // A standalone attachment URL lets GitHub generate the public video player.
+    const videos = body.match(/^https:\/\/github\.com\/user-attachments\/assets\/[\da-f-]+$/gm) ?? [];
+    assert.equal(videos.length, 1, page);
+    assert.ok(!tours.has(videos[0]), page + ' reuses another language’s video');
+    tours.add(videos[0]);
+    assert.ok(body.includes(`/Zditor-Snowline-${language}-4K.mp4"`), page);
+  }
+});
+
 test('every journal has a matching local source, canvas, theme and style', () => {
   for (const locale of locales) {
     const themes = [...files].filter(f => f.startsWith(locale + '/') && f.endsWith('.zditor-theme.json'));

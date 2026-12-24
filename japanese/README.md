@@ -26,11 +26,11 @@
 </p>
 <div align="center">
 
-https://github.com/user-attachments/assets/a06deb59-7c05-4b76-9573-3d4409b5a504
+https://github.com/user-attachments/assets/b70a2876-6116-41f5-a2ac-6961319f28df
 
 </div>
 <p align="center">
-  <sub>英語音声・英語字幕 · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-be064713d9b1/Zditor-Snowline-EN-4K.mp4">4K で見る</a>
+  <sub>日本語の音声と字幕 · 5:34</sub> &nbsp;·&nbsp; <a href="https://assets.zditor.com/docs/snowline-d30cfb0e9fed/Zditor-Snowline-JA-4K.mp4">4K で見る</a>
 </p>
 
 ## 目次
